@@ -106,7 +106,7 @@ func load_bundle(messages_path: String, patterns_path: String) -> bool:
 
 func _get_message(src_message: StringName, context: StringName) -> StringName:
 	calls += 1
-	_note_tip_text(src_message)
+	_note_tip_text(src_message, context)
 	var extra := _tip_extra(src_message)
 	if extra != "":
 		return StringName(_resolve(String(src_message), String(context)) + extra)
@@ -132,8 +132,11 @@ func _get_message(src_message: StringName, context: StringName) -> StringName:
 const TIP_TEXT_MIN_LENGTH := 40
 
 ## While a build card is hovered, ficha.gd names it here; long texts asked for meanwhile are candidates for its description.
-func _note_tip_text(src_message: StringName) -> void:
+## Only whole English entries of the catalog count: the game also asks for wrapped line pieces and for the Spanish text itself.
+func _note_tip_text(src_message: StringName, context: StringName) -> void:
 	if src_message.length() < TIP_TEXT_MIN_LENGTH:
+		return
+	if str(Engine.get_meta(&"defilade_es_tip_watch", "")) == "" or _exact(String(src_message), String(context)) == "":
 		return
 	var card_name := str(Engine.get_meta(&"defilade_es_tip_watch", ""))
 	if card_name == "":
