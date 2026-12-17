@@ -52,8 +52,11 @@ Si una ficha no se reconoce o ves un texto en inglés, abre un aviso en [Issues]
 |---|---|
 | `node tools/build-unit-info.js` | Pasa los textos del manual al panel F2 |
 | `node tools/check.js` | Comprueba los datos del mod |
-| `node tools/install.js` | Lo instala en tu juego y guarda una copia de lo anterior |
+| `node tools/check-scripts.js` | Comprueba los scripts con Godot 4.7.1 |
+| `node tools/install.js --wait` | Pasa las dos comprobaciones, espera a que cierres el juego, lo instala y guarda una copia de lo anterior |
 | `node tools/build-package.js` | Crea el ZIP en `dist/` con la versión de `mod/defilade_zh/VERSION` |
+
+Cómo se prueba antes de publicar: [docs/testing.md](docs/testing.md).
 
 ## Créditos y licencias
 
