@@ -130,13 +130,26 @@ func _get_message(src_message: StringName, context: StringName) -> StringName:
 
 
 const TIP_TEXT_MIN_LENGTH := 40
+var _whole_translations := {}
+
+
+func _is_whole_translation(text: String) -> bool:
+	if _whole_translations.is_empty():
+		for spanish: Variant in exact_default.values():
+			_whole_translations[str(spanish)] = true
+		for spanish: Variant in exact_ctx.values():
+			_whole_translations[str(spanish)] = true
+	return _whole_translations.has(text)
 
 ## While a build card is hovered, ficha.gd names it here; long texts asked for meanwhile are candidates for its description.
-## Only whole English entries of the catalog count: the game also asks for wrapped line pieces and for the Spanish text itself.
+## Only whole texts of the catalog count, English or the Spanish translation: the game translates a build card's description when it
+## creates the card, and while it is hovered asks again only for the Spanish text and for its wrapped line pieces.
 func _note_tip_text(src_message: StringName, context: StringName) -> void:
 	if src_message.length() < TIP_TEXT_MIN_LENGTH:
 		return
-	if str(Engine.get_meta(&"defilade_es_tip_watch", "")) == "" or _exact(String(src_message), String(context)) == "":
+	if str(Engine.get_meta(&"defilade_es_tip_watch", "")) == "":
+		return
+	if _exact(String(src_message), String(context)) == "" and not _is_whole_translation(String(src_message)):
 		return
 	var card_name := str(Engine.get_meta(&"defilade_es_tip_watch", ""))
 	if card_name == "":
