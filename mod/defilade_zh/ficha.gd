@@ -30,6 +30,9 @@ const BEST_VEHICLE_SPEED := 6.2
 const BEST_DIG := 8.0
 const RIFLE_DIG := 1.0
 const SAID_BY_THE_CARD := ["Equipo", "Pasajeros"]
+## The panel's own log: the game writes its log only now and then, this file at once. Rewritten at every game start.
+const LOG_PATH := "user://defilade_zh/ficha_registro.txt"
+const LOG_MAX_LINES := 400
 
 var _units: Dictionary = {}
 var _accent_font: FontFile
@@ -50,6 +53,9 @@ var _purpose: Label
 var _advice: Label
 var _warning: Label
 var _rule: ColorRect
+var _log: FileAccess
+var _log_lines := 0
+var _logged_place := ""
 
 
 func setup(base_dir: String) -> void:
@@ -69,6 +75,8 @@ func _ready() -> void:
 	get_tree().node_added.connect(_remember_card)
 	set_process(false)
 	print("[Ficha F2] Lista, ", _units.size(), " nombres")
+	_log = FileAccess.open(LOG_PATH, FileAccess.WRITE)
+	_write_log("lista, %d nombres" % _units.size())
 
 
 func _input(event: InputEvent) -> void:
@@ -76,6 +84,7 @@ func _input(event: InputEvent) -> void:
 	if key == null or not key.pressed or key.echo or key.keycode != TOGGLE_KEY:
 		return
 	_enabled = not _enabled
+	_write_log("F2 %s" % ("activado" if _enabled else "desactivado"))
 	_shown_label = ""
 	_scanned = null
 	_card = null
@@ -397,6 +406,26 @@ func _place_panel() -> void:
 	spot.x = clampf(spot.x, 0.0, maxf(0.0, screen.x - _panel.size.x))
 	spot.y = clampf(spot.y, 0.0, maxf(0.0, screen.y - _panel.size.y))
 	_panel.position = spot
+	_log_place(card_area)
+
+
+func _write_log(line: String) -> void:
+	if _log == null or _log_lines >= LOG_MAX_LINES:
+		return
+	_log_lines += 1
+	_log.store_line("%s  %s" % [Time.get_time_string_from_system(), line])
+	_log.flush()
+
+
+## One line each time the panel shows another card: which card, how, and where, to check the layout without a screenshot.
+func _log_place(card_area: Rect2) -> void:
+	var mode := "corto" if not _title.visible else "completo"
+	if not _panel.visible:
+		mode = "oculto"
+	var line := "%s | %s | lista %s | tarjeta %s | panel %s | pantalla %s" % [_shown_label, mode, "construccion" if _game_paints_tooltip(_card) else "ejercito", Rect2i(card_area), Rect2i(_panel.get_rect()), Vector2i(get_viewport().get_visible_rect().size)]
+	if line != _logged_place:
+		_logged_place = line
+		_write_log(line)
 
 
 ## Left edge of the column that holds the card: the leftmost ancestor that is still a side column. Some ancestors span the whole screen, so they do not count.
