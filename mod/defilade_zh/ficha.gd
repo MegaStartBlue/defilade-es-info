@@ -55,7 +55,6 @@ var _warning: Label
 var _log: FileAccess
 var _log_lines := 0
 var _logged_place := ""
-var _undescribed := {}
 
 
 func setup(base_dir: String) -> void:
@@ -172,7 +171,7 @@ func _find_hovered_unit() -> String:
 	_scanned_card = null
 	var node: Node = hovered
 	for _step in MAX_PARENTS:
-		if not node is Control:
+		if not node is Control or _holds_cards(node):
 			break
 		_scanned_label = _only_unit_in(node)
 		if _scanned_label != "":
@@ -182,6 +181,14 @@ func _find_hovered_unit() -> String:
 		node = node.get_parent()
 	_log_unknown(hovered)
 	return ""
+
+
+## A block that holds cards is a list, even when its title names one unit (the army group "2 APC"); empty space in it shows nothing.
+func _holds_cards(node: Node) -> bool:
+	for card in _cards:
+		if node == card or node.is_ancestor_of(card):
+			return node != card
+	return false
 
 
 ## A container names many units at once, so a control counts only when it names exactly one.
@@ -458,42 +465,30 @@ func _show_only_what_the_game_lacks() -> void:
 	var in_game_tip := _shown_label != "" and _card != null and is_instance_valid(_card) and _game_paints_tooltip(_card)
 	if in_game_tip:
 		_add_to_game_tip(_card)
+	else:
+		Engine.set_meta(TIP_WATCH_META, "")
 	_panel.visible = not in_game_tip
 
 
-## Appends this card's figures and advice to the game's own description of it. The description is found as the long text of the card's data that the catalog translates.
+## Appends this card's figures and advice to the game's own description of it. Cards carry only a tool number, so the description is
+## learned from the translator: the long text the game asks it to translate only while this card is hovered.
 func _add_to_game_tip(card: Control) -> void:
 	var unit: Variant = _units.get(str(card.get("label")).to_upper())
 	if not unit is Dictionary:
 		return
+	var card_name := str(unit.get("name", ""))
+	Engine.set_meta(TIP_WATCH_META, card_name)
 	var extra := _tip_extra(unit)
 	if extra == "":
 		return
+	var seen: Dictionary = Engine.get_meta(TIP_SEEN_META, {})
 	var extras: Dictionary = Engine.get_meta(TIP_EXTRAS_META, {})
-	var definition := _definition_of(card)
-	var found := false
-	for value: Variant in definition.values():
-		var text := str(value) if value is String else ""
-		if text.length() >= DESCRIPTION_MIN_LENGTH and TranslationServer.translate(text) != text:
-			found = true
-			if not extras.has(text):
-				extras[text] = extra
-				_write_log("ayuda del juego ampliada: %s" % _shown_label)
+	for text: String in seen:
+		var names: Dictionary = seen[text]
+		if names.size() == 1 and names.has(card_name) and not extras.has(text):
+			extras[text] = extra
+			_write_log("ayuda del juego ampliada: %s <- %s" % [card_name, text.left(60)])
 	Engine.set_meta(TIP_EXTRAS_META, extras)
-	if not found and not _undescribed.has(_shown_label):
-		_undescribed[_shown_label] = true
-		_write_log("sin descripción en los datos de %s: %s" % [_shown_label, _describe_fields(card, definition)])
-
-
-## Names and short values of what a card carries, to find where the game keeps its description.
-func _describe_fields(card: Control, definition: Dictionary) -> String:
-	var parts: PackedStringArray = []
-	for key: Variant in definition:
-		parts.append("%s=%s" % [key, str(definition[key]).left(50)])
-	for property: Dictionary in card.get_property_list():
-		if property.get("usage", 0) & PROPERTY_USAGE_SCRIPT_VARIABLE:
-			parts.append("@%s=%s" % [property.name, str(card.get(property.name)).left(50)])
-	return " | ".join(parts)
 
 
 func _tip_extra(unit: Dictionary) -> String:
@@ -514,7 +509,9 @@ const TIP_LIST_PREFIX := "Production"
 ## Shared with translator.gd: English description -> text to append, and whether F2 is on.
 const TIP_EXTRAS_META := &"defilade_es_tip_extras"
 const TIP_ON_META := &"defilade_es_tip_on"
-const DESCRIPTION_MIN_LENGTH := 40
+## Shared with translator.gd: the card hovered now, and for each long text which cards it was asked for under.
+const TIP_WATCH_META := &"defilade_es_tip_watch"
+const TIP_SEEN_META := &"defilade_es_tip_seen"
 
 ## Only the build menu of the base modes (ProductionCards) has the game's tooltip; FRONTLINES and DEFEND cards (CampaignBasePanel) have none.
 func _game_paints_tooltip(card: Control) -> bool:

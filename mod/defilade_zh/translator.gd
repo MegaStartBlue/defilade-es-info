@@ -106,6 +106,7 @@ func load_bundle(messages_path: String, patterns_path: String) -> bool:
 
 func _get_message(src_message: StringName, context: StringName) -> StringName:
 	calls += 1
+	_note_tip_text(src_message)
 	var extra := _tip_extra(src_message)
 	if extra != "":
 		return StringName(_resolve(String(src_message), String(context)) + extra)
@@ -126,6 +127,23 @@ func _get_message(src_message: StringName, context: StringName) -> StringName:
 	sub[src_message] = res
 	_cache_size += 1
 	return res
+
+
+const TIP_TEXT_MIN_LENGTH := 40
+
+## While a build card is hovered, ficha.gd names it here; long texts asked for meanwhile are candidates for its description.
+func _note_tip_text(src_message: StringName) -> void:
+	if src_message.length() < TIP_TEXT_MIN_LENGTH:
+		return
+	var card_name := str(Engine.get_meta(&"defilade_es_tip_watch", ""))
+	if card_name == "":
+		return
+	var seen: Dictionary = Engine.get_meta(&"defilade_es_tip_seen", {})
+	var text := String(src_message)
+	if not seen.has(text):
+		seen[text] = {}
+	seen[text][card_name] = true
+	Engine.set_meta(&"defilade_es_tip_seen", seen)
 
 
 ## While F2 is on, ficha.gd adds its figures and advice to the game's build-menu descriptions. Checked before the cache, which holds the plain text.
