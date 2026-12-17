@@ -55,6 +55,7 @@ var _warning: Label
 var _log: FileAccess
 var _log_lines := 0
 var _logged_place := ""
+var _undescribed := {}
 
 
 func setup(base_dir: String) -> void:
@@ -469,12 +470,30 @@ func _add_to_game_tip(card: Control) -> void:
 	if extra == "":
 		return
 	var extras: Dictionary = Engine.get_meta(TIP_EXTRAS_META, {})
-	for value: Variant in _definition_of(card).values():
+	var definition := _definition_of(card)
+	var found := false
+	for value: Variant in definition.values():
 		var text := str(value) if value is String else ""
-		if text.length() >= DESCRIPTION_MIN_LENGTH and not extras.has(text) and TranslationServer.translate(text) != text:
-			extras[text] = extra
-			_write_log("ayuda del juego ampliada: %s" % _shown_label)
+		if text.length() >= DESCRIPTION_MIN_LENGTH and TranslationServer.translate(text) != text:
+			found = true
+			if not extras.has(text):
+				extras[text] = extra
+				_write_log("ayuda del juego ampliada: %s" % _shown_label)
 	Engine.set_meta(TIP_EXTRAS_META, extras)
+	if not found and not _undescribed.has(_shown_label):
+		_undescribed[_shown_label] = true
+		_write_log("sin descripción en los datos de %s: %s" % [_shown_label, _describe_fields(card, definition)])
+
+
+## Names and short values of what a card carries, to find where the game keeps its description.
+func _describe_fields(card: Control, definition: Dictionary) -> String:
+	var parts: PackedStringArray = []
+	for key: Variant in definition:
+		parts.append("%s=%s" % [key, str(definition[key]).left(50)])
+	for property: Dictionary in card.get_property_list():
+		if property.get("usage", 0) & PROPERTY_USAGE_SCRIPT_VARIABLE:
+			parts.append("@%s=%s" % [property.name, str(card.get(property.name)).left(50)])
+	return " | ".join(parts)
 
 
 func _tip_extra(unit: Dictionary) -> String:
