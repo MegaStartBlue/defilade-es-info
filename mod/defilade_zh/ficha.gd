@@ -52,6 +52,7 @@ var _warning: Label
 var _rule: ColorRect
 var _game_tip: Control = null
 var _tip_age := 0.0
+var _hover_age := 0.0
 
 
 func setup(base_dir: String) -> void:
@@ -99,11 +100,13 @@ func _process(delta: float) -> void:
 	if label != _shown_label:
 		_shown_label = label
 		_tip_age = RESCAN_SECONDS
+		_hover_age = 0.0
 		if label == "":
 			_show_hint()
 		else:
 			_show_unit(label)
 	_tip_age += delta
+	_hover_age += delta
 	if _tip_age >= RESCAN_SECONDS:
 		_tip_age = 0.0
 		_game_tip = _find_game_tip()
@@ -417,15 +420,13 @@ func _spot_beside(tip: Rect2, screen: Vector2) -> Vector2:
 func _find_game_tip() -> Control:
 	if _card == null or not is_instance_valid(_card):
 		return null
-	var list := _card.get_parent() as Control
-	var list_root: Node = list.get_parent() if list != null else _card
 	var card_area := _card.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, _card.size)
 	var best: Control = null
 	var best_area := 0.0
 	var pending: Array[Node] = [get_tree().root]
 	while not pending.is_empty():
 		var node: Node = pending.pop_back()
-		if node == _panel or node == list_root or node is Node3D:
+		if node == _panel or node is Node3D:
 			continue
 		var box := node as Control
 		if box != null:
@@ -440,17 +441,55 @@ func _find_game_tip() -> Control:
 				best_area = area.get_area()
 		for child in node.get_children():
 			pending.append(child)
+	if best == null and _hover_age > 1.5:
+		_describe_surroundings(card_area)
 	return best
 
 
 func _has_text(node: Node) -> bool:
 	for child in node.get_children():
-		var label := child as Label
-		if label != null and label.is_visible_in_tree() and label.text.strip_edges() != "":
+		var box := child as Control
+		if box != null and box.is_visible_in_tree() and _text_of(box) != "":
 			return true
 		if _has_text(child):
 			return true
 	return false
+
+
+func _text_of(box: Control) -> String:
+	if box is Label:
+		return (box as Label).text.strip_edges()
+	if box is RichTextLabel:
+		return (box as RichTextLabel).get_parsed_text().strip_edges()
+	if box is Button:
+		return (box as Button).text.strip_edges()
+	return ""
+
+
+var _described_once := false
+
+## Writes once to the log what lies left of the hovered card, so the tooltip can be told apart if it is not found.
+func _describe_surroundings(card_area: Rect2) -> void:
+	if _described_once:
+		return
+	_described_once = true
+	var pending: Array[Node] = [get_tree().root]
+	var listed := 0
+	while not pending.is_empty() and listed < 40:
+		var node: Node = pending.pop_back()
+		if node == _panel or node is Node3D:
+			continue
+		var box := node as Control
+		if box != null:
+			if not box.is_visible_in_tree():
+				continue
+			var area := box.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, box.size)
+			if area.end.x <= card_area.position.x + 4.0 and area.end.x >= card_area.position.x - 600.0 and area.size.x >= 100.0 and area.size.y >= 30.0:
+				var script: Variant = box.get_script()
+				print("[Ficha F2] Cerca: ", box.get_class(), " ", box.name, " < ", box.get_parent().name, " | ", area, " | ", script.resource_path if script != null else "", " | texto ", _has_text(box))
+				listed += 1
+		for child in node.get_children():
+			pending.append(child)
 
 
 func _build_panel() -> void:
