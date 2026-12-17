@@ -109,6 +109,7 @@ func _ready() -> void:
 
 	_FONT_SCRIPT.apply(_base_dir, _lang)
 	RenderingServer.frame_pre_draw.connect(_FONT_SCRIPT.sync_fonts)
+	if _lang == "es": RenderingServer.frame_pre_draw.connect(_wiki_es)
 	var ver := FileAccess.get_file_as_string(_base_dir.path_join("VERSION")).strip_edges()  # build.py 打包時寫入
 	var upd: Node = null
 	var upd_path := _base_dir.path_join("update.gd")
@@ -409,3 +410,31 @@ func _cargar_ficha() -> void:
 	var panel: Node = guion.new()
 	panel.call("setup", _base_dir)
 	add_child(panel)
+
+# Títulos de la wiki, de linkdeb (Defilade_es beta14).
+# La wiki comparte nombres con las fichas de compra. Ampliarlos solo aquí.
+var _pagina_es := 0
+const TITULOS_ES := {"DOWN":"ABAJO","MG TEAM":"AMETRALLADORES","SUPPORT SQUAD":"PELOTÓN DE APOYO","AT TEAM":"EQUIPO ANTICARRO","ATGM TEAM":"MISILES ANTICARRO","MANPADS TEAM":"ANTIAÉREOS PORTÁTILES","RECON TEAM":"EXPLORADORES","SNIPER PAIR":"FRANCOTIRADORES","SPECIAL FORCES":"FUERZAS ESPECIALES","TANK TRENCH":"FOSO PARA CARROS","TRAINING":"RECLUTAMIENTO","BUILDING":"CONSTRUCCIÓN","LEGACY":"CLÁSICO","WIRE":"ALAMBRADA","COVER":"COBERTURA","ATTACK MOVE":"AVANZAR Y ATACAR","OUTPOST":"PUESTO AVANZADO","GUNSHIP":"HELICÓPTERO DE ATAQUE","ARMOUR":"BLINDAJE","SUPPLY":"SUMINISTROS","MEDEVAC":"EVACUACIÓN MÉDICA","RESEARCH":"INVESTIGACIÓN","THE QUIET":"LA CALMA"}
+func _wiki_es() -> void:
+	if not is_inside_tree():
+		return
+	var capa := get_tree().root.get_node_or_null("WikiPage")
+	if capa == null or capa.get_child_count() == 0:
+		_pagina_es = 0
+		return
+	var pagina := capa.get_child(0)
+	if not pagina.has_method("current"):
+		return
+	var marca := hash([pagina.get_instance_id(),pagina.call("current")])
+	if marca != _pagina_es:
+		_pagina_es = marca
+		_rotulos_wiki_es(pagina)
+
+func _rotulos_wiki_es(n: Node) -> void:
+	if n is Label or n is Button:
+		var original := str(n.get("text"))
+		if TITULOS_ES.has(original):
+			n.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+			n.set("text",TITULOS_ES[original])
+	for hijo in n.get_children():
+		_rotulos_wiki_es(hijo)
