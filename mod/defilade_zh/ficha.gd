@@ -49,6 +49,8 @@ var _stats: GridContainer
 var _purpose: Label
 var _advice: Label
 var _warning: Label
+var _game_tip: Control = null
+var _tip_age := 0.0
 
 
 func setup(base_dir: String) -> void:
@@ -99,6 +101,10 @@ func _process(delta: float) -> void:
 			_show_hint()
 		else:
 			_show_unit(label)
+	_tip_age += delta
+	if _tip_age >= RESCAN_SECONDS:
+		_tip_age = 0.0
+		_game_tip = _find_game_tip()
 	_place_panel()
 
 
@@ -360,7 +366,7 @@ func _price_of(card: Control) -> String:
 	return "  ·  ".join(parts)
 
 
-## Beside the card list and never over it; the hint waits at the top of the screen.
+## Beside the card list and never over it or the game's tooltip; the hint waits at the top of the screen.
 func _place_panel() -> void:
 	_panel.reset_size()
 	var screen := get_viewport().get_visible_rect().size
@@ -375,9 +381,62 @@ func _place_panel() -> void:
 	var spot := Vector2(list_left - MARGIN * 2.0 - _panel.size.x, card_area.position.y)
 	if spot.x < 0.0:
 		spot.x = card_area.end.x + MARGIN
+	if _game_tip != null and is_instance_valid(_game_tip) and _game_tip.is_visible_in_tree():
+		spot = _spot_beside(_game_tip.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, _game_tip.size), screen)
 	spot.x = clampf(spot.x, 0.0, maxf(0.0, screen.x - _panel.size.x))
 	spot.y = clampf(spot.y, 0.0, maxf(0.0, screen.y - _panel.size.y))
 	_panel.position = spot
+
+
+## Since game version 0.1.249 the game shows its own tooltip beside the card list; stack this panel above it, or below or left when there is no room.
+func _spot_beside(tip: Rect2, screen: Vector2) -> Vector2:
+	var above := tip.position.y - MARGIN - _panel.size.y
+	if above >= 0.0:
+		return Vector2(tip.position.x, above)
+	var below := tip.end.y + MARGIN
+	if below + _panel.size.y <= screen.y:
+		return Vector2(tip.position.x, below)
+	return Vector2(tip.position.x - MARGIN - _panel.size.x, tip.position.y)
+
+
+## The game's tooltip: the largest visible box with text left of the card list, near the card. null when there is none.
+func _find_game_tip() -> Control:
+	if _card == null or not is_instance_valid(_card):
+		return null
+	var list := _card.get_parent() as Control
+	var list_root: Node = list.get_parent() if list != null else _card
+	var card_area := _card.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, _card.size)
+	var best: Control = null
+	var best_area := 0.0
+	var pending: Array[Node] = [get_tree().root]
+	while not pending.is_empty():
+		var node: Node = pending.pop_back()
+		if node == _panel or node == list_root or node is Node3D:
+			continue
+		var box := node as Control
+		if box != null:
+			if not box.is_visible_in_tree():
+				continue
+			var area := box.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, box.size)
+			var tip_sized := area.size.x >= 150.0 and area.size.x <= 700.0 and area.size.y >= 40.0 and area.size.y <= 600.0
+			var beside := area.end.x <= card_area.position.x + 4.0 and area.end.x >= card_area.position.x - 400.0
+			var level := area.position.y <= card_area.end.y + 40.0 and area.end.y >= card_area.position.y - 40.0
+			if tip_sized and beside and level and area.get_area() > best_area and _has_text(box):
+				best = box
+				best_area = area.get_area()
+		for child in node.get_children():
+			pending.append(child)
+	return best
+
+
+func _has_text(node: Node) -> bool:
+	for child in node.get_children():
+		var label := child as Label
+		if label != null and label.is_visible_in_tree() and label.text.strip_edges() != "":
+			return true
+		if _has_text(child):
+			return true
+	return false
 
 
 func _build_panel() -> void:
