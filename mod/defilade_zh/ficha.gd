@@ -32,7 +32,7 @@ const RIFLE_DIG := 1.0
 const SAID_BY_THE_CARD := ["Equipo", "Pasajeros"]
 ## The panel's own log: the game writes its log only now and then, this file at once. Rewritten at every game start.
 const LOG_PATH := "user://defilade_zh/ficha_registro.txt"
-const LOG_MAX_LINES := 400
+const LOG_MAX_LINES := 3000
 
 var _units: Dictionary = {}
 var _accent_font: FontFile
@@ -431,8 +431,10 @@ func _log_place(card_area: Rect2) -> void:
 	if not _panel.visible:
 		mode = "oculto"
 	var line := "%s | %s | lista %s | tarjeta %s | panel %s | pantalla %s" % [_shown_label, mode, "construccion" if _game_paints_tooltip(_card) else "ejercito", Rect2i(card_area), Rect2i(_panel.get_rect()), Vector2i(get_viewport().get_visible_rect().size)]
-	if line != _logged_place:
-		_logged_place = line
+	# The game swaps a card's label between English and Spanish, so the card itself and its place decide whether this is news.
+	var place := "%d %s %s %s" % [_card.get_instance_id(), mode, Rect2i(card_area), Rect2i(_panel.get_rect())]
+	if place != _logged_place:
+		_logged_place = place
 		_write_log(line)
 
 
