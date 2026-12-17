@@ -2357,12 +2357,6 @@
    ]
   ]
  },
- "MALLA CAMUFLAJE": {
-  "name": "Red de camuflaje",
-  "use": "Protege de los drones lo que está debajo.",
-  "how": "",
-  "avoid": ""
- },
  "RED DE CAMUFLAJE": {
   "name": "Red de camuflaje",
   "use": "Protege de los drones lo que está debajo.",
