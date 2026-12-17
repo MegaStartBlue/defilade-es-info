@@ -55,6 +55,7 @@ var _warning: Label
 var _log: FileAccess
 var _log_lines := 0
 var _logged_place := ""
+var _noted_blocks := {}
 
 
 func setup(base_dir: String) -> void:
@@ -144,6 +145,20 @@ func _card_sized(card: Control) -> bool:
 	return size.x <= MAX_CARD_SIZE.x and size.y <= MAX_CARD_SIZE.y
 
 
+## Wider and taller than any card: a list or a panel, never one unit. A row of a list can be wide, but it is not tall too.
+func _bigger_than_a_card(node: Control) -> bool:
+	var size := node.get_global_transform_with_canvas().get_scale() * node.size
+	return size.x > MAX_CARD_SIZE.x and size.y > MAX_CARD_SIZE.y
+
+
+func _note_block(node: Control) -> void:
+	var path := str(node.get_path())
+	if _noted_blocks.has(path):
+		return
+	_noted_blocks[path] = true
+	_write_log("bloque ignorado: %s (%s) %s" % [path.right(120), node.get_class(), Vector2i(node.size)])
+
+
 ## A card scrolled out of its list is still "visible" to Godot; the mouse must also be inside every clipping parent.
 func _clipped_away(card: Control) -> bool:
 	var node: Node = card.get_parent()
@@ -172,6 +187,9 @@ func _find_hovered_unit() -> String:
 	var node: Node = hovered
 	for _step in MAX_PARENTS:
 		if not node is Control or _holds_cards(node):
+			break
+		if _bigger_than_a_card(node as Control):
+			_note_block(node as Control)
 			break
 		_scanned_label = _only_unit_in(node)
 		if _scanned_label != "":
