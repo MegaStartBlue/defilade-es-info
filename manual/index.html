@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual de unidades de Defilade</title>
+<meta name="claude:search" content="Manual en español de las unidades del juego Defilade: para qué sirve cada una, cuándo comprarla, cómo usarla y qué evitar. Incluye un buscador por amenaza, un dibujo de dónde colocar cada unidad, vehículos, defensas, ataques aéreos y teclas. Guía de consulta rápida para tener abierta mientras se juega.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Saira:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9dfc8,#24211b);--ink:light-dark(#211d15,#f1e9d8);--soft:light-dark(#5b5140,#bfb39b);--panel:light-dark(#f6efdf,#312d25);--line:light-dark(#c9b994,#4d463a);--hot:light-dark(#b3330f,#ff8259);--hotbg:#c23a12;--sky:light-dark(#cfd6d3,#39403f);--g1:light-dark(#c2b595,#4a4436);--g2:light-dark(#a08f69,#5b5039);--g3:light-dark(#75633f,#473b25);--g4:#33291a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Saira,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(28px,4vw,36px);margin-bottom:8px}h3{font-size:23px}
+p{margin:0;max-width:68ch}
+.band{padding:clamp(28px,4vw,52px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.top{background:var(--sky);padding-bottom:26px}.top p{margin-top:10px}
+.lane{padding:16px max(5vw,16px) 20px;border-radius:40px 0 0 0/18px 0 0 0}
+.lane .in{display:grid;grid-template-columns:190px minmax(0,1fr);gap:6px 24px;align-items:center}
+.lane b{font:700 22px/1.1 "Saira Condensed","Arial Narrow",sans-serif}
+.lane span{display:block;font-size:14px}
+.lane ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
+.lane li{display:flex;align-items:center;gap:7px;font-weight:600}
+.lane svg{width:34px;height:34px;fill:currentColor;flex:none}
+.l1{background:var(--g1)}.l2{background:var(--g2);color:light-dark(#171207,#fff7e6)}.l3{background:var(--g3);color:#fff7e6}.l4{background:var(--g4);color:#fff7e6}
+.lanes{background:var(--sky)}.lane+.lane{margin-top:-1px}
+nav{display:flex;gap:8px;padding:14px max(5vw,16px);overflow-x:auto;background:var(--g4)}
+nav a{flex:none;color:#fff7e6;text-decoration:none;padding:10px 12px;font-weight:600}nav a:hover{text-decoration:underline}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+button{font:600 16px Saira,system-ui,sans-serif;min-height:44px;padding:8px 16px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;border-radius:4px}
+button[aria-pressed=true]{background:var(--hotbg);border-color:var(--hotbg);color:#fff}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#answer{background:var(--panel);padding:20px 22px;border-radius:6px;min-height:150px}
+#answer strong{display:block;font:700 28px/1.1 "Saira Condensed","Arial Narrow",sans-serif;margin-bottom:8px}
+#answer em{display:block;font-style:normal;margin-top:8px;color:var(--hot);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:20px}
+article{background:var(--panel);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+article header{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+article header span{white-space:nowrap;font-weight:600;color:var(--soft);font-size:14px}
+article p{font-size:15.5px}article .use{font-weight:600}article .no{color:var(--hot)}
+.alt{background:light-dark(#dccfb0,#1b1914)}
+dl{margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 40px}
+dl div{border-top:1px solid light-dark(#b09e74,#4d463a);padding:12px 0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px}
+dt{font-weight:600}dd{margin:0}
+ol{margin:16px 0 0;padding-left:22px;max-width:70ch}ol li{margin-bottom:10px;padding-left:4px}
+kbd{font:600 15px Saira,sans-serif;background:var(--panel);border:1px solid var(--line);border-bottom-width:3px;padding:1px 8px;border-radius:4px}
+.note{color:var(--soft);font-size:15px;margin-top:16px}
+footer{background:var(--g4);color:#fff7e6}footer p{font-size:15px}footer p+p{margin-top:10px}
+@media(max-width:620px){.lane .in{grid-template-columns:1fr}dl div{grid-template-columns:118px minmax(0,1fr)}}
+</style></head><body>
+<header class="band top"><div class="in"><h1>Para qué sirve cada unidad</h1>
+<p>En Defilade cada unidad sirve para una cosa y falla en otras. Lo importante es dónde la pones. De arriba abajo, desde el enemigo hasta tu base:</p></div></header>
+<div class="lanes" id="lanes"></div>
+<nav aria-label="Secciones"><a href="#contra">Qué saco contra…</a><a href="#infanteria">Infantería</a><a href="#vehiculos">Vehículos</a><a href="#base">Base y defensas</a><a href="#aire">Ataques aéreos</a><a href="#orden">Orden de compra</a><a href="#teclas">Teclas</a></nav>
+
+<section class="band" id="contra"><div class="in"><h2>¿Qué te está atacando?</h2><p>Pulsa lo que tienes delante y te digo qué sacar.</p>
+<div class="pick" id="pick"></div><div id="answer" aria-live="polite"></div></div></section>
+
+<section class="band alt" id="infanteria"><div class="in"><h2>Infantería</h2>
+<p>El coste y los hombres son los de tu captura. En otros modos de juego cambian los dos.</p><div class="grid" id="inf"></div></div></section>
+
+<section class="band" id="vehiculos"><div class="in"><h2>Vehículos y helicópteros</h2>
+<p>Salen de la fábrica o del helipuerto. Cada bando tiene los suyos, así que no verás todos en la misma partida.</p><div class="grid" id="veh"></div></div></section>
+
+<section class="band alt" id="base"><div class="in"><h2>Base y defensas</h2><dl id="def"></dl></div></section>
+
+<section class="band" id="aire"><div class="in"><h2>Ataques aéreos y bombas</h2>
+<p>Necesitan helipuerto, investigación o las dos cosas; la ficha te dice qué te falta. Los aviones A-10 son del bando azul y los Su-35, del rojo.</p><dl id="air"></dl></div></section>
+
+<section class="band alt" id="orden"><div class="in"><h2>Un orden de compra que funciona</h2>
+<p>Es mi recomendación para empezar, no una regla del juego.</p><ol>
+<li><strong>Dos fusileros y una ametralladora</strong> en trincheras o casas, mirando hacia donde viene el enemigo.</li>
+<li><strong>Un segundo camión de suministros.</strong> Dos traen suministros más rápido que uno.</li>
+<li><strong>Un anticarro</strong> antes de que aparezca el primer blindado, a un lado del camino y no de frente.</li>
+<li><strong>Un camión de munición</strong>, para que tus hombres no tengan que volver andando a recargar.</li>
+<li><strong>Morteros y reconocimiento</strong>, para pegar a lo que se esconde.</li>
+<li><strong>Vehículos</strong>, siempre con infantería cerca.</li></ol>
+<p class="note">Si te sobran más de 500 suministros, gástalos: guardados no ganan partidas.</p></div></section>
+
+<section class="band" id="teclas"><div class="in"><h2>Teclas que más ayudan</h2><dl>
+<div><dt><kbd>X</kbd></dt><dd>Lanzar humo. Úsalo antes de cruzar campo abierto o si tus hombres están inmovilizados por el fuego.</dd></div>
+<div><dt><kbd>C</kbd></dt><dd>Lanzar una granada donde hagas clic.</dd></div>
+<div><dt><kbd>G</kbd></dt><dd>Disparar un cohete al punto exacto donde hagas clic.</dd></div>
+<div><dt>Clic derecho</dt><dd>Con un camión de munición, sobre un soldado: sigue a ese pelotón. Con zapadores, sobre un tanque dañado: lo reparan.</dd></div></dl></div></section>
+
+<footer class="band"><div class="in"><p>Desarrollado por EL LOBO SOFTWARE.</p><p>Hecho con las descripciones del propio juego, versión 0.1.246. Los consejos de colocación y compra son míos. El juego se actualiza a menudo y puede cambiar.</p>
+<p>La composición de cada equipo es la del modo FRONTLINES con el bando azul. En otros modos puede cambiar.</p></div></footer>
+<script>{
+const $=i=>document.getElementById(i);
+const man='<circle cx="17" cy="7" r="4.5"/><path d="M10 14h14l2 9h-4v10h-4v-8h-2v8h-4V23H8z"/>';
+const I={man,
+gun:'<circle cx="8" cy="14" r="4"/><path d="M2 20h14l4-3h13v3H21l-3 4 4 8h-3l-4-7-5 7H7l3-8H2z"/>',
+tube:'<circle cx="11" cy="9" r="4"/><path d="M4 2l28 8-1 4L3 6zM6 15h11l1 8h-3v10h-3v-8h-2v8H7V23H5z"/>',
+eye:'<path d="M2 17C8 8 26 8 32 17 26 26 8 26 2 17zm15 6a6 6 0 100-12 6 6 0 000 12z"/><circle cx="17" cy="17" r="3"/>',
+mort:'<path d="M20 3l6 3-11 22-6-3zM5 28h16v4H5zM22 16l8 15h-4l-6-11z"/>',
+tool:'<path d="M15 2h4v17h-4zM10 19h14v6c0 5-4 7-7 8-3-1-7-3-7-8z"/>',
+truck:'<path d="M2 9h18v15H2zM22 14h6l4 5v5H22z"/><circle cx="9" cy="26" r="4"/><circle cx="26" cy="26" r="4"/>',
+aa:'<path d="M4 25h26v6H4zM10 17h14v7H10zM12 16L22 2l3 2-9 12zM18 16L28 5l3 2-9 9z"/>',
+med:'<path d="M13 4h8v9h9v8h-9v9h-8v-9H4v-8h9z"/>',
+tank:'<path d="M3 20h28l-3 9H6zM9 12h13v7H9zM22 13h11v3H22z"/>'};
+const lanes=[
+['l1','Por delante','Ven al enemigo primero',[['eye','Reconocimiento'],['eye','Francotiradores']]],
+['l2','En la trinchera','Aguantan la línea',[['man','Fusileros'],['gun','Ametralladora'],['tube','Anticarro']]],
+['l3','Detrás de la línea','Pegan de lejos',[['mort','Morteros'],['tube','ATGM'],['tube','MANPADS'],['tank','Tanque de apoyo']]],
+['l4','Junto a la base','Lo mantienen todo vivo',[['tool','Zapadores'],['truck','Camiones'],['med','Tienda médica'],['aa','Antiaéreo']]]];
+$('lanes').innerHTML=lanes.map(([c,t,s,u])=>`<div class="lane ${c}"><div class="in"><div><b>${t}</b><span>${s}</span></div><ul>${u.map(([i,n])=>`<li><svg viewBox="0 0 34 34" aria-hidden="true">${I[i]}</svg>${n}</li>`).join('')}</ul></div></div>`).join('');
+
+const T=[
+['Infantería en campo abierto','Ametralladora y fusileros','La ametralladora los inmoviliza y los fusileros rematan. Los morteros también valen si van agrupados.','No gastes cohetes anticarro en soldados sueltos.'],
+['Infantería en trincheras','Morteros','Es fuego que cae desde arriba, así que pasa por encima del parapeto. El napalm también vacía trincheras y casas.','Disparar de frente a una trinchera apenas sirve.'],
+['Un tanque cerca','Anticarro','Dispárale por el lado o por detrás: de frente aguanta mucho más. Con el equipo seleccionado, pulsa G y haz clic en el tanque.','Saca a tus hombres de las casas: el tanque las derriba.'],
+['Un tanque lejos','ATGM','Colócalo con clic derecho en un sitio con buena vista. Destruye tanques a mucha distancia.','Tarda en montarse: ponlo antes de que llegue el tanque.'],
+['Un helicóptero','MANPADS o el vehículo antiaéreo','Un solo misil suele derribar un helicóptero de ataque.','El antiaéreo no hace nada contra lo que va por el suelo.'],
+['Drones','Red de camuflaje y ametralladoras','La red protege lo que tapa. Las ametralladoras pueden derribar los drones kamikaze.','No dejes vehículos parados al descubierto.'],
+['Cohetes o artillería','Búnker o trinchera cubierta','Los morteros no entran en una trinchera con techo. Reparte a tus hombres.','No los agrupes junto a camiones de munición: explotan con todo.'],
+['Fuego que no te deja mover','Humo','Pulsa X y haz clic entre el enemigo y tú. Los morteros pueden hacer una cortina más ancha.','No cruces sin humo.']];
+const show=i=>{const[,a,b,c]=T[i];$('answer').innerHTML=`<strong>${a}</strong><p>${b}</p><em>${c}</em>`;[...$('pick').children].forEach((e,j)=>e.setAttribute('aria-pressed',j===i))};
+$('pick').innerHTML=T.map((t,i)=>`<button type="button" id="t${i}">${t[0]}</button>`).join('');
+[...$('pick').children].forEach((e,i)=>e.addEventListener('click',()=>show(i)));show(2);
+
+const card=([n,m,a,b,c])=>`<article><header><h3>${n}</h3>${m?`<span>${m}</span>`:''}</header><p class="use">${a}</p><p>${b}</p>${c?`<p class="no">${c}</p>`:''}</article>`;
+$('inf').innerHTML=[
+['Fusileros','250 · 5 hombres','La base de todo: ocupan y aguantan el terreno.','Mételos en trincheras y casas. En el pelotón van un médico y un lanzacohetes.','Con un solo lanzacohetes no basta contra un tanque.'],
+['Ametralladora','225 · 3 hombres','Inmoviliza al enemigo para que los demás se muevan.','Ponla cubriendo una calle o un campo abierto, ya colocada antes del ataque.','Se mueve más despacio que un fusilero.'],
+['Anticarro','300 · 3 hombres','Destruye vehículos a corta distancia.','Escóndelo y dispara al lado o a la parte de atrás del vehículo.','Lleva pocos cohetes: guárdalos para blindados.'],
+['Reconocimiento','350 · 4 hombres','Descubre al enemigo antes que nadie.','Lleva un tirador y un operador de drones. Que vaya por delante, no en el centro del combate.','Mientras maneja el dron, el operador no dispara.'],
+['Zapadores','250 · 3 hombres','Reparan edificios y vehículos, y cavan.','Clic derecho sobre un tanque dañado y lo arreglan. También desguazan restos y recuperas parte del precio.','No los mandes a primera línea.'],
+['Apoyo','150 · 3 hombres','Mano de obra barata: construyen defensas.','Uno de los tres es ingeniero y arregla orugas de vehículos. Levantan defensas un 10% más rápido.','Poca munición, sin lanzacohetes y se asustan pronto.'],
+['MANPADS','600 · 4 hombres','Dos lanzadores de misiles contra helicópteros.','Colócalos cerca de lo que quieras proteger desde el aire.','Si el enemigo no tiene aviación, no los compres.'],
+['Equipo MANPADS','320 · 2 hombres','Un solo lanzador de misiles contra helicópteros.','Suele bastar con uno para empezar.'],
+['Morteros','450 · 4 hombres','Disparan por encima de muros y dentro de trincheras.','Detrás de la línea, a unos 200 metros como mucho. Disparan a lo que ven tus otros soldados y hacen cortinas de humo.','Se defienden mal si alguien llega hasta ellos.'],
+['Francotiradores','300 · 2 hombres','Un francotirador y su observador: los que más lejos ven de tu infantería.','Escóndelos en un sitio alto con buena vista. Tienen visión térmica, y tus morteros disparan a lo que ellos ven.','Son solo dos: si los descubren, lanza humo con X y sácalos de ahí.'],
+['ATGM','450 · 3 hombres','Misil que destruye tanques desde muy lejos.','Clic derecho para montarlo. Busca una posición alta o con vista larga.','Hay que desmontarlo para moverlo.'],
+['Fuerzas especiales','900 · 5 hombres','Equipo de élite que cae en paracaídas donde hagas clic.','Fusilero, ametralladora, francotirador, lanzacohetes y dron. Van bien para atacar por detrás. Tienen que caer a menos de 400 metros de tus bases.','Solo un equipo a la vez.']].map(card).join('');
+
+$('veh').innerHTML=[
+['IFV + fusileros','1.450 · 12 hombres','Un blindado con cañón que trae dentro un pelotón de fusileros.','Acércalos con el blindado, bájalos a cubierto y deja el vehículo detrás apoyando con el cañón. El M2A3 azul lleva también un misil contra tanques.','Baja a los hombres antes de que le disparen: dentro caen todos juntos.'],
+['APC + fusileros','1.150 · 12 hombres','Un transporte blindado con su pelotón de fusileros.','Más barato que el IFV. Sirve para llegar rápido y cubrir con la ametralladora.','Sin cañón: no lo enfrentes a un tanque.'],
+['2 MRAP + fusileros','1.950 · 13 hombres','Dos camiones protegidos con ametralladora y sus fusileros.','Reparte la tropa en dos vehículos, así un solo cohete no acaba con todos. Van bien por carretera.','No tienen nada contra blindados.'],
+['2 transportes','1.300 · 4 hombres','Dos transportes blindados vacíos, con 16 plazas entre los dos.','Sirven para mover deprisa a la infantería que ya tienes. Déjala bajar antes de llegar al enemigo.','No traen soldados: los 4 hombres son los conductores.'],
+['Artillería','3.000 · 8 hombres','Dos cañones que machacan al enemigo desde muy atrás.','Colócala con clic derecho, lejos del frente, y marca la zona a la que debe disparar. Necesita que alguien vea el objetivo.','Indefensa si el enemigo llega hasta ella.'],
+['Pelotón mecanizado','','Infantería que va con su blindado.','Catorce hombres con su transporte. Los del lanzacohetes van en el techo y el pelotón repara sus propias orugas.','Bájalos antes de entrar en combate cerrado.'],
+['Operador de dron','','Pilota drones que estallan contra el objetivo.','Clic derecho y marca la zona que quieres atacar. Lleva cuatro drones y vuela uno cada vez. También puedes pilotarlo tú con su botón.','Mientras vuela el dron no combate: escóndelo.'],
+['Tanque','','El más fuerte contra casi todo en tierra.','Que avance con infantería detrás: les hace de escudo. Si lo dañan, échalo atrás con humo.','Solo y en una ciudad cae por los lados.'],
+['M2A3 y BMP-3','','Cañón, misil y sitio para un pelotón.','Transportan soldados y además pelean. El misil sirve contra tanques, pero tarda en recargar.','Aguantan menos que un tanque.'],
+['M1130 y BTR-80','','Transporte blindado: diez hombres dentro y seis encima.','Llévalos cerca, bájalos y que la ametralladora cubra.','No están hechos para pelear con tanques.'],
+['MRAP','','Camión protegido con ametralladora pesada.','Lleva siete u ocho hombres y cuatro cajas de munición. Aguanta más de un cohete.','Sin armas contra blindados.'],
+['Technical','','Camioneta con ametralladora pesada, muy rápida.','Para golpear e irse.','Casi sin blindaje.'],
+['Antiaéreo','','Derriba helicópteros y bombarderos con su radar.','Déjalo cerca de la base o detrás de la línea.','No dispara a nada en tierra.'],
+['M119 y Grad','','Artillería que pega desde muy atrás.','El obús M119 se coloca con clic derecho. El Grad lanza 30 cohetes sobre un círculo: asusta más que acierta.','Van sin blindaje: no los acerques.'],
+['TOS-1A','','24 cohetes de enorme explosión a corta distancia.','Haz clic en cada punto y pulsa el botón de disparar.','Si lo destruyen cargado, se lleva por delante todo lo de alrededor.'],
+['Helicóptero de ataque','','Llega a cualquier punto en segundos.','AH-64, Ka-52 o Hind, según el bando. Vuelve a su helipuerto a recargar.','Un solo misil lo derriba: mira antes si hay antiaéreos.'],
+['UH-60','','Deja doce soldados con cuerdas donde quieras.','Lleva ametralladoras contra infantería.','No tiene cohetes contra tanques.'],
+['Excavadora','','Cava trincheras mucho más rápido que tus hombres.','También ayuda a levantar edificios. Dibuja la línea con ella seleccionada.','Sin armas ni blindaje.'],
+['Vehículo utilitario','','Transporte ligero sin armas.','Lleva heridos a la tienda médica, prisioneros y munición al frente. También transporta un pelotón.','No lo metas en combate.'],
+['Katyusha','','Camión de cohetes de los rebeldes.','Menos cohetes y menos alcance que el Grad, pero recarga antes.','Poca puntería y ningún blindaje.'],
+['Scud','','Un misil balístico a cualquier punto del mapa.','Tarda en prepararse y luego vuelve a la base a recargar.','Solo un misil cada vez.'],
+['4x4','','El vehículo de tierra más rápido, de los rebeldes.','Lleva tres fusileros que disparan en marcha.','No lo dejes parado.'],
+['Dron terrestre','','Robot con dos bombas de mortero encima.','Acércalo al enemigo y hazlo explotar.','Un solo cohete lo para.'],
+['Camión radar','','Activa tu radar.','Abre el helipuerto, el silo y el bombardeo.','Protégelo.'],
+['Carro puente','','Tiende un puente para cruzar el río.','Solo hace falta en mapas con río. Necesita los muelles.']].map(card).join('');
+
+const row=([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`;
+$('def').innerHTML=[
+['Base avanzada','Tu segunda base, cerca del frente. Tiene su propio camión y su carretera, y guarda munición.'],
+['Puesto avanzado','Posición delante de la base con dos ametralladoras, sacos y alambrada. Arrastra para orientarlo al enemigo.'],
+['Camión de suministros','Trae el dinero del juego a la base. Si lo destruyen o cortan su carretera, la base se queda seca.'],
+['Camión de munición','Lleva munición a tus soldados y cañones. No trae suministros.'],
+['Tienda médica','Recoge y cura heridos. Entrena camilleros y compra la ambulancia desde ella.'],
+['Cuartel','Entrena la infantería.'],['Fábrica','Construye los vehículos.'],['I+D','Desbloquea lo que pone "requiere investigación".'],
+['Helipuerto','Para comprar helicópteros y que vuelvan a recargar.'],
+['Trinchera','La mejor protección barata. Sirve para disparar a cubierto y moverse.'],
+['Alambrada','Los soldados a pie tienen que rodearla. Ponla donde llegue tu ametralladora.'],
+['Minas','Se colocan siguiendo la línea que dibujes. Ponlas en los caminos por donde entra el enemigo.'],
+['Zanja y obstáculos anticarro','Los vehículos no pueden cruzar los obstáculos. Sirven para obligarlos a ir por donde tú quieras.'],
+['Red de camuflaje','Protege de los drones lo que está debajo.'],
+['Búnker','Un techo sobre una trinchera ya cavada. No entran morteros ni drones, y aguanta varios disparos de tanque.'],
+['Búnker de hormigón','Trinchera cuadrada con techo de hormigón y dieciséis troneras. Muy difícil de romper. Clic derecho con soldados seleccionados para ocuparlo.'],
+['Muro de hormigón','Cobertura que aguanta mucho castigo.'],
+['Muro protector','Un muro para cubrirte.'],
+['Línea defensiva','Coloca de una vez trincheras, alambrada, armas, obstáculos y minas en la línea que dibujes.'],
+['Camilleros','Recogen a tus heridos y los llevan a la tienda médica.'],
+['Muelles','Van junto al río. Desbloquean el carro puente.'],
+['Silo de misiles','Construye y lanza la bomba nuclear. Si lo destruyen, se pierde con él.'],
+['Torre','Torre de vigilancia de piedra con sacos arriba. La defienden los hombres que mandes subir.'],
+['Depósito de suministros','Un almacén pequeño cerca del combate.'],
+['Sacos terreros','Protegen el frente de una trinchera ya cavada. Las balas se paran en los sacos y tus hombres disparan por las aberturas.'],
+['Túnel','Solo rebeldes. Tus hombres lo cavan por debajo del mapa para moverse sin que los vean.'],
+['Acceso al túnel','Solo rebeldes. Trampilla con escalera para entrar y salir. Es lo primero que tienes que poner para hacer un túnel.'],
+['Cuartel subterráneo','Solo rebeldes. Un cuartel dentro de los túneles: tus hombres aparecen bajo tierra.'],
+['Puesto médico del túnel','Solo rebeldes. Cura heridos como la tienda médica, pero bajo tierra.'],
+['Carga C4','Solo rebeldes. Al explotar, derrumba un tramo de túnel. Sirve para cortar el paso si el enemigo entra.'],
+['Foso de estacas','Solo rebeldes. Un foso tapado dentro del túnel.'],
+['Cable trampa','Solo rebeldes. Una granada atada a un cable que cruza el túnel.'],
+['Tronco con púas','Solo rebeldes. Cae balanceándose por el túnel cuando alguien lo activa.'],
+['Derrumbe','Solo rebeldes. Deja caer el techo del túnel sobre quien lo active.'],
+['Bomba trampa (IED)','Solo rebeldes. Una bomba disfrazada de basura con un cable. Salta si el enemigo pisa el cable, si le disparan o cuando tú la detones.'],
+['Ametralladora fija','Un arma montada que usa el soldado que mandes a ella.']].map(row).join('');
+$('air').innerHTML=[
+['Bombardeo','Marcas dónde cae la primera bomba y hacia dónde vuela el avión. Bueno contra una línea entera.'],
+['A-10 o Su-35','Un avión ataca dentro de un círculo: misiles a los vehículos, cañón a los soldados.'],
+['Bomba guiada','Arrasa todo alrededor de un punto que tus hombres puedan ver.'],
+['Napalm','Dos bidones en línea. Nadie sobrevive dentro del fuego, ni en trincheras ni en casas.'],
+['Lanzaminas','Un B-52 siembra minas en una franja. Desaparecen a los pocos minutos.'],
+['Dron kamikaze','Barato. Va contra un tanque, un edificio o el suelo. Las ametralladoras pueden derribarlo.'],
+['Bomba nuclear','Sale de un silo con una cuenta atrás que ven todos. Si destruyes el silo antes, no sale.']].map(row).join('');
+}</script></body></html>
