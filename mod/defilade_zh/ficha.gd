@@ -119,7 +119,7 @@ func _card_under_mouse() -> Control:
 	for card in _cards:
 		if not card.is_visible_in_tree() or not Rect2(Vector2.ZERO, card.size).has_point(card.get_local_mouse_position()):
 			continue
-		if hovered != null and hovered != card and not card.is_ancestor_of(hovered):
+		if hovered != null and hovered != card and not card.is_ancestor_of(hovered) and not hovered.is_ancestor_of(card):
 			continue
 		if _clipped_away(card):
 			continue
