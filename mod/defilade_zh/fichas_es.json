@@ -19,7 +19,7 @@
   "stats": [
    [
     "Arma",
-    "Ametralladora"
+    "Ametralladora PKM"
    ],
    [
     "Cinta",
@@ -28,6 +28,10 @@
    [
     "Cadencia",
     "800 disparos/min"
+   ],
+   [
+    "Recarga",
+    "6,2 s"
    ]
   ]
  },
@@ -39,11 +43,15 @@
   "stats": [
    [
     "Arma",
-    "Lanzacohetes"
+    "RPG, 4 cohetes por tirador"
    ],
    [
-    "Objetivo",
-    "Vehículos y casas"
+    "Alcance",
+    "11-58 m; 90 m si está parado"
+   ],
+   [
+    "Tejado",
+    "Doble de alcance"
    ]
   ]
  },
@@ -67,7 +75,21 @@
   "name": "Zapadores",
   "use": "Reparan edificios y vehículos, y cavan.",
   "how": "Clic derecho sobre un tanque dañado y lo arreglan. También desguazan restos y recuperas parte del precio.",
-  "avoid": "No los mandes a primera línea."
+  "avoid": "No los mandes a primera línea.",
+  "stats": [
+   [
+    "Equipo",
+    "Zapador y 2 fusileros"
+   ],
+   [
+    "Obras",
+    "10 % más rápido"
+   ],
+   [
+    "Repara",
+    "Orugas de vehículos"
+   ]
+  ]
  },
  "SUPPORT SQUAD": {
   "name": "Apoyo",
@@ -83,11 +105,15 @@
   "stats": [
    [
     "Arma",
-    "Misil antiaéreo"
+    "Verba, 2 misiles"
    ],
    [
-    "Helicóptero",
-    "Cae de 1 impacto"
+    "Alcance",
+    "26-160 m; 208 m en tejado"
+   ],
+   [
+    "Objetivo",
+    "Solo aeronaves"
    ]
   ]
  },
@@ -99,11 +125,15 @@
   "stats": [
    [
     "Arma",
-    "Misil antiaéreo"
+    "Verba, 2 misiles"
    ],
    [
-    "Helicóptero",
-    "Cae de 1 impacto"
+    "Alcance",
+    "26-160 m; 208 m en tejado"
+   ],
+   [
+    "Objetivo",
+    "Solo aeronaves"
    ]
   ]
  },
@@ -115,15 +145,19 @@
   "stats": [
    [
     "Arma",
-    "Mortero de 60 mm"
+    "2 morteros de 60 mm"
    ],
    [
     "Alcance",
-    "De 42 a 210 m"
+    "42-210 m"
    ],
    [
-    "Munición",
-    "18 granadas por mortero"
+    "En Frentes",
+    "80-1400 m, 72 granadas"
+   ],
+   [
+    "Recargar",
+    "3 cajas de munición"
    ]
   ]
  },
@@ -135,15 +169,19 @@
   "stats": [
    [
     "Arma",
-    "Mortero de 60 mm"
+    "2 morteros de 60 mm"
    ],
    [
     "Alcance",
-    "De 42 a 210 m"
+    "42-210 m"
    ],
    [
-    "Munición",
-    "18 granadas por mortero"
+    "En Frentes",
+    "80-1400 m, 72 granadas"
+   ],
+   [
+    "Recargar",
+    "3 cajas de munición"
    ]
   ]
  },
@@ -155,15 +193,19 @@
   "stats": [
    [
     "Arma",
-    "Mortero de 60 mm"
+    "2 morteros de 60 mm"
    ],
    [
     "Alcance",
-    "De 42 a 210 m"
+    "42-210 m"
    ],
    [
-    "Munición",
-    "18 granadas por mortero"
+    "En Frentes",
+    "80-1400 m, 72 granadas"
+   ],
+   [
+    "Recargar",
+    "3 cajas de munición"
    ]
   ]
  },
@@ -171,7 +213,29 @@
   "name": "ATGM",
   "use": "Misil que destruye tanques desde muy lejos.",
   "how": "Clic derecho para montarlo. Busca una posición alta o con vista larga.",
-  "avoid": "Hay que desmontarlo para moverlo."
+  "avoid": "Hay que desmontarlo para moverlo.",
+  "stats": [
+   [
+    "Arma",
+    "Spike, 2 misiles"
+   ],
+   [
+    "Alcance",
+    "32-200 m"
+   ],
+   [
+    "Impacto",
+    "Golpea el techo del vehículo"
+   ],
+   [
+    "Acierto",
+    "80 % en escaramuza"
+   ],
+   [
+    "Recarga",
+    "Trae 2 más de base o camión"
+   ]
+  ]
  },
  "SPECIAL FORCES": {
   "name": "Fuerzas especiales",
@@ -186,6 +250,10 @@
    [
     "Despliegue",
     "Hasta 400 m de tus bases"
+   ],
+   [
+    "Moral",
+    "Nunca se rinden"
    ]
   ]
  },
@@ -208,20 +276,24 @@
   "avoid": "Baja a los hombres antes de que le disparen: dentro caen todos juntos.",
   "stats": [
    [
-    "M2A3",
-    "Cañón y misil TOW"
+    "Cañón",
+    "96 m, 30 disparos"
+   ],
+   [
+    "Recarga",
+    "9 s"
+   ],
+   [
+    "Misiles",
+    "4, 18-180 m, solo parado"
    ],
    [
     "BMP-3",
-    "Cañones de 30 y 100 mm, y misil"
+    "Y cañón de 100 mm a 125 m"
    ],
    [
-    "Misil TOW",
-    "2 de frente o 1 de lado a un tanque"
-   ],
-   [
-    "Recarga TOW",
-    "45 s"
+    "En Frentes",
+    "Cañón 154 m, misil 288 m"
    ]
   ]
  },
@@ -233,11 +305,15 @@
   "stats": [
    [
     "M1130",
-    "Ametralladora .50"
+    "Ametralladora 12,7 mm, 92 m"
    ],
    [
     "BTR-80",
-    "Ametralladora de 14,5 mm"
+    "Cañón 14,5 mm, 98 m"
+   ],
+   [
+    "Daña",
+    "Vehículos ligeros"
    ]
   ]
  },
@@ -249,7 +325,11 @@
   "stats": [
    [
     "Arma",
-    "Ametralladora pesada"
+    "Ametralladora pesada, 84 m"
+   ],
+   [
+    "Antiaéreo",
+    "También dispara a aeronaves"
    ],
    [
     "Munición",
@@ -269,7 +349,11 @@
   "stats": [
    [
     "Arma",
-    "Ametralladora pesada"
+    "Ametralladora pesada, 84 m"
+   ],
+   [
+    "Antiaéreo",
+    "También dispara a aeronaves"
    ],
    [
     "Munición",
@@ -289,7 +373,11 @@
   "stats": [
    [
     "Arma",
-    "Ametralladora pesada"
+    "Ametralladora pesada, 84 m"
+   ],
+   [
+    "Antiaéreo",
+    "También dispara a aeronaves"
    ],
    [
     "Munición",
@@ -305,7 +393,21 @@
   "name": "2 transportes",
   "use": "Dos transportes blindados vacíos, con 16 plazas entre los dos.",
   "how": "Sirven para mover deprisa a la infantería que ya tienes. Déjala bajar antes de llegar al enemigo.",
-  "avoid": "No traen soldados: los 4 hombres son los conductores."
+  "avoid": "No traen soldados: los 4 hombres son los conductores.",
+  "stats": [
+   [
+    "Arma",
+    "Ninguna"
+   ],
+   [
+    "Pasajeros",
+    "10 dentro"
+   ],
+   [
+    "Encima",
+    "4 en M113, 6 en MT-LB"
+   ]
+  ]
  },
  "ARTILLERY": {
   "name": "Artillería",
@@ -414,6 +516,14 @@
     "4 drones FPV, uno cada vez"
    ],
    [
+    "Batería",
+    "82 s"
+   ],
+   [
+    "Objetivo",
+    "Vehículos primero"
+   ],
+   [
     "Aciertan",
     "Llegan cerca de la mitad"
    ]
@@ -430,6 +540,14 @@
     "4 drones FPV, uno cada vez"
    ],
    [
+    "Batería",
+    "82 s"
+   ],
+   [
+    "Objetivo",
+    "Vehículos primero"
+   ],
+   [
     "Aciertan",
     "Llegan cerca de la mitad"
    ]
@@ -439,37 +557,169 @@
   "name": "Tanque",
   "use": "El más fuerte contra casi todo en tierra.",
   "how": "Que avance con infantería detrás: les hace de escudo. Si lo dañan, échalo atrás con humo.",
-  "avoid": "Solo y en una ciudad cae por los lados."
+  "avoid": "Solo y en una ciudad cae por los lados.",
+  "stats": [
+   [
+    "A tropas",
+    "105 m"
+   ],
+   [
+    "A blindados",
+    "240 m"
+   ],
+   [
+    "En Frentes",
+    "168 m y 384 m"
+   ],
+   [
+    "Munición",
+    "24 proyectiles"
+   ],
+   [
+    "Recarga",
+    "13,5 s"
+   ]
+  ]
  },
  "M1A2": {
   "name": "Tanque",
   "use": "El más fuerte contra casi todo en tierra.",
   "how": "Que avance con infantería detrás: les hace de escudo. Si lo dañan, échalo atrás con humo.",
-  "avoid": "Solo y en una ciudad cae por los lados."
+  "avoid": "Solo y en una ciudad cae por los lados.",
+  "stats": [
+   [
+    "A tropas",
+    "105 m"
+   ],
+   [
+    "A blindados",
+    "240 m"
+   ],
+   [
+    "En Frentes",
+    "168 m y 384 m"
+   ],
+   [
+    "Munición",
+    "24 proyectiles"
+   ],
+   [
+    "Recarga",
+    "13,5 s"
+   ]
+  ]
  },
  "2A7V": {
   "name": "Tanque",
   "use": "El más fuerte contra casi todo en tierra.",
   "how": "Que avance con infantería detrás: les hace de escudo. Si lo dañan, échalo atrás con humo.",
-  "avoid": "Solo y en una ciudad cae por los lados."
+  "avoid": "Solo y en una ciudad cae por los lados.",
+  "stats": [
+   [
+    "A tropas",
+    "105 m"
+   ],
+   [
+    "A blindados",
+    "240 m"
+   ],
+   [
+    "En Frentes",
+    "168 m y 384 m"
+   ],
+   [
+    "Munición",
+    "24 proyectiles"
+   ],
+   [
+    "Recarga",
+    "13,5 s"
+   ]
+  ]
  },
  "T-90": {
   "name": "Tanque",
   "use": "El más fuerte contra casi todo en tierra.",
   "how": "Que avance con infantería detrás: les hace de escudo. Si lo dañan, échalo atrás con humo.",
-  "avoid": "Solo y en una ciudad cae por los lados."
+  "avoid": "Solo y en una ciudad cae por los lados.",
+  "stats": [
+   [
+    "A tropas",
+    "105 m"
+   ],
+   [
+    "A blindados",
+    "240 m"
+   ],
+   [
+    "En Frentes",
+    "168 m y 384 m"
+   ],
+   [
+    "Munición",
+    "24 proyectiles"
+   ],
+   [
+    "Recarga",
+    "13,5 s"
+   ]
+  ]
  },
  "T-90M": {
   "name": "Tanque",
   "use": "El más fuerte contra casi todo en tierra.",
   "how": "Que avance con infantería detrás: les hace de escudo. Si lo dañan, échalo atrás con humo.",
-  "avoid": "Solo y en una ciudad cae por los lados."
+  "avoid": "Solo y en una ciudad cae por los lados.",
+  "stats": [
+   [
+    "A tropas",
+    "105 m"
+   ],
+   [
+    "A blindados",
+    "240 m"
+   ],
+   [
+    "En Frentes",
+    "168 m y 384 m"
+   ],
+   [
+    "Munición",
+    "24 proyectiles"
+   ],
+   [
+    "Recarga",
+    "13,5 s"
+   ]
+  ]
  },
  "T-72": {
   "name": "Tanque",
   "use": "El más fuerte contra casi todo en tierra.",
   "how": "Que avance con infantería detrás: les hace de escudo. Si lo dañan, échalo atrás con humo.",
-  "avoid": "Solo y en una ciudad cae por los lados."
+  "avoid": "Solo y en una ciudad cae por los lados.",
+  "stats": [
+   [
+    "A tropas",
+    "105 m"
+   ],
+   [
+    "A blindados",
+    "240 m"
+   ],
+   [
+    "En Frentes",
+    "168 m y 384 m"
+   ],
+   [
+    "Munición",
+    "24 proyectiles"
+   ],
+   [
+    "Recarga",
+    "13,5 s"
+   ]
+  ]
  },
  "M2A3": {
   "name": "M2A3 y BMP-3",
@@ -478,24 +728,24 @@
   "avoid": "Aguantan menos que un tanque.",
   "stats": [
    [
-    "M2A3",
-    "Cañón y misil TOW"
+    "Cañón",
+    "96 m, 30 disparos"
+   ],
+   [
+    "Recarga",
+    "9 s"
+   ],
+   [
+    "Misiles",
+    "4, 18-180 m, solo parado"
    ],
    [
     "BMP-3",
-    "Cañones de 30 y 100 mm, y misil"
+    "Y cañón de 100 mm a 125 m"
    ],
    [
     "Pasajeros",
     "10 dentro"
-   ],
-   [
-    "Misil TOW",
-    "2 de frente o 1 de lado"
-   ],
-   [
-    "Recarga TOW",
-    "45 s"
    ]
   ]
  },
@@ -506,24 +756,24 @@
   "avoid": "Aguantan menos que un tanque.",
   "stats": [
    [
-    "M2A3",
-    "Cañón y misil TOW"
+    "Cañón",
+    "96 m, 30 disparos"
+   ],
+   [
+    "Recarga",
+    "9 s"
+   ],
+   [
+    "Misiles",
+    "4, 18-180 m, solo parado"
    ],
    [
     "BMP-3",
-    "Cañones de 30 y 100 mm, y misil"
+    "Y cañón de 100 mm a 125 m"
    ],
    [
     "Pasajeros",
     "10 dentro"
-   ],
-   [
-    "Misil TOW",
-    "2 de frente o 1 de lado"
-   ],
-   [
-    "Recarga TOW",
-    "45 s"
    ]
   ]
  },
@@ -535,11 +785,11 @@
   "stats": [
    [
     "M1130",
-    "Ametralladora .50"
+    "Ametralladora 12,7 mm, 92 m"
    ],
    [
     "BTR-80",
-    "Ametralladora de 14,5 mm"
+    "Cañón 14,5 mm, 98 m"
    ],
    [
     "Pasajeros",
@@ -555,11 +805,11 @@
   "stats": [
    [
     "M1130",
-    "Ametralladora .50"
+    "Ametralladora 12,7 mm, 92 m"
    ],
    [
     "BTR-80",
-    "Ametralladora de 14,5 mm"
+    "Cañón 14,5 mm, 98 m"
    ],
    [
     "Pasajeros",
@@ -575,15 +825,15 @@
   "stats": [
    [
     "Arma",
-    "Ametralladora pesada"
+    "Ametralladora pesada, 84 m"
+   ],
+   [
+    "Antiaéreo",
+    "También dispara a aeronaves"
    ],
    [
     "Pasajeros",
     "7 u 8"
-   ],
-   [
-    "Munición",
-    "4 cajas"
    ],
    [
     "Aguanta",
@@ -604,12 +854,20 @@
   "avoid": "No dispara a nada en tierra.",
   "stats": [
    [
-    "Azul",
-    "Dos cañones de 35 mm"
+    "Gepard",
+    "2 cañones 35 mm, 9-230 m"
    ],
    [
-    "Rojo",
-    "Misiles guiados"
+    "Munición",
+    "640, recarga 36 s"
+   ],
+   [
+    "Kub",
+    "3 misiles, 44-260 m"
+   ],
+   [
+    "Sin aviones",
+    "Gepard tira a tropas a 120 m"
    ]
   ]
  },
@@ -620,12 +878,20 @@
   "avoid": "No dispara a nada en tierra.",
   "stats": [
    [
-    "Azul",
-    "Dos cañones de 35 mm"
+    "Gepard",
+    "2 cañones 35 mm, 9-230 m"
    ],
    [
-    "Rojo",
-    "Misiles guiados"
+    "Munición",
+    "640, recarga 36 s"
+   ],
+   [
+    "Kub",
+    "3 misiles, 44-260 m"
+   ],
+   [
+    "Sin aviones",
+    "Gepard tira a tropas a 120 m"
    ]
   ]
  },
@@ -637,11 +903,19 @@
   "stats": [
    [
     "M119",
-    "Obús de 105 mm, 8 disparos"
+    "Obús de 105 mm, 12 disparos"
+   ],
+   [
+    "Alcance M119",
+    "72-260 m, 1 cada 11 s"
    ],
    [
     "Grad",
-    "30 cohetes, hasta 170 m"
+    "Cohetes, 45-170 m"
+   ],
+   [
+    "Recarga Grad",
+    "30 s y 6 cajas"
    ]
   ]
  },
@@ -653,11 +927,19 @@
   "stats": [
    [
     "M119",
-    "Obús de 105 mm, 8 disparos"
+    "Obús de 105 mm, 12 disparos"
+   ],
+   [
+    "Alcance M119",
+    "72-260 m, 1 cada 11 s"
    ],
    [
     "Grad",
-    "30 cohetes, hasta 170 m"
+    "Cohetes, 45-170 m"
+   ],
+   [
+    "Recarga Grad",
+    "30 s y 6 cajas"
    ]
   ]
  },
@@ -670,6 +952,18 @@
    [
     "Arma",
     "24 cohetes termobáricos"
+   ],
+   [
+    "Alcance",
+    "50-110 m"
+   ],
+   [
+    "En Frentes",
+    "220 m"
+   ],
+   [
+    "Recarga",
+    "45 s y 10 cajas"
    ]
   ]
  },
@@ -680,8 +974,20 @@
   "avoid": "Un solo misil lo derriba: mira antes si hay antiaéreos.",
   "stats": [
    [
-    "Arma",
-    "Cohetes; cañón según modelo"
+    "AH-64",
+    "38 cohetes y 8 Hellfire"
+   ],
+   [
+    "Hind",
+    "16 cohetes y 12 pasajeros"
+   ],
+   [
+    "Ka-52",
+    "40 cohetes, sin cañón"
+   ],
+   [
+    "Rearme",
+    "1 min en su helipuerto"
    ],
    [
     "Aguanta",
@@ -696,8 +1002,20 @@
   "avoid": "Un solo misil lo derriba: mira antes si hay antiaéreos.",
   "stats": [
    [
-    "Arma",
-    "Cohetes; cañón según modelo"
+    "AH-64",
+    "38 cohetes y 8 Hellfire"
+   ],
+   [
+    "Hind",
+    "16 cohetes y 12 pasajeros"
+   ],
+   [
+    "Ka-52",
+    "40 cohetes, sin cañón"
+   ],
+   [
+    "Rearme",
+    "1 min en su helipuerto"
    ],
    [
     "Aguanta",
@@ -712,8 +1030,20 @@
   "avoid": "Un solo misil lo derriba: mira antes si hay antiaéreos.",
   "stats": [
    [
-    "Arma",
-    "Cohetes; cañón según modelo"
+    "AH-64",
+    "38 cohetes y 8 Hellfire"
+   ],
+   [
+    "Hind",
+    "16 cohetes y 12 pasajeros"
+   ],
+   [
+    "Ka-52",
+    "40 cohetes, sin cañón"
+   ],
+   [
+    "Rearme",
+    "1 min en su helipuerto"
    ],
    [
     "Aguanta",
@@ -728,8 +1058,20 @@
   "avoid": "Un solo misil lo derriba: mira antes si hay antiaéreos.",
   "stats": [
    [
-    "Arma",
-    "Cohetes; cañón según modelo"
+    "AH-64",
+    "38 cohetes y 8 Hellfire"
+   ],
+   [
+    "Hind",
+    "16 cohetes y 12 pasajeros"
+   ],
+   [
+    "Ka-52",
+    "40 cohetes, sin cañón"
+   ],
+   [
+    "Rearme",
+    "1 min en su helipuerto"
    ],
    [
     "Aguanta",
@@ -744,8 +1086,20 @@
   "avoid": "Un solo misil lo derriba: mira antes si hay antiaéreos.",
   "stats": [
    [
-    "Arma",
-    "Cohetes; cañón según modelo"
+    "AH-64",
+    "38 cohetes y 8 Hellfire"
+   ],
+   [
+    "Hind",
+    "16 cohetes y 12 pasajeros"
+   ],
+   [
+    "Ka-52",
+    "40 cohetes, sin cañón"
+   ],
+   [
+    "Rearme",
+    "1 min en su helipuerto"
    ],
    [
     "Aguanta",
@@ -760,8 +1114,20 @@
   "avoid": "Un solo misil lo derriba: mira antes si hay antiaéreos.",
   "stats": [
    [
-    "Arma",
-    "Cohetes; cañón según modelo"
+    "AH-64",
+    "38 cohetes y 8 Hellfire"
+   ],
+   [
+    "Hind",
+    "16 cohetes y 12 pasajeros"
+   ],
+   [
+    "Ka-52",
+    "40 cohetes, sin cañón"
+   ],
+   [
+    "Rearme",
+    "1 min en su helipuerto"
    ],
    [
     "Aguanta",
@@ -776,8 +1142,20 @@
   "avoid": "Un solo misil lo derriba: mira antes si hay antiaéreos.",
   "stats": [
    [
-    "Arma",
-    "Cohetes; cañón según modelo"
+    "AH-64",
+    "38 cohetes y 8 Hellfire"
+   ],
+   [
+    "Hind",
+    "16 cohetes y 12 pasajeros"
+   ],
+   [
+    "Ka-52",
+    "40 cohetes, sin cañón"
+   ],
+   [
+    "Rearme",
+    "1 min en su helipuerto"
    ],
    [
     "Aguanta",
@@ -793,7 +1171,11 @@
   "stats": [
    [
     "Arma",
-    "2 ametralladoras minigun"
+    "2 ametralladoras de puerta"
+   ],
+   [
+    "Alcance",
+    "88 m"
    ],
    [
     "Pasajeros",
@@ -809,7 +1191,11 @@
   "stats": [
    [
     "Arma",
-    "2 ametralladoras minigun"
+    "2 ametralladoras de puerta"
+   ],
+   [
+    "Alcance",
+    "88 m"
    ],
    [
     "Pasajeros",
@@ -831,7 +1217,11 @@
   "stats": [
    [
     "Puente",
-    "40 m"
+    "32-37,5 m"
+   ],
+   [
+    "Tarda",
+    "Unos 20 s"
    ]
   ]
  },
@@ -869,7 +1259,21 @@
   "name": "Tienda médica",
   "use": "Recoge y cura heridos. Entrena camilleros y compra la ambulancia desde ella.",
   "how": "",
-  "avoid": ""
+  "avoid": "",
+  "stats": [
+   [
+    "Camilleros",
+    "3 por tienda"
+   ],
+   [
+    "Alcance",
+    "Hasta 170 m"
+   ],
+   [
+    "Cura",
+    "30 s dentro"
+   ]
+  ]
  },
  "BARRACKS": {
   "name": "Cuartel",
@@ -911,19 +1315,53 @@
   "name": "Minas",
   "use": "Se colocan siguiendo la línea que dibujes. Ponlas en los caminos por donde entra el enemigo.",
   "how": "",
-  "avoid": ""
+  "avoid": "",
+  "stats": [
+   [
+    "Mata",
+    "A 3,6 m"
+   ],
+   [
+    "Onda",
+    "Hasta 8 m"
+   ],
+   [
+    "Detección",
+    "La ve un enemigo a 15 m"
+   ]
+  ]
  },
  "TANK TRENCH": {
   "name": "Zanja y obstáculos anticarro",
   "use": "Los vehículos no pueden cruzar los obstáculos. Sirven para obligarlos a ir por donde tú quieras.",
   "how": "",
-  "avoid": ""
+  "avoid": "",
+  "stats": [
+   [
+    "Protección",
+    "-30 % de frente y lados"
+   ],
+   [
+    "Excavar",
+    "45 s; excavadora 20 s"
+   ]
+  ]
  },
  "TANK TRAPS": {
   "name": "Zanja y obstáculos anticarro",
   "use": "Los vehículos no pueden cruzar los obstáculos. Sirven para obligarlos a ir por donde tú quieras.",
   "how": "",
-  "avoid": ""
+  "avoid": "",
+  "stats": [
+   [
+    "Protección",
+    "-30 % de frente y lados"
+   ],
+   [
+    "Excavar",
+    "45 s; excavadora 20 s"
+   ]
+  ]
  },
  "CAMO NET": {
   "name": "Red de camuflaje",
@@ -957,11 +1395,19 @@
   "stats": [
    [
     "Arma",
-    "7 cohetes"
+    "Cohetes muy dispersos"
    ],
    [
     "Alcance",
     "Hasta 136 m"
+   ],
+   [
+    "Recarga",
+    "12 s y 2 cajas"
+   ],
+   [
+    "Aguanta",
+    "Cae de 1 cohete"
    ]
   ]
  },
@@ -969,7 +1415,25 @@
   "name": "Scud",
   "use": "Un misil balístico a cualquier punto del mapa.",
   "how": "Tarda en prepararse y luego vuelve a la base a recargar.",
-  "avoid": "Solo un misil cada vez."
+  "avoid": "Solo un misil cada vez.",
+  "stats": [
+   [
+    "Lanzamiento",
+    "41 s tras el clic"
+   ],
+   [
+    "Alcance",
+    "110-182 m"
+   ],
+   [
+    "Mata",
+    "A 59 m; nada pasados 98 m"
+   ],
+   [
+    "Recarga",
+    "Solo en base, 120 s"
+   ]
+  ]
  },
  "4X4": {
   "name": "4x4",
@@ -980,6 +1444,10 @@
    [
     "Dentro",
     "Conductor y 3 fusileros"
+   ],
+   [
+    "Velocidad",
+    "El más rápido en tierra"
    ]
   ]
  },
@@ -1009,7 +1477,17 @@
   "name": "Búnker de hormigón",
   "use": "Trinchera cuadrada con techo de hormigón y dieciséis troneras. Muy difícil de romper. Clic derecho con soldados seleccionados para ocuparlo.",
   "how": "",
-  "avoid": ""
+  "avoid": "",
+  "stats": [
+   [
+    "Tamaño",
+    "16 m de lado"
+   ],
+   [
+    "Troneras",
+    "16"
+   ]
+  ]
  },
  "CONCRETE WALL": {
   "name": "Muro de hormigón",
@@ -1115,7 +1593,7 @@
   "stats": [
    [
     "Arma",
-    "Ametralladora"
+    "Ametralladora PKM"
    ],
    [
     "Cinta",
@@ -1124,6 +1602,10 @@
    [
     "Cadencia",
     "800 disparos/min"
+   ],
+   [
+    "Recarga",
+    "6,2 s"
    ]
   ]
  },
@@ -1135,11 +1617,15 @@
   "stats": [
    [
     "Arma",
-    "Lanzacohetes"
+    "RPG, 4 cohetes por tirador"
    ],
    [
-    "Objetivo",
-    "Vehículos y casas"
+    "Alcance",
+    "11-58 m; 90 m si está parado"
+   ],
+   [
+    "Tejado",
+    "Doble de alcance"
    ]
   ]
  },
@@ -1163,7 +1649,21 @@
   "name": "Zapadores",
   "use": "Reparan edificios y vehículos, y cavan.",
   "how": "Clic derecho sobre un tanque dañado y lo arreglan. También desguazan restos y recuperas parte del precio.",
-  "avoid": "No los mandes a primera línea."
+  "avoid": "No los mandes a primera línea.",
+  "stats": [
+   [
+    "Equipo",
+    "Zapador y 2 fusileros"
+   ],
+   [
+    "Obras",
+    "10 % más rápido"
+   ],
+   [
+    "Repara",
+    "Orugas de vehículos"
+   ]
+  ]
  },
  "APOYO": {
   "name": "Apoyo",
@@ -1179,11 +1679,15 @@
   "stats": [
    [
     "Arma",
-    "Misil antiaéreo"
+    "Verba, 2 misiles"
    ],
    [
-    "Helicóptero",
-    "Cae de 1 impacto"
+    "Alcance",
+    "26-160 m; 208 m en tejado"
+   ],
+   [
+    "Objetivo",
+    "Solo aeronaves"
    ]
   ]
  },
@@ -1195,15 +1699,19 @@
   "stats": [
    [
     "Arma",
-    "Mortero de 60 mm"
+    "2 morteros de 60 mm"
    ],
    [
     "Alcance",
-    "De 42 a 210 m"
+    "42-210 m"
    ],
    [
-    "Munición",
-    "18 granadas por mortero"
+    "En Frentes",
+    "80-1400 m, 72 granadas"
+   ],
+   [
+    "Recargar",
+    "3 cajas de munición"
    ]
   ]
  },
@@ -1215,15 +1723,19 @@
   "stats": [
    [
     "Arma",
-    "Mortero de 60 mm"
+    "2 morteros de 60 mm"
    ],
    [
     "Alcance",
-    "De 42 a 210 m"
+    "42-210 m"
    ],
    [
-    "Munición",
-    "18 granadas por mortero"
+    "En Frentes",
+    "80-1400 m, 72 granadas"
+   ],
+   [
+    "Recargar",
+    "3 cajas de munición"
    ]
   ]
  },
@@ -1231,7 +1743,29 @@
   "name": "ATGM",
   "use": "Misil que destruye tanques desde muy lejos.",
   "how": "Clic derecho para montarlo. Busca una posición alta o con vista larga.",
-  "avoid": "Hay que desmontarlo para moverlo."
+  "avoid": "Hay que desmontarlo para moverlo.",
+  "stats": [
+   [
+    "Arma",
+    "Spike, 2 misiles"
+   ],
+   [
+    "Alcance",
+    "32-200 m"
+   ],
+   [
+    "Impacto",
+    "Golpea el techo del vehículo"
+   ],
+   [
+    "Acierto",
+    "80 % en escaramuza"
+   ],
+   [
+    "Recarga",
+    "Trae 2 más de base o camión"
+   ]
+  ]
  },
  "F. ESPEC.": {
   "name": "Fuerzas especiales",
@@ -1246,6 +1780,10 @@
    [
     "Despliegue",
     "Hasta 400 m de tus bases"
+   ],
+   [
+    "Moral",
+    "Nunca se rinden"
    ]
   ]
  },
@@ -1262,20 +1800,24 @@
   "avoid": "Baja a los hombres antes de que le disparen: dentro caen todos juntos.",
   "stats": [
    [
-    "M2A3",
-    "Cañón y misil TOW"
+    "Cañón",
+    "96 m, 30 disparos"
+   ],
+   [
+    "Recarga",
+    "9 s"
+   ],
+   [
+    "Misiles",
+    "4, 18-180 m, solo parado"
    ],
    [
     "BMP-3",
-    "Cañones de 30 y 100 mm, y misil"
+    "Y cañón de 100 mm a 125 m"
    ],
    [
-    "Misil TOW",
-    "2 de frente o 1 de lado a un tanque"
-   ],
-   [
-    "Recarga TOW",
-    "45 s"
+    "En Frentes",
+    "Cañón 154 m, misil 288 m"
    ]
   ]
  },
@@ -1287,11 +1829,15 @@
   "stats": [
    [
     "M1130",
-    "Ametralladora .50"
+    "Ametralladora 12,7 mm, 92 m"
    ],
    [
     "BTR-80",
-    "Ametralladora de 14,5 mm"
+    "Cañón 14,5 mm, 98 m"
+   ],
+   [
+    "Daña",
+    "Vehículos ligeros"
    ]
   ]
  },
@@ -1303,7 +1849,11 @@
   "stats": [
    [
     "Arma",
-    "Ametralladora pesada"
+    "Ametralladora pesada, 84 m"
+   ],
+   [
+    "Antiaéreo",
+    "También dispara a aeronaves"
    ],
    [
     "Munición",
@@ -1319,7 +1869,21 @@
   "name": "2 transportes",
   "use": "Dos transportes blindados vacíos, con 16 plazas entre los dos.",
   "how": "Sirven para mover deprisa a la infantería que ya tienes. Déjala bajar antes de llegar al enemigo.",
-  "avoid": "No traen soldados: los 4 hombres son los conductores."
+  "avoid": "No traen soldados: los 4 hombres son los conductores.",
+  "stats": [
+   [
+    "Arma",
+    "Ninguna"
+   ],
+   [
+    "Pasajeros",
+    "10 dentro"
+   ],
+   [
+    "Encima",
+    "4 en M113, 6 en MT-LB"
+   ]
+  ]
  },
  "ARTILLERÍA": {
   "name": "Artillería",
@@ -1452,6 +2016,14 @@
     "4 drones FPV, uno cada vez"
    ],
    [
+    "Batería",
+    "82 s"
+   ],
+   [
+    "Objetivo",
+    "Vehículos primero"
+   ],
+   [
     "Aciertan",
     "Llegan cerca de la mitad"
    ]
@@ -1468,6 +2040,14 @@
     "4 drones FPV, uno cada vez"
    ],
    [
+    "Batería",
+    "82 s"
+   ],
+   [
+    "Objetivo",
+    "Vehículos primero"
+   ],
+   [
     "Aciertan",
     "Llegan cerca de la mitad"
    ]
@@ -1477,7 +2057,29 @@
   "name": "Tanque",
   "use": "El más fuerte contra casi todo en tierra.",
   "how": "Que avance con infantería detrás: les hace de escudo. Si lo dañan, échalo atrás con humo.",
-  "avoid": "Solo y en una ciudad cae por los lados."
+  "avoid": "Solo y en una ciudad cae por los lados.",
+  "stats": [
+   [
+    "A tropas",
+    "105 m"
+   ],
+   [
+    "A blindados",
+    "240 m"
+   ],
+   [
+    "En Frentes",
+    "168 m y 384 m"
+   ],
+   [
+    "Munición",
+    "24 proyectiles"
+   ],
+   [
+    "Recarga",
+    "13,5 s"
+   ]
+  ]
  },
  "ANTIAÉREO": {
   "name": "Antiaéreo",
@@ -1486,12 +2088,20 @@
   "avoid": "No dispara a nada en tierra.",
   "stats": [
    [
-    "Azul",
-    "Dos cañones de 35 mm"
+    "Gepard",
+    "2 cañones 35 mm, 9-230 m"
    ],
    [
-    "Rojo",
-    "Misiles guiados"
+    "Munición",
+    "640, recarga 36 s"
+   ],
+   [
+    "Kub",
+    "3 misiles, 44-260 m"
+   ],
+   [
+    "Sin aviones",
+    "Gepard tira a tropas a 120 m"
    ]
   ]
  },
@@ -1503,11 +2113,19 @@
   "stats": [
    [
     "M119",
-    "Obús de 105 mm, 8 disparos"
+    "Obús de 105 mm, 12 disparos"
+   ],
+   [
+    "Alcance M119",
+    "72-260 m, 1 cada 11 s"
    ],
    [
     "Grad",
-    "30 cohetes, hasta 170 m"
+    "Cohetes, 45-170 m"
+   ],
+   [
+    "Recarga Grad",
+    "30 s y 6 cajas"
    ]
   ]
  },
@@ -1518,8 +2136,20 @@
   "avoid": "Un solo misil lo derriba: mira antes si hay antiaéreos.",
   "stats": [
    [
-    "Arma",
-    "Cohetes; cañón según modelo"
+    "AH-64",
+    "38 cohetes y 8 Hellfire"
+   ],
+   [
+    "Hind",
+    "16 cohetes y 12 pasajeros"
+   ],
+   [
+    "Ka-52",
+    "40 cohetes, sin cañón"
+   ],
+   [
+    "Rearme",
+    "1 min en su helipuerto"
    ],
    [
     "Aguanta",
@@ -1541,7 +2171,11 @@
   "stats": [
    [
     "Puente",
-    "40 m"
+    "32-37,5 m"
+   ],
+   [
+    "Tarda",
+    "Unos 20 s"
    ]
   ]
  },
@@ -1597,7 +2231,21 @@
   "name": "Tienda médica",
   "use": "Recoge y cura heridos. Entrena camilleros y compra la ambulancia desde ella.",
   "how": "",
-  "avoid": ""
+  "avoid": "",
+  "stats": [
+   [
+    "Camilleros",
+    "3 por tienda"
+   ],
+   [
+    "Alcance",
+    "Hasta 170 m"
+   ],
+   [
+    "Cura",
+    "30 s dentro"
+   ]
+  ]
  },
  "CUARTEL": {
   "name": "Cuartel",
@@ -1645,25 +2293,69 @@
   "name": "Minas",
   "use": "Se colocan siguiendo la línea que dibujes. Ponlas en los caminos por donde entra el enemigo.",
   "how": "",
-  "avoid": ""
+  "avoid": "",
+  "stats": [
+   [
+    "Mata",
+    "A 3,6 m"
+   ],
+   [
+    "Onda",
+    "Hasta 8 m"
+   ],
+   [
+    "Detección",
+    "La ve un enemigo a 15 m"
+   ]
+  ]
  },
  "ZANJA ANTICARRO": {
   "name": "Zanja y obstáculos anticarro",
   "use": "Los vehículos no pueden cruzar los obstáculos. Sirven para obligarlos a ir por donde tú quieras.",
   "how": "",
-  "avoid": ""
+  "avoid": "",
+  "stats": [
+   [
+    "Protección",
+    "-30 % de frente y lados"
+   ],
+   [
+    "Excavar",
+    "45 s; excavadora 20 s"
+   ]
+  ]
  },
  "OBSTÁCULOS ANTICARRO": {
   "name": "Zanja y obstáculos anticarro",
   "use": "Los vehículos no pueden cruzar los obstáculos. Sirven para obligarlos a ir por donde tú quieras.",
   "how": "",
-  "avoid": ""
+  "avoid": "",
+  "stats": [
+   [
+    "Protección",
+    "-30 % de frente y lados"
+   ],
+   [
+    "Excavar",
+    "45 s; excavadora 20 s"
+   ]
+  ]
  },
  "OBST. ANTICARRO": {
   "name": "Zanja y obstáculos anticarro",
   "use": "Los vehículos no pueden cruzar los obstáculos. Sirven para obligarlos a ir por donde tú quieras.",
   "how": "",
-  "avoid": ""
+  "avoid": "",
+  "stats": [
+   [
+    "Protección",
+    "-30 % de frente y lados"
+   ],
+   [
+    "Excavar",
+    "45 s; excavadora 20 s"
+   ]
+  ]
  },
  "MALLA CAMUFLAJE": {
   "name": "Red de camuflaje",
@@ -1709,11 +2401,19 @@
   "stats": [
    [
     "Arma",
-    "7 cohetes"
+    "Cohetes muy dispersos"
    ],
    [
     "Alcance",
     "Hasta 136 m"
+   ],
+   [
+    "Recarga",
+    "12 s y 2 cajas"
+   ],
+   [
+    "Aguanta",
+    "Cae de 1 cohete"
    ]
   ]
  },
@@ -1743,13 +2443,33 @@
   "name": "Búnker de hormigón",
   "use": "Trinchera cuadrada con techo de hormigón y dieciséis troneras. Muy difícil de romper. Clic derecho con soldados seleccionados para ocuparlo.",
   "how": "",
-  "avoid": ""
+  "avoid": "",
+  "stats": [
+   [
+    "Tamaño",
+    "16 m de lado"
+   ],
+   [
+    "Troneras",
+    "16"
+   ]
+  ]
  },
  "BÚNKER DE HORMIGÓN": {
   "name": "Búnker de hormigón",
   "use": "Trinchera cuadrada con techo de hormigón y dieciséis troneras. Muy difícil de romper. Clic derecho con soldados seleccionados para ocuparlo.",
   "how": "",
-  "avoid": ""
+  "avoid": "",
+  "stats": [
+   [
+    "Tamaño",
+    "16 m de lado"
+   ],
+   [
+    "Troneras",
+    "16"
+   ]
+  ]
  },
  "MURO HORMIGÓN": {
   "name": "Muro de hormigón",
@@ -1826,6 +2546,12 @@
  "BOMBAS": {
   "name": "Bombardeo",
   "use": "Marcas dónde cae la primera bomba y hacia dónde vuela el avión. Bueno contra una línea entera.",
+  "how": "",
+  "avoid": ""
+ },
+ "ATAQUE A-10": {
+  "name": "A-10 o Su-35",
+  "use": "Un avión ataca dentro de un círculo: misiles a los vehículos, cañón a los soldados.",
   "how": "",
   "avoid": ""
  },
