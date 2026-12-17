@@ -1,0 +1,67 @@
+# Defilade Español + Info
+
+Mod de [Defilade](https://store.steampowered.com/app/5246700/) que pone el juego en español y te explica cada unidad antes de comprarla.
+
+Desarrollado por EL LOBO SOFTWARE.
+
+## Qué añade
+
+- **El juego en español**: menús, partidas, unidades y avisos.
+- **Panel de información con F2**: pon el ratón sobre una unidad, un edificio o un ataque y verás para qué sirve, cómo usarlo, qué evitar y sus datos.
+- **Nombres que caben en las fichas**, sin textos cortados.
+- **Manual de unidades**: una página que se abre en el navegador, con todo explicado.
+
+## Instalar
+
+1. Descarga el ZIP de la [última versión](https://github.com/MegaStartBlue/defilade-es-info/releases/latest).
+2. Haz clic derecho en el archivo y elige **Extraer todo**.
+3. Cierra Defilade y haz doble clic en **INSTALAR.bat**.
+
+Ya está: abre el juego desde Steam y deja su idioma en **English**, porque el español lo pone el mod.
+
+El instalador busca el juego en tus bibliotecas de Steam.
+Windows puede avisar de que el archivo es desconocido, porque no lleva firma digital.
+Cada versión publica el SHA-256 de su ZIP para que puedas comprobarlo.
+
+### Actualizar o quitar
+
+- **Actualizar**: descarga la versión nueva y repite los mismos pasos.
+- **Quitar**: haz doble clic en **DESINSTALAR.bat** y el juego vuelve a estar como antes.
+
+### A mano
+
+En Steam, haz clic derecho en Defilade > **Administrar > Ver archivos locales**.
+Copia ahí `hid.dll` y la carpeta `defilade_zh`, junto a `Defilade.exe`.
+
+## Estado
+
+Hecho para la versión 0.1.246 del juego completo de Steam.
+El panel F2 se ha probado con el bando azul; faltan por probar el rojo y los rebeldes.
+Si una ficha no se reconoce o ves un texto en inglés, abre un aviso en [Issues](https://github.com/MegaStartBlue/defilade-es-info/issues) con una captura.
+
+## Para desarrollar
+
+| Carpeta | Qué contiene |
+|---|---|
+| `mod/` | Lo que se copia al juego |
+| `manual/` | El manual, de donde salen los textos del panel F2 |
+| `tools/` | Herramientas, en Node.js y sin dependencias |
+| `docs/` | Decisiones del proyecto y créditos originales |
+
+| Orden | Qué hace |
+|---|---|
+| `node tools/build-unit-info.js` | Pasa los textos del manual al panel F2 |
+| `node tools/check.js` | Comprueba los datos del mod |
+| `node tools/install.js` | Lo instala en tu juego y guarda una copia de lo anterior |
+| `node tools/build-package.js` | Crea el ZIP en `dist/` con la versión de `mod/defilade_zh/VERSION` |
+
+## Créditos y licencias
+
+- **EL LOBO SOFTWARE**: esta edición, el panel F2 y el manual de unidades.
+- **[linkdeb](https://www.nexusmods.com/defilade/mods/92)**: la traducción al castellano de la que parte este mod (CC BY 4.0).
+- **[Minidoracat](https://github.com/Minidoracat/Defilade_zh)**: Defilade_zh, el cargador y el código de traducción (MIT).
+- **Inter**: la fuente (SIL Open Font License 1.1).
+
+Los detalles están en [LICENSE.md](LICENSE.md).
+Es un mod no oficial y no incluye archivos del juego.
+Defilade y sus textos originales pertenecen a RBGames.
