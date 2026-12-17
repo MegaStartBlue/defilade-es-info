@@ -1,0 +1,35 @@
+Créditos y licencias · Defilade_es
+==================================
+
+Este paquete es una adaptación al español del mod Defilade_zh:
+
+  Defilade_zh · Copyright (c) Minidoracat
+  https://github.com/Minidoracat/Defilade_zh
+  - Código (scripts .gd, cargadores macOS y Windows, herramientas): licencia MIT
+    (licenses/LICENSE-MIT-Defilade_zh.txt).
+  - Textos de traducción y datos (po, patrones): CC BY 4.0
+    (licenses/LICENSE-CC-BY-4.0.txt).
+
+Los cargadores libgodotsteam.macos.template_release.universal.dylib (macOS)
+y hid.dll (Windows) son los binarios MIT publicados por Minidoracat en la
+release v0.2.3 de Defilade_zh, sin modificar. El texto de la licencia MIT
+está en licenses/LICENSE-MIT-Defilade_zh.txt.
+
+Cambios respecto al original (resumen):
+- Versión pública, no oficial.
+- Nuevo idioma "es": traducción al español de España hecha desde los textos
+  originales en inglés (data/es.po, CC BY 4.0, como obra derivada).
+- Sin datos ICU ni fuentes chinas; se incluye Inter como fuente de respaldo
+  para caracteres latinos.
+- Subtítulos del tutorial divididos por palabras en vez de por cláusulas chinas.
+- Ajuste de línea normal por espacios (sin el ajuste especial del chino).
+- Sin comprobación de actualizaciones ni enlaces del proyecto chino.
+
+Fuente Inter: Copyright 2020 The Inter Project Authors
+(https://github.com/rsms/inter), SIL Open Font License 1.1
+(licenses/OFL-Inter.txt).
+
+DEFILADE es un juego de RBGames. Este mod no es oficial.
+
+Licencia de esta traducción al español: CC BY 4.0 (obra derivada de Defilade_zh).
+Al compartirla hay que mantener estos créditos.

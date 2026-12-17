@@ -1,0 +1,1862 @@
+{
+ "RIFLE SQUAD": {
+  "name": "Fusileros",
+  "use": "La base de todo: ocupan y aguantan el terreno.",
+  "how": "Mételos en trincheras y casas. En el pelotón van un médico y un lanzacohetes.",
+  "avoid": "Con un solo lanzacohetes no basta contra un tanque."
+ },
+ "RIFLES": {
+  "name": "Fusileros",
+  "use": "La base de todo: ocupan y aguantan el terreno.",
+  "how": "Mételos en trincheras y casas. En el pelotón van un médico y un lanzacohetes.",
+  "avoid": "Con un solo lanzacohetes no basta contra un tanque."
+ },
+ "MG TEAM": {
+  "name": "Ametralladora",
+  "use": "Inmoviliza al enemigo para que los demás se muevan.",
+  "how": "Ponla cubriendo una calle o un campo abierto, ya colocada antes del ataque.",
+  "avoid": "Se mueve más despacio que un fusilero.",
+  "stats": [
+   [
+    "Arma",
+    "Ametralladora"
+   ],
+   [
+    "Cinta",
+    "100 balas"
+   ],
+   [
+    "Cadencia",
+    "800 disparos/min"
+   ]
+  ]
+ },
+ "AT TEAM": {
+  "name": "Anticarro",
+  "use": "Destruye vehículos a corta distancia.",
+  "how": "Escóndelo y dispara al lado o a la parte de atrás del vehículo.",
+  "avoid": "Lleva pocos cohetes: guárdalos para blindados.",
+  "stats": [
+   [
+    "Arma",
+    "Lanzacohetes"
+   ],
+   [
+    "Objetivo",
+    "Vehículos y casas"
+   ]
+  ]
+ },
+ "RECON TEAM": {
+  "name": "Reconocimiento",
+  "use": "Descubre al enemigo antes que nadie.",
+  "how": "Lleva un tirador y un operador de drones. Que vaya por delante, no en el centro del combate.",
+  "avoid": "Mientras maneja el dron, el operador no dispara.",
+  "stats": [
+   [
+    "Equipo",
+    "Tirador y operador de drones"
+   ],
+   [
+    "Tirador",
+    "58 de daño a 74 m"
+   ]
+  ]
+ },
+ "ENGINEERS": {
+  "name": "Zapadores",
+  "use": "Reparan edificios y vehículos, y cavan.",
+  "how": "Clic derecho sobre un tanque dañado y lo arreglan. También desguazan restos y recuperas parte del precio.",
+  "avoid": "No los mandes a primera línea."
+ },
+ "SUPPORT SQUAD": {
+  "name": "Apoyo",
+  "use": "Mano de obra barata: construyen defensas.",
+  "how": "Uno de los tres es ingeniero y arregla orugas de vehículos. Levantan defensas un 10% más rápido.",
+  "avoid": "Poca munición, sin lanzacohetes y se asustan pronto."
+ },
+ "MANPADS": {
+  "name": "MANPADS",
+  "use": "Dos lanzadores de misiles contra helicópteros.",
+  "how": "Colócalos cerca de lo que quieras proteger desde el aire.",
+  "avoid": "Si el enemigo no tiene aviación, no los compres.",
+  "stats": [
+   [
+    "Arma",
+    "Misil antiaéreo"
+   ],
+   [
+    "Helicóptero",
+    "Cae de 1 impacto"
+   ]
+  ]
+ },
+ "MANPADS TEAM": {
+  "name": "Equipo MANPADS",
+  "use": "Un solo lanzador de misiles contra helicópteros.",
+  "how": "Suele bastar con uno para empezar.",
+  "avoid": "",
+  "stats": [
+   [
+    "Arma",
+    "Misil antiaéreo"
+   ],
+   [
+    "Helicóptero",
+    "Cae de 1 impacto"
+   ]
+  ]
+ },
+ "MORTAR SECTION": {
+  "name": "Morteros",
+  "use": "Disparan por encima de muros y dentro de trincheras.",
+  "how": "Detrás de la línea, a unos 200 metros como mucho. Disparan a lo que ven tus otros soldados y hacen cortinas de humo.",
+  "avoid": "Se defienden mal si alguien llega hasta ellos.",
+  "stats": [
+   [
+    "Arma",
+    "Mortero de 60 mm"
+   ],
+   [
+    "Alcance",
+    "De 42 a 210 m"
+   ],
+   [
+    "Munición",
+    "18 granadas por mortero"
+   ]
+  ]
+ },
+ "MORTARS": {
+  "name": "Morteros",
+  "use": "Disparan por encima de muros y dentro de trincheras.",
+  "how": "Detrás de la línea, a unos 200 metros como mucho. Disparan a lo que ven tus otros soldados y hacen cortinas de humo.",
+  "avoid": "Se defienden mal si alguien llega hasta ellos.",
+  "stats": [
+   [
+    "Arma",
+    "Mortero de 60 mm"
+   ],
+   [
+    "Alcance",
+    "De 42 a 210 m"
+   ],
+   [
+    "Munición",
+    "18 granadas por mortero"
+   ]
+  ]
+ },
+ "MORTAR TEAM": {
+  "name": "Morteros",
+  "use": "Disparan por encima de muros y dentro de trincheras.",
+  "how": "Detrás de la línea, a unos 200 metros como mucho. Disparan a lo que ven tus otros soldados y hacen cortinas de humo.",
+  "avoid": "Se defienden mal si alguien llega hasta ellos.",
+  "stats": [
+   [
+    "Arma",
+    "Mortero de 60 mm"
+   ],
+   [
+    "Alcance",
+    "De 42 a 210 m"
+   ],
+   [
+    "Munición",
+    "18 granadas por mortero"
+   ]
+  ]
+ },
+ "ATGM TEAM": {
+  "name": "ATGM",
+  "use": "Misil que destruye tanques desde muy lejos.",
+  "how": "Clic derecho para montarlo. Busca una posición alta o con vista larga.",
+  "avoid": "Hay que desmontarlo para moverlo."
+ },
+ "SPECIAL FORCES": {
+  "name": "Fuerzas especiales",
+  "use": "Equipo de élite que cae en paracaídas donde hagas clic.",
+  "how": "Fusilero, ametralladora, francotirador, lanzacohetes y dron. Van bien para atacar por detrás. Tienen que caer a menos de 400 metros de tus bases.",
+  "avoid": "Solo un equipo a la vez.",
+  "stats": [
+   [
+    "Equipo",
+    "Ametralladora, francotirador, RPG y dron"
+   ],
+   [
+    "Despliegue",
+    "Hasta 400 m de tus bases"
+   ]
+  ]
+ },
+ "SNIPER PAIR": {
+  "name": "Francotiradores",
+  "use": "Un francotirador y su observador: los que más lejos ven de tu infantería.",
+  "how": "Escóndelos en un sitio alto con buena vista. Tienen visión térmica, y tus morteros disparan a lo que ellos ven.",
+  "avoid": "Son solo dos: si los descubren, lanza humo con X y sácalos de ahí."
+ },
+ "RECON SQUAD": {
+  "name": "Francotiradores",
+  "use": "Un francotirador y su observador: los que más lejos ven de tu infantería.",
+  "how": "Escóndelos en un sitio alto con buena vista. Tienen visión térmica, y tus morteros disparan a lo que ellos ven.",
+  "avoid": "Son solo dos: si los descubren, lanza humo con X y sácalos de ahí."
+ },
+ "IFV + RIFLES": {
+  "name": "IFV + fusileros",
+  "use": "Un blindado con cañón que trae dentro un pelotón de fusileros.",
+  "how": "Acércalos con el blindado, bájalos a cubierto y deja el vehículo detrás apoyando con el cañón. El M2A3 azul lleva también un misil contra tanques.",
+  "avoid": "Baja a los hombres antes de que le disparen: dentro caen todos juntos.",
+  "stats": [
+   [
+    "M2A3",
+    "Cañón y misil TOW"
+   ],
+   [
+    "BMP-3",
+    "Cañones de 30 y 100 mm, y misil"
+   ],
+   [
+    "Misil TOW",
+    "2 de frente o 1 de lado a un tanque"
+   ],
+   [
+    "Recarga TOW",
+    "45 s"
+   ]
+  ]
+ },
+ "APC + RIFLES": {
+  "name": "APC + fusileros",
+  "use": "Un transporte blindado con su pelotón de fusileros.",
+  "how": "Más barato que el IFV. Sirve para llegar rápido y cubrir con la ametralladora.",
+  "avoid": "Sin cañón: no lo enfrentes a un tanque.",
+  "stats": [
+   [
+    "M1130",
+    "Ametralladora .50"
+   ],
+   [
+    "BTR-80",
+    "Ametralladora de 14,5 mm"
+   ]
+  ]
+ },
+ "2 MAXXPRO + RIFLES": {
+  "name": "2 MRAP + fusileros",
+  "use": "Dos camiones protegidos con ametralladora y sus fusileros.",
+  "how": "Reparte la tropa en dos vehículos, así un solo cohete no acaba con todos. Van bien por carretera.",
+  "avoid": "No tienen nada contra blindados.",
+  "stats": [
+   [
+    "Arma",
+    "Ametralladora pesada"
+   ],
+   [
+    "Munición",
+    "4 cajas por camión"
+   ],
+   [
+    "Aguanta",
+    "Más de 1 cohete"
+   ]
+  ]
+ },
+ "2 KOZAK-5 + RIFLES": {
+  "name": "2 MRAP + fusileros",
+  "use": "Dos camiones protegidos con ametralladora y sus fusileros.",
+  "how": "Reparte la tropa en dos vehículos, así un solo cohete no acaba con todos. Van bien por carretera.",
+  "avoid": "No tienen nada contra blindados.",
+  "stats": [
+   [
+    "Arma",
+    "Ametralladora pesada"
+   ],
+   [
+    "Munición",
+    "4 cajas por camión"
+   ],
+   [
+    "Aguanta",
+    "Más de 1 cohete"
+   ]
+  ]
+ },
+ "2 MRAP + RIFLES": {
+  "name": "2 MRAP + fusileros",
+  "use": "Dos camiones protegidos con ametralladora y sus fusileros.",
+  "how": "Reparte la tropa en dos vehículos, así un solo cohete no acaba con todos. Van bien por carretera.",
+  "avoid": "No tienen nada contra blindados.",
+  "stats": [
+   [
+    "Arma",
+    "Ametralladora pesada"
+   ],
+   [
+    "Munición",
+    "4 cajas por camión"
+   ],
+   [
+    "Aguanta",
+    "Más de 1 cohete"
+   ]
+  ]
+ },
+ "CARRIERS": {
+  "name": "2 transportes",
+  "use": "Dos transportes blindados vacíos, con 16 plazas entre los dos.",
+  "how": "Sirven para mover deprisa a la infantería que ya tienes. Déjala bajar antes de llegar al enemigo.",
+  "avoid": "No traen soldados: los 4 hombres son los conductores."
+ },
+ "ARTILLERY": {
+  "name": "Artillería",
+  "use": "Dos cañones que machacan al enemigo desde muy atrás.",
+  "how": "Colócala con clic derecho, lejos del frente, y marca la zona a la que debe disparar. Necesita que alguien vea el objetivo.",
+  "avoid": "Indefensa si el enemigo llega hasta ella."
+ },
+ "THE TOWER": {
+  "name": "Torre",
+  "use": "Torre de vigilancia de piedra con sacos arriba. La defienden los hombres que mandes subir.",
+  "how": "",
+  "avoid": ""
+ },
+ "TOWER": {
+  "name": "Torre",
+  "use": "Torre de vigilancia de piedra con sacos arriba. La defienden los hombres que mandes subir.",
+  "how": "",
+  "avoid": ""
+ },
+ "SUPPLY DUMP": {
+  "name": "Depósito de suministros",
+  "use": "Un almacén pequeño cerca del combate.",
+  "how": "",
+  "avoid": ""
+ },
+ "SANDBAGS": {
+  "name": "Sacos terreros",
+  "use": "Protegen el frente de una trinchera ya cavada. Las balas se paran en los sacos y tus hombres disparan por las aberturas.",
+  "how": "",
+  "avoid": ""
+ },
+ "TUNNEL": {
+  "name": "Túnel",
+  "use": "Solo rebeldes. Tus hombres lo cavan por debajo del mapa para moverse sin que los vean.",
+  "how": "",
+  "avoid": ""
+ },
+ "TUNNEL HATCH": {
+  "name": "Acceso al túnel",
+  "use": "Solo rebeldes. Trampilla con escalera para entrar y salir. Es lo primero que tienes que poner para hacer un túnel.",
+  "how": "",
+  "avoid": ""
+ },
+ "TUNNEL BARRACKS": {
+  "name": "Cuartel subterráneo",
+  "use": "Solo rebeldes. Un cuartel dentro de los túneles: tus hombres aparecen bajo tierra.",
+  "how": "",
+  "avoid": ""
+ },
+ "TUNNEL AID POST": {
+  "name": "Puesto médico del túnel",
+  "use": "Solo rebeldes. Cura heridos como la tienda médica, pero bajo tierra.",
+  "how": "",
+  "avoid": ""
+ },
+ "C4 CHARGE": {
+  "name": "Carga C4",
+  "use": "Solo rebeldes. Al explotar, derrumba un tramo de túnel. Sirve para cortar el paso si el enemigo entra.",
+  "how": "",
+  "avoid": ""
+ },
+ "PUNJI PIT": {
+  "name": "Foso de estacas",
+  "use": "Solo rebeldes. Un foso tapado dentro del túnel.",
+  "how": "",
+  "avoid": ""
+ },
+ "TRIPWIRE": {
+  "name": "Cable trampa",
+  "use": "Solo rebeldes. Una granada atada a un cable que cruza el túnel.",
+  "how": "",
+  "avoid": ""
+ },
+ "SPIKE LOG": {
+  "name": "Tronco con púas",
+  "use": "Solo rebeldes. Cae balanceándose por el túnel cuando alguien lo activa.",
+  "how": "",
+  "avoid": ""
+ },
+ "DEADFALL": {
+  "name": "Derrumbe",
+  "use": "Solo rebeldes. Deja caer el techo del túnel sobre quien lo active.",
+  "how": "",
+  "avoid": ""
+ },
+ "IED": {
+  "name": "Bomba trampa (IED)",
+  "use": "Solo rebeldes. Una bomba disfrazada de basura con un cable. Salta si el enemigo pisa el cable, si le disparan o cuando tú la detones.",
+  "how": "",
+  "avoid": ""
+ },
+ "MECH SQUAD": {
+  "name": "Pelotón mecanizado",
+  "use": "Infantería que va con su blindado.",
+  "how": "Catorce hombres con su transporte. Los del lanzacohetes van en el techo y el pelotón repara sus propias orugas.",
+  "avoid": "Bájalos antes de entrar en combate cerrado."
+ },
+ "DRONE OP": {
+  "name": "Operador de dron",
+  "use": "Pilota drones que estallan contra el objetivo.",
+  "how": "Clic derecho y marca la zona que quieres atacar. Lleva cuatro drones y vuela uno cada vez. También puedes pilotarlo tú con su botón.",
+  "avoid": "Mientras vuela el dron no combate: escóndelo.",
+  "stats": [
+   [
+    "Arma",
+    "4 drones FPV, uno cada vez"
+   ],
+   [
+    "Aciertan",
+    "Llegan cerca de la mitad"
+   ]
+  ]
+ },
+ "DRONE TEAM": {
+  "name": "Operador de dron",
+  "use": "Pilota drones que estallan contra el objetivo.",
+  "how": "Clic derecho y marca la zona que quieres atacar. Lleva cuatro drones y vuela uno cada vez. También puedes pilotarlo tú con su botón.",
+  "avoid": "Mientras vuela el dron no combate: escóndelo.",
+  "stats": [
+   [
+    "Arma",
+    "4 drones FPV, uno cada vez"
+   ],
+   [
+    "Aciertan",
+    "Llegan cerca de la mitad"
+   ]
+  ]
+ },
+ "TANK": {
+  "name": "Tanque",
+  "use": "El más fuerte contra casi todo en tierra.",
+  "how": "Que avance con infantería detrás: les hace de escudo. Si lo dañan, échalo atrás con humo.",
+  "avoid": "Solo y en una ciudad cae por los lados."
+ },
+ "M1A2": {
+  "name": "Tanque",
+  "use": "El más fuerte contra casi todo en tierra.",
+  "how": "Que avance con infantería detrás: les hace de escudo. Si lo dañan, échalo atrás con humo.",
+  "avoid": "Solo y en una ciudad cae por los lados."
+ },
+ "2A7V": {
+  "name": "Tanque",
+  "use": "El más fuerte contra casi todo en tierra.",
+  "how": "Que avance con infantería detrás: les hace de escudo. Si lo dañan, échalo atrás con humo.",
+  "avoid": "Solo y en una ciudad cae por los lados."
+ },
+ "T-90": {
+  "name": "Tanque",
+  "use": "El más fuerte contra casi todo en tierra.",
+  "how": "Que avance con infantería detrás: les hace de escudo. Si lo dañan, échalo atrás con humo.",
+  "avoid": "Solo y en una ciudad cae por los lados."
+ },
+ "T-90M": {
+  "name": "Tanque",
+  "use": "El más fuerte contra casi todo en tierra.",
+  "how": "Que avance con infantería detrás: les hace de escudo. Si lo dañan, échalo atrás con humo.",
+  "avoid": "Solo y en una ciudad cae por los lados."
+ },
+ "T-72": {
+  "name": "Tanque",
+  "use": "El más fuerte contra casi todo en tierra.",
+  "how": "Que avance con infantería detrás: les hace de escudo. Si lo dañan, échalo atrás con humo.",
+  "avoid": "Solo y en una ciudad cae por los lados."
+ },
+ "M2A3": {
+  "name": "M2A3 y BMP-3",
+  "use": "Cañón, misil y sitio para un pelotón.",
+  "how": "Transportan soldados y además pelean. El misil sirve contra tanques, pero tarda en recargar.",
+  "avoid": "Aguantan menos que un tanque.",
+  "stats": [
+   [
+    "M2A3",
+    "Cañón y misil TOW"
+   ],
+   [
+    "BMP-3",
+    "Cañones de 30 y 100 mm, y misil"
+   ],
+   [
+    "Pasajeros",
+    "10 dentro"
+   ],
+   [
+    "Misil TOW",
+    "2 de frente o 1 de lado"
+   ],
+   [
+    "Recarga TOW",
+    "45 s"
+   ]
+  ]
+ },
+ "BMP-3": {
+  "name": "M2A3 y BMP-3",
+  "use": "Cañón, misil y sitio para un pelotón.",
+  "how": "Transportan soldados y además pelean. El misil sirve contra tanques, pero tarda en recargar.",
+  "avoid": "Aguantan menos que un tanque.",
+  "stats": [
+   [
+    "M2A3",
+    "Cañón y misil TOW"
+   ],
+   [
+    "BMP-3",
+    "Cañones de 30 y 100 mm, y misil"
+   ],
+   [
+    "Pasajeros",
+    "10 dentro"
+   ],
+   [
+    "Misil TOW",
+    "2 de frente o 1 de lado"
+   ],
+   [
+    "Recarga TOW",
+    "45 s"
+   ]
+  ]
+ },
+ "M1130": {
+  "name": "M1130 y BTR-80",
+  "use": "Transporte blindado: diez hombres dentro y seis encima.",
+  "how": "Llévalos cerca, bájalos y que la ametralladora cubra.",
+  "avoid": "No están hechos para pelear con tanques.",
+  "stats": [
+   [
+    "M1130",
+    "Ametralladora .50"
+   ],
+   [
+    "BTR-80",
+    "Ametralladora de 14,5 mm"
+   ],
+   [
+    "Pasajeros",
+    "10 dentro y 6 encima"
+   ]
+  ]
+ },
+ "BTR-80": {
+  "name": "M1130 y BTR-80",
+  "use": "Transporte blindado: diez hombres dentro y seis encima.",
+  "how": "Llévalos cerca, bájalos y que la ametralladora cubra.",
+  "avoid": "No están hechos para pelear con tanques.",
+  "stats": [
+   [
+    "M1130",
+    "Ametralladora .50"
+   ],
+   [
+    "BTR-80",
+    "Ametralladora de 14,5 mm"
+   ],
+   [
+    "Pasajeros",
+    "10 dentro y 6 encima"
+   ]
+  ]
+ },
+ "MRAP": {
+  "name": "MRAP",
+  "use": "Camión protegido con ametralladora pesada.",
+  "how": "Lleva siete u ocho hombres y cuatro cajas de munición. Aguanta más de un cohete.",
+  "avoid": "Sin armas contra blindados.",
+  "stats": [
+   [
+    "Arma",
+    "Ametralladora pesada"
+   ],
+   [
+    "Pasajeros",
+    "7 u 8"
+   ],
+   [
+    "Munición",
+    "4 cajas"
+   ],
+   [
+    "Aguanta",
+    "Más de 1 cohete"
+   ]
+  ]
+ },
+ "TECHNICAL": {
+  "name": "Technical",
+  "use": "Camioneta con ametralladora pesada, muy rápida.",
+  "how": "Para golpear e irse.",
+  "avoid": "Casi sin blindaje."
+ },
+ "AIR DEFENCE": {
+  "name": "Antiaéreo",
+  "use": "Derriba helicópteros y bombarderos con su radar.",
+  "how": "Déjalo cerca de la base o detrás de la línea.",
+  "avoid": "No dispara a nada en tierra.",
+  "stats": [
+   [
+    "Azul",
+    "Dos cañones de 35 mm"
+   ],
+   [
+    "Rojo",
+    "Misiles guiados"
+   ]
+  ]
+ },
+ "FLAKPANZER": {
+  "name": "Antiaéreo",
+  "use": "Derriba helicópteros y bombarderos con su radar.",
+  "how": "Déjalo cerca de la base o detrás de la línea.",
+  "avoid": "No dispara a nada en tierra.",
+  "stats": [
+   [
+    "Azul",
+    "Dos cañones de 35 mm"
+   ],
+   [
+    "Rojo",
+    "Misiles guiados"
+   ]
+  ]
+ },
+ "M119 HOWITZER": {
+  "name": "M119 y Grad",
+  "use": "Artillería que pega desde muy atrás.",
+  "how": "El obús M119 se coloca con clic derecho. El Grad lanza 30 cohetes sobre un círculo: asusta más que acierta.",
+  "avoid": "Van sin blindaje: no los acerques.",
+  "stats": [
+   [
+    "M119",
+    "Obús de 105 mm, 8 disparos"
+   ],
+   [
+    "Grad",
+    "30 cohetes, hasta 170 m"
+   ]
+  ]
+ },
+ "GRAD": {
+  "name": "M119 y Grad",
+  "use": "Artillería que pega desde muy atrás.",
+  "how": "El obús M119 se coloca con clic derecho. El Grad lanza 30 cohetes sobre un círculo: asusta más que acierta.",
+  "avoid": "Van sin blindaje: no los acerques.",
+  "stats": [
+   [
+    "M119",
+    "Obús de 105 mm, 8 disparos"
+   ],
+   [
+    "Grad",
+    "30 cohetes, hasta 170 m"
+   ]
+  ]
+ },
+ "TOS-1A": {
+  "name": "TOS-1A",
+  "use": "24 cohetes de enorme explosión a corta distancia.",
+  "how": "Haz clic en cada punto y pulsa el botón de disparar.",
+  "avoid": "Si lo destruyen cargado, se lleva por delante todo lo de alrededor.",
+  "stats": [
+   [
+    "Arma",
+    "24 cohetes termobáricos"
+   ]
+  ]
+ },
+ "AH-64 GUNSHIP": {
+  "name": "Helicóptero de ataque",
+  "use": "Llega a cualquier punto en segundos.",
+  "how": "AH-64, Ka-52 o Hind, según el bando. Vuelve a su helipuerto a recargar.",
+  "avoid": "Un solo misil lo derriba: mira antes si hay antiaéreos.",
+  "stats": [
+   [
+    "Arma",
+    "Cohetes; cañón según modelo"
+   ],
+   [
+    "Aguanta",
+    "Cae de 1 impacto anticarro"
+   ]
+  ]
+ },
+ "AH-64": {
+  "name": "Helicóptero de ataque",
+  "use": "Llega a cualquier punto en segundos.",
+  "how": "AH-64, Ka-52 o Hind, según el bando. Vuelve a su helipuerto a recargar.",
+  "avoid": "Un solo misil lo derriba: mira antes si hay antiaéreos.",
+  "stats": [
+   [
+    "Arma",
+    "Cohetes; cañón según modelo"
+   ],
+   [
+    "Aguanta",
+    "Cae de 1 impacto anticarro"
+   ]
+  ]
+ },
+ "KA-52": {
+  "name": "Helicóptero de ataque",
+  "use": "Llega a cualquier punto en segundos.",
+  "how": "AH-64, Ka-52 o Hind, según el bando. Vuelve a su helipuerto a recargar.",
+  "avoid": "Un solo misil lo derriba: mira antes si hay antiaéreos.",
+  "stats": [
+   [
+    "Arma",
+    "Cohetes; cañón según modelo"
+   ],
+   [
+    "Aguanta",
+    "Cae de 1 impacto anticarro"
+   ]
+  ]
+ },
+ "HIND GUNSHIP": {
+  "name": "Helicóptero de ataque",
+  "use": "Llega a cualquier punto en segundos.",
+  "how": "AH-64, Ka-52 o Hind, según el bando. Vuelve a su helipuerto a recargar.",
+  "avoid": "Un solo misil lo derriba: mira antes si hay antiaéreos.",
+  "stats": [
+   [
+    "Arma",
+    "Cohetes; cañón según modelo"
+   ],
+   [
+    "Aguanta",
+    "Cae de 1 impacto anticarro"
+   ]
+  ]
+ },
+ "HIND": {
+  "name": "Helicóptero de ataque",
+  "use": "Llega a cualquier punto en segundos.",
+  "how": "AH-64, Ka-52 o Hind, según el bando. Vuelve a su helipuerto a recargar.",
+  "avoid": "Un solo misil lo derriba: mira antes si hay antiaéreos.",
+  "stats": [
+   [
+    "Arma",
+    "Cohetes; cañón según modelo"
+   ],
+   [
+    "Aguanta",
+    "Cae de 1 impacto anticarro"
+   ]
+  ]
+ },
+ "GUNSHIP": {
+  "name": "Helicóptero de ataque",
+  "use": "Llega a cualquier punto en segundos.",
+  "how": "AH-64, Ka-52 o Hind, según el bando. Vuelve a su helipuerto a recargar.",
+  "avoid": "Un solo misil lo derriba: mira antes si hay antiaéreos.",
+  "stats": [
+   [
+    "Arma",
+    "Cohetes; cañón según modelo"
+   ],
+   [
+    "Aguanta",
+    "Cae de 1 impacto anticarro"
+   ]
+  ]
+ },
+ "HELICOPTER": {
+  "name": "Helicóptero de ataque",
+  "use": "Llega a cualquier punto en segundos.",
+  "how": "AH-64, Ka-52 o Hind, según el bando. Vuelve a su helipuerto a recargar.",
+  "avoid": "Un solo misil lo derriba: mira antes si hay antiaéreos.",
+  "stats": [
+   [
+    "Arma",
+    "Cohetes; cañón según modelo"
+   ],
+   [
+    "Aguanta",
+    "Cae de 1 impacto anticarro"
+   ]
+  ]
+ },
+ "UH-60": {
+  "name": "UH-60",
+  "use": "Deja doce soldados con cuerdas donde quieras.",
+  "how": "Lleva ametralladoras contra infantería.",
+  "avoid": "No tiene cohetes contra tanques.",
+  "stats": [
+   [
+    "Arma",
+    "2 ametralladoras minigun"
+   ],
+   [
+    "Pasajeros",
+    "12"
+   ]
+  ]
+ },
+ "BLACK HAWK": {
+  "name": "UH-60",
+  "use": "Deja doce soldados con cuerdas donde quieras.",
+  "how": "Lleva ametralladoras contra infantería.",
+  "avoid": "No tiene cohetes contra tanques.",
+  "stats": [
+   [
+    "Arma",
+    "2 ametralladoras minigun"
+   ],
+   [
+    "Pasajeros",
+    "12"
+   ]
+  ]
+ },
+ "DIGGER": {
+  "name": "Excavadora",
+  "use": "Cava trincheras mucho más rápido que tus hombres.",
+  "how": "También ayuda a levantar edificios. Dibuja la línea con ella seleccionada.",
+  "avoid": "Sin armas ni blindaje."
+ },
+ "BRIDGE TANK": {
+  "name": "Carro puente",
+  "use": "Tiende un puente para cruzar el río.",
+  "how": "Solo hace falta en mapas con río. Necesita los muelles.",
+  "avoid": "",
+  "stats": [
+   [
+    "Puente",
+    "40 m"
+   ]
+  ]
+ },
+ "FORWARD BASE": {
+  "name": "Base avanzada",
+  "use": "Tu segunda base, cerca del frente. Tiene su propio camión y su carretera, y guarda munición.",
+  "how": "",
+  "avoid": ""
+ },
+ "OUTPOST": {
+  "name": "Puesto avanzado",
+  "use": "Posición delante de la base con dos ametralladoras, sacos y alambrada. Arrastra para orientarlo al enemigo.",
+  "how": "",
+  "avoid": "",
+  "stats": [
+   [
+    "Armas",
+    "2 ametralladoras"
+   ]
+  ]
+ },
+ "SUPPLY LORRY": {
+  "name": "Camión de suministros",
+  "use": "Trae el dinero del juego a la base. Si lo destruyen o cortan su carretera, la base se queda seca.",
+  "how": "",
+  "avoid": ""
+ },
+ "AMMO TRUCK": {
+  "name": "Camión de munición",
+  "use": "Lleva munición a tus soldados y cañones. No trae suministros.",
+  "how": "",
+  "avoid": ""
+ },
+ "MEDIC TENT": {
+  "name": "Tienda médica",
+  "use": "Recoge y cura heridos. Entrena camilleros y compra la ambulancia desde ella.",
+  "how": "",
+  "avoid": ""
+ },
+ "BARRACKS": {
+  "name": "Cuartel",
+  "use": "Entrena la infantería.",
+  "how": "",
+  "avoid": ""
+ },
+ "FACTORY": {
+  "name": "Fábrica",
+  "use": "Construye los vehículos.",
+  "how": "",
+  "avoid": ""
+ },
+ "RESEARCH": {
+  "name": "I+D",
+  "use": "Desbloquea lo que pone \"requiere investigación\".",
+  "how": "",
+  "avoid": ""
+ },
+ "HELIPAD": {
+  "name": "Helipuerto",
+  "use": "Para comprar helicópteros y que vuelvan a recargar.",
+  "how": "",
+  "avoid": ""
+ },
+ "TRENCH": {
+  "name": "Trinchera",
+  "use": "La mejor protección barata. Sirve para disparar a cubierto y moverse.",
+  "how": "",
+  "avoid": ""
+ },
+ "WIRE": {
+  "name": "Alambrada",
+  "use": "Los soldados a pie tienen que rodearla. Ponla donde llegue tu ametralladora.",
+  "how": "",
+  "avoid": ""
+ },
+ "MINES": {
+  "name": "Minas",
+  "use": "Se colocan siguiendo la línea que dibujes. Ponlas en los caminos por donde entra el enemigo.",
+  "how": "",
+  "avoid": ""
+ },
+ "TANK TRENCH": {
+  "name": "Zanja y obstáculos anticarro",
+  "use": "Los vehículos no pueden cruzar los obstáculos. Sirven para obligarlos a ir por donde tú quieras.",
+  "how": "",
+  "avoid": ""
+ },
+ "TANK TRAPS": {
+  "name": "Zanja y obstáculos anticarro",
+  "use": "Los vehículos no pueden cruzar los obstáculos. Sirven para obligarlos a ir por donde tú quieras.",
+  "how": "",
+  "avoid": ""
+ },
+ "CAMO NET": {
+  "name": "Red de camuflaje",
+  "use": "Protege de los drones lo que está debajo.",
+  "how": "",
+  "avoid": ""
+ },
+ "BUNKER": {
+  "name": "Búnker",
+  "use": "Un techo sobre una trinchera ya cavada. No entran morteros ni drones, y aguanta varios disparos de tanque.",
+  "how": "",
+  "avoid": ""
+ },
+ "MACHINE GUN": {
+  "name": "Ametralladora fija",
+  "use": "Un arma montada que usa el soldado que mandes a ella.",
+  "how": "",
+  "avoid": ""
+ },
+ "UTILITY VEHICLE": {
+  "name": "Vehículo utilitario",
+  "use": "Transporte ligero sin armas.",
+  "how": "Lleva heridos a la tienda médica, prisioneros y munición al frente. También transporta un pelotón.",
+  "avoid": "No lo metas en combate."
+ },
+ "KATYUSHA": {
+  "name": "Katyusha",
+  "use": "Camión de cohetes de los rebeldes.",
+  "how": "Menos cohetes y menos alcance que el Grad, pero recarga antes.",
+  "avoid": "Poca puntería y ningún blindaje.",
+  "stats": [
+   [
+    "Arma",
+    "7 cohetes"
+   ],
+   [
+    "Alcance",
+    "Hasta 136 m"
+   ]
+  ]
+ },
+ "SCUD": {
+  "name": "Scud",
+  "use": "Un misil balístico a cualquier punto del mapa.",
+  "how": "Tarda en prepararse y luego vuelve a la base a recargar.",
+  "avoid": "Solo un misil cada vez."
+ },
+ "4X4": {
+  "name": "4x4",
+  "use": "El vehículo de tierra más rápido, de los rebeldes.",
+  "how": "Lleva tres fusileros que disparan en marcha.",
+  "avoid": "No lo dejes parado.",
+  "stats": [
+   [
+    "Dentro",
+    "Conductor y 3 fusileros"
+   ]
+  ]
+ },
+ "LAND DRONE": {
+  "name": "Dron terrestre",
+  "use": "Robot con dos bombas de mortero encima.",
+  "how": "Acércalo al enemigo y hazlo explotar.",
+  "avoid": "Un solo cohete lo para.",
+  "stats": [
+   [
+    "Arma",
+    "2 granadas de mortero"
+   ],
+   [
+    "Aguanta",
+    "Cae de 1 cohete"
+   ]
+  ]
+ },
+ "RADAR TRUCK": {
+  "name": "Camión radar",
+  "use": "Activa tu radar.",
+  "how": "Abre el helipuerto, el silo y el bombardeo.",
+  "avoid": "Protégelo."
+ },
+ "CONCRETE BUNKER": {
+  "name": "Búnker de hormigón",
+  "use": "Trinchera cuadrada con techo de hormigón y dieciséis troneras. Muy difícil de romper. Clic derecho con soldados seleccionados para ocuparlo.",
+  "how": "",
+  "avoid": ""
+ },
+ "CONCRETE WALL": {
+  "name": "Muro de hormigón",
+  "use": "Cobertura que aguanta mucho castigo.",
+  "how": "",
+  "avoid": ""
+ },
+ "BLAST WALL": {
+  "name": "Muro protector",
+  "use": "Un muro para cubrirte.",
+  "how": "",
+  "avoid": ""
+ },
+ "DEFENCE LINE": {
+  "name": "Línea defensiva",
+  "use": "Coloca de una vez trincheras, alambrada, armas, obstáculos y minas en la línea que dibujes.",
+  "how": "",
+  "avoid": ""
+ },
+ "MEDEVAC": {
+  "name": "Camilleros",
+  "use": "Recogen a tus heridos y los llevan a la tienda médica.",
+  "how": "",
+  "avoid": ""
+ },
+ "THE DOCKS": {
+  "name": "Muelles",
+  "use": "Van junto al río. Desbloquean el carro puente.",
+  "how": "",
+  "avoid": ""
+ },
+ "DOCKS": {
+  "name": "Muelles",
+  "use": "Van junto al río. Desbloquean el carro puente.",
+  "how": "",
+  "avoid": ""
+ },
+ "MISSILE SILO": {
+  "name": "Silo de misiles",
+  "use": "Construye y lanza la bomba nuclear. Si lo destruyen, se pierde con él.",
+  "how": "",
+  "avoid": ""
+ },
+ "AIR STRIKE": {
+  "name": "Bombardeo",
+  "use": "Marcas dónde cae la primera bomba y hacia dónde vuela el avión. Bueno contra una línea entera.",
+  "how": "",
+  "avoid": ""
+ },
+ "A-10 STRIKE": {
+  "name": "A-10 o Su-35",
+  "use": "Un avión ataca dentro de un círculo: misiles a los vehículos, cañón a los soldados.",
+  "how": "",
+  "avoid": ""
+ },
+ "SU-35 STRIKE": {
+  "name": "A-10 o Su-35",
+  "use": "Un avión ataca dentro de un círculo: misiles a los vehículos, cañón a los soldados.",
+  "how": "",
+  "avoid": ""
+ },
+ "GUIDED BOMB": {
+  "name": "Bomba guiada",
+  "use": "Arrasa todo alrededor de un punto que tus hombres puedan ver.",
+  "how": "",
+  "avoid": ""
+ },
+ "NAPALM": {
+  "name": "Napalm",
+  "use": "Dos bidones en línea. Nadie sobrevive dentro del fuego, ni en trincheras ni en casas.",
+  "how": "",
+  "avoid": ""
+ },
+ "MINE DROP": {
+  "name": "Lanzaminas",
+  "use": "Un B-52 siembra minas en una franja. Desaparecen a los pocos minutos.",
+  "how": "",
+  "avoid": ""
+ },
+ "ONE-WAY DRONE": {
+  "name": "Dron kamikaze",
+  "use": "Barato. Va contra un tanque, un edificio o el suelo. Las ametralladoras pueden derribarlo.",
+  "how": "",
+  "avoid": ""
+ },
+ "TACTICAL NUKE": {
+  "name": "Bomba nuclear",
+  "use": "Sale de un silo con una cuenta atrás que ven todos. Si destruyes el silo antes, no sale.",
+  "how": "",
+  "avoid": ""
+ },
+ "FUSILEROS": {
+  "name": "Fusileros",
+  "use": "La base de todo: ocupan y aguantan el terreno.",
+  "how": "Mételos en trincheras y casas. En el pelotón van un médico y un lanzacohetes.",
+  "avoid": "Con un solo lanzacohetes no basta contra un tanque."
+ },
+ "AMETRALL.": {
+  "name": "Ametralladora",
+  "use": "Inmoviliza al enemigo para que los demás se muevan.",
+  "how": "Ponla cubriendo una calle o un campo abierto, ya colocada antes del ataque.",
+  "avoid": "Se mueve más despacio que un fusilero.",
+  "stats": [
+   [
+    "Arma",
+    "Ametralladora"
+   ],
+   [
+    "Cinta",
+    "100 balas"
+   ],
+   [
+    "Cadencia",
+    "800 disparos/min"
+   ]
+  ]
+ },
+ "ANTICARRO": {
+  "name": "Anticarro",
+  "use": "Destruye vehículos a corta distancia.",
+  "how": "Escóndelo y dispara al lado o a la parte de atrás del vehículo.",
+  "avoid": "Lleva pocos cohetes: guárdalos para blindados.",
+  "stats": [
+   [
+    "Arma",
+    "Lanzacohetes"
+   ],
+   [
+    "Objetivo",
+    "Vehículos y casas"
+   ]
+  ]
+ },
+ "RECON.": {
+  "name": "Reconocimiento",
+  "use": "Descubre al enemigo antes que nadie.",
+  "how": "Lleva un tirador y un operador de drones. Que vaya por delante, no en el centro del combate.",
+  "avoid": "Mientras maneja el dron, el operador no dispara.",
+  "stats": [
+   [
+    "Equipo",
+    "Tirador y operador de drones"
+   ],
+   [
+    "Tirador",
+    "58 de daño a 74 m"
+   ]
+  ]
+ },
+ "ZAPADORES": {
+  "name": "Zapadores",
+  "use": "Reparan edificios y vehículos, y cavan.",
+  "how": "Clic derecho sobre un tanque dañado y lo arreglan. También desguazan restos y recuperas parte del precio.",
+  "avoid": "No los mandes a primera línea."
+ },
+ "APOYO": {
+  "name": "Apoyo",
+  "use": "Mano de obra barata: construyen defensas.",
+  "how": "Uno de los tres es ingeniero y arregla orugas de vehículos. Levantan defensas un 10% más rápido.",
+  "avoid": "Poca munición, sin lanzacohetes y se asustan pronto."
+ },
+ "EQ. MANPADS": {
+  "name": "Equipo MANPADS",
+  "use": "Un solo lanzador de misiles contra helicópteros.",
+  "how": "Suele bastar con uno para empezar.",
+  "avoid": "",
+  "stats": [
+   [
+    "Arma",
+    "Misil antiaéreo"
+   ],
+   [
+    "Helicóptero",
+    "Cae de 1 impacto"
+   ]
+  ]
+ },
+ "MORTEROS": {
+  "name": "Morteros",
+  "use": "Disparan por encima de muros y dentro de trincheras.",
+  "how": "Detrás de la línea, a unos 200 metros como mucho. Disparan a lo que ven tus otros soldados y hacen cortinas de humo.",
+  "avoid": "Se defienden mal si alguien llega hasta ellos.",
+  "stats": [
+   [
+    "Arma",
+    "Mortero de 60 mm"
+   ],
+   [
+    "Alcance",
+    "De 42 a 210 m"
+   ],
+   [
+    "Munición",
+    "18 granadas por mortero"
+   ]
+  ]
+ },
+ "MORTERO": {
+  "name": "Morteros",
+  "use": "Disparan por encima de muros y dentro de trincheras.",
+  "how": "Detrás de la línea, a unos 200 metros como mucho. Disparan a lo que ven tus otros soldados y hacen cortinas de humo.",
+  "avoid": "Se defienden mal si alguien llega hasta ellos.",
+  "stats": [
+   [
+    "Arma",
+    "Mortero de 60 mm"
+   ],
+   [
+    "Alcance",
+    "De 42 a 210 m"
+   ],
+   [
+    "Munición",
+    "18 granadas por mortero"
+   ]
+  ]
+ },
+ "ATGM": {
+  "name": "ATGM",
+  "use": "Misil que destruye tanques desde muy lejos.",
+  "how": "Clic derecho para montarlo. Busca una posición alta o con vista larga.",
+  "avoid": "Hay que desmontarlo para moverlo."
+ },
+ "F. ESPEC.": {
+  "name": "Fuerzas especiales",
+  "use": "Equipo de élite que cae en paracaídas donde hagas clic.",
+  "how": "Fusilero, ametralladora, francotirador, lanzacohetes y dron. Van bien para atacar por detrás. Tienen que caer a menos de 400 metros de tus bases.",
+  "avoid": "Solo un equipo a la vez.",
+  "stats": [
+   [
+    "Equipo",
+    "Ametralladora, francotirador, RPG y dron"
+   ],
+   [
+    "Despliegue",
+    "Hasta 400 m de tus bases"
+   ]
+  ]
+ },
+ "SNIPERS": {
+  "name": "Francotiradores",
+  "use": "Un francotirador y su observador: los que más lejos ven de tu infantería.",
+  "how": "Escóndelos en un sitio alto con buena vista. Tienen visión térmica, y tus morteros disparan a lo que ellos ven.",
+  "avoid": "Son solo dos: si los descubren, lanza humo con X y sácalos de ahí."
+ },
+ "IFV + FUS.": {
+  "name": "IFV + fusileros",
+  "use": "Un blindado con cañón que trae dentro un pelotón de fusileros.",
+  "how": "Acércalos con el blindado, bájalos a cubierto y deja el vehículo detrás apoyando con el cañón. El M2A3 azul lleva también un misil contra tanques.",
+  "avoid": "Baja a los hombres antes de que le disparen: dentro caen todos juntos.",
+  "stats": [
+   [
+    "M2A3",
+    "Cañón y misil TOW"
+   ],
+   [
+    "BMP-3",
+    "Cañones de 30 y 100 mm, y misil"
+   ],
+   [
+    "Misil TOW",
+    "2 de frente o 1 de lado a un tanque"
+   ],
+   [
+    "Recarga TOW",
+    "45 s"
+   ]
+  ]
+ },
+ "APC + FUS.": {
+  "name": "APC + fusileros",
+  "use": "Un transporte blindado con su pelotón de fusileros.",
+  "how": "Más barato que el IFV. Sirve para llegar rápido y cubrir con la ametralladora.",
+  "avoid": "Sin cañón: no lo enfrentes a un tanque.",
+  "stats": [
+   [
+    "M1130",
+    "Ametralladora .50"
+   ],
+   [
+    "BTR-80",
+    "Ametralladora de 14,5 mm"
+   ]
+  ]
+ },
+ "2 MRAP+FUS": {
+  "name": "2 MRAP + fusileros",
+  "use": "Dos camiones protegidos con ametralladora y sus fusileros.",
+  "how": "Reparte la tropa en dos vehículos, así un solo cohete no acaba con todos. Van bien por carretera.",
+  "avoid": "No tienen nada contra blindados.",
+  "stats": [
+   [
+    "Arma",
+    "Ametralladora pesada"
+   ],
+   [
+    "Munición",
+    "4 cajas por camión"
+   ],
+   [
+    "Aguanta",
+    "Más de 1 cohete"
+   ]
+  ]
+ },
+ "2 APC": {
+  "name": "2 transportes",
+  "use": "Dos transportes blindados vacíos, con 16 plazas entre los dos.",
+  "how": "Sirven para mover deprisa a la infantería que ya tienes. Déjala bajar antes de llegar al enemigo.",
+  "avoid": "No traen soldados: los 4 hombres son los conductores."
+ },
+ "ARTILLERÍA": {
+  "name": "Artillería",
+  "use": "Dos cañones que machacan al enemigo desde muy atrás.",
+  "how": "Colócala con clic derecho, lejos del frente, y marca la zona a la que debe disparar. Necesita que alguien vea el objetivo.",
+  "avoid": "Indefensa si el enemigo llega hasta ella."
+ },
+ "TORRE": {
+  "name": "Torre",
+  "use": "Torre de vigilancia de piedra con sacos arriba. La defienden los hombres que mandes subir.",
+  "how": "",
+  "avoid": ""
+ },
+ "LA TORRE": {
+  "name": "Torre",
+  "use": "Torre de vigilancia de piedra con sacos arriba. La defienden los hombres que mandes subir.",
+  "how": "",
+  "avoid": ""
+ },
+ "DEPÓSITO SUMIN.": {
+  "name": "Depósito de suministros",
+  "use": "Un almacén pequeño cerca del combate.",
+  "how": "",
+  "avoid": ""
+ },
+ "DEPÓSITO DE SUMINISTROS": {
+  "name": "Depósito de suministros",
+  "use": "Un almacén pequeño cerca del combate.",
+  "how": "",
+  "avoid": ""
+ },
+ "SACOS": {
+  "name": "Sacos terreros",
+  "use": "Protegen el frente de una trinchera ya cavada. Las balas se paran en los sacos y tus hombres disparan por las aberturas.",
+  "how": "",
+  "avoid": ""
+ },
+ "TÚNEL": {
+  "name": "Túnel",
+  "use": "Solo rebeldes. Tus hombres lo cavan por debajo del mapa para moverse sin que los vean.",
+  "how": "",
+  "avoid": ""
+ },
+ "ACCESO TÚNEL": {
+  "name": "Acceso al túnel",
+  "use": "Solo rebeldes. Trampilla con escalera para entrar y salir. Es lo primero que tienes que poner para hacer un túnel.",
+  "how": "",
+  "avoid": ""
+ },
+ "TRAMPILLA TÚNEL": {
+  "name": "Acceso al túnel",
+  "use": "Solo rebeldes. Trampilla con escalera para entrar y salir. Es lo primero que tienes que poner para hacer un túnel.",
+  "how": "",
+  "avoid": ""
+ },
+ "CUARTEL SUBTERR.": {
+  "name": "Cuartel subterráneo",
+  "use": "Solo rebeldes. Un cuartel dentro de los túneles: tus hombres aparecen bajo tierra.",
+  "how": "",
+  "avoid": ""
+ },
+ "CUARTEL SUBTERRÁNEO": {
+  "name": "Cuartel subterráneo",
+  "use": "Solo rebeldes. Un cuartel dentro de los túneles: tus hombres aparecen bajo tierra.",
+  "how": "",
+  "avoid": ""
+ },
+ "PUESTO MÉDICO": {
+  "name": "Puesto médico del túnel",
+  "use": "Solo rebeldes. Cura heridos como la tienda médica, pero bajo tierra.",
+  "how": "",
+  "avoid": ""
+ },
+ "PUESTO MÉDICO SUBTERRÁNEO": {
+  "name": "Puesto médico del túnel",
+  "use": "Solo rebeldes. Cura heridos como la tienda médica, pero bajo tierra.",
+  "how": "",
+  "avoid": ""
+ },
+ "CARGA C4": {
+  "name": "Carga C4",
+  "use": "Solo rebeldes. Al explotar, derrumba un tramo de túnel. Sirve para cortar el paso si el enemigo entra.",
+  "how": "",
+  "avoid": ""
+ },
+ "CARGA DE C4": {
+  "name": "Carga C4",
+  "use": "Solo rebeldes. Al explotar, derrumba un tramo de túnel. Sirve para cortar el paso si el enemigo entra.",
+  "how": "",
+  "avoid": ""
+ },
+ "FOSO PUNJI": {
+  "name": "Foso de estacas",
+  "use": "Solo rebeldes. Un foso tapado dentro del túnel.",
+  "how": "",
+  "avoid": ""
+ },
+ "CABLE TRAMPA": {
+  "name": "Cable trampa",
+  "use": "Solo rebeldes. Una granada atada a un cable que cruza el túnel.",
+  "how": "",
+  "avoid": ""
+ },
+ "TRONCO PÚAS": {
+  "name": "Tronco con púas",
+  "use": "Solo rebeldes. Cae balanceándose por el túnel cuando alguien lo activa.",
+  "how": "",
+  "avoid": ""
+ },
+ "TRAMPA PESO": {
+  "name": "Derrumbe",
+  "use": "Solo rebeldes. Deja caer el techo del túnel sobre quien lo active.",
+  "how": "",
+  "avoid": ""
+ },
+ "MECANIZ.": {
+  "name": "Pelotón mecanizado",
+  "use": "Infantería que va con su blindado.",
+  "how": "Catorce hombres con su transporte. Los del lanzacohetes van en el techo y el pelotón repara sus propias orugas.",
+  "avoid": "Bájalos antes de entrar en combate cerrado."
+ },
+ "OP. DRON": {
+  "name": "Operador de dron",
+  "use": "Pilota drones que estallan contra el objetivo.",
+  "how": "Clic derecho y marca la zona que quieres atacar. Lleva cuatro drones y vuela uno cada vez. También puedes pilotarlo tú con su botón.",
+  "avoid": "Mientras vuela el dron no combate: escóndelo.",
+  "stats": [
+   [
+    "Arma",
+    "4 drones FPV, uno cada vez"
+   ],
+   [
+    "Aciertan",
+    "Llegan cerca de la mitad"
+   ]
+  ]
+ },
+ "DRONES": {
+  "name": "Operador de dron",
+  "use": "Pilota drones que estallan contra el objetivo.",
+  "how": "Clic derecho y marca la zona que quieres atacar. Lleva cuatro drones y vuela uno cada vez. También puedes pilotarlo tú con su botón.",
+  "avoid": "Mientras vuela el dron no combate: escóndelo.",
+  "stats": [
+   [
+    "Arma",
+    "4 drones FPV, uno cada vez"
+   ],
+   [
+    "Aciertan",
+    "Llegan cerca de la mitad"
+   ]
+  ]
+ },
+ "TANQUE": {
+  "name": "Tanque",
+  "use": "El más fuerte contra casi todo en tierra.",
+  "how": "Que avance con infantería detrás: les hace de escudo. Si lo dañan, échalo atrás con humo.",
+  "avoid": "Solo y en una ciudad cae por los lados."
+ },
+ "ANTIAÉREO": {
+  "name": "Antiaéreo",
+  "use": "Derriba helicópteros y bombarderos con su radar.",
+  "how": "Déjalo cerca de la base o detrás de la línea.",
+  "avoid": "No dispara a nada en tierra.",
+  "stats": [
+   [
+    "Azul",
+    "Dos cañones de 35 mm"
+   ],
+   [
+    "Rojo",
+    "Misiles guiados"
+   ]
+  ]
+ },
+ "OBÚS M119": {
+  "name": "M119 y Grad",
+  "use": "Artillería que pega desde muy atrás.",
+  "how": "El obús M119 se coloca con clic derecho. El Grad lanza 30 cohetes sobre un círculo: asusta más que acierta.",
+  "avoid": "Van sin blindaje: no los acerques.",
+  "stats": [
+   [
+    "M119",
+    "Obús de 105 mm, 8 disparos"
+   ],
+   [
+    "Grad",
+    "30 cohetes, hasta 170 m"
+   ]
+  ]
+ },
+ "HELICÓPTERO": {
+  "name": "Helicóptero de ataque",
+  "use": "Llega a cualquier punto en segundos.",
+  "how": "AH-64, Ka-52 o Hind, según el bando. Vuelve a su helipuerto a recargar.",
+  "avoid": "Un solo misil lo derriba: mira antes si hay antiaéreos.",
+  "stats": [
+   [
+    "Arma",
+    "Cohetes; cañón según modelo"
+   ],
+   [
+    "Aguanta",
+    "Cae de 1 impacto anticarro"
+   ]
+  ]
+ },
+ "EXCAVADORA": {
+  "name": "Excavadora",
+  "use": "Cava trincheras mucho más rápido que tus hombres.",
+  "how": "También ayuda a levantar edificios. Dibuja la línea con ella seleccionada.",
+  "avoid": "Sin armas ni blindaje."
+ },
+ "PUENTES": {
+  "name": "Carro puente",
+  "use": "Tiende un puente para cruzar el río.",
+  "how": "Solo hace falta en mapas con río. Necesita los muelles.",
+  "avoid": "",
+  "stats": [
+   [
+    "Puente",
+    "40 m"
+   ]
+  ]
+ },
+ "BASE AVANZADA": {
+  "name": "Base avanzada",
+  "use": "Tu segunda base, cerca del frente. Tiene su propio camión y su carretera, y guarda munición.",
+  "how": "",
+  "avoid": ""
+ },
+ "PUESTO AVANZADO": {
+  "name": "Puesto avanzado",
+  "use": "Posición delante de la base con dos ametralladoras, sacos y alambrada. Arrastra para orientarlo al enemigo.",
+  "how": "",
+  "avoid": "",
+  "stats": [
+   [
+    "Armas",
+    "2 ametralladoras"
+   ]
+  ]
+ },
+ "PUESTO AV.": {
+  "name": "Puesto avanzado",
+  "use": "Posición delante de la base con dos ametralladoras, sacos y alambrada. Arrastra para orientarlo al enemigo.",
+  "how": "",
+  "avoid": "",
+  "stats": [
+   [
+    "Armas",
+    "2 ametralladoras"
+   ]
+  ]
+ },
+ "CAMIÓN SUMIN.": {
+  "name": "Camión de suministros",
+  "use": "Trae el dinero del juego a la base. Si lo destruyen o cortan su carretera, la base se queda seca.",
+  "how": "",
+  "avoid": ""
+ },
+ "CAMIÓN DE SUMINISTROS": {
+  "name": "Camión de suministros",
+  "use": "Trae el dinero del juego a la base. Si lo destruyen o cortan su carretera, la base se queda seca.",
+  "how": "",
+  "avoid": ""
+ },
+ "MUNICIÓN": {
+  "name": "Camión de munición",
+  "use": "Lleva munición a tus soldados y cañones. No trae suministros.",
+  "how": "",
+  "avoid": ""
+ },
+ "TIENDA MÉDICA": {
+  "name": "Tienda médica",
+  "use": "Recoge y cura heridos. Entrena camilleros y compra la ambulancia desde ella.",
+  "how": "",
+  "avoid": ""
+ },
+ "CUARTEL": {
+  "name": "Cuartel",
+  "use": "Entrena la infantería.",
+  "how": "",
+  "avoid": ""
+ },
+ "FÁBRICA": {
+  "name": "Fábrica",
+  "use": "Construye los vehículos.",
+  "how": "",
+  "avoid": ""
+ },
+ "I+D": {
+  "name": "I+D",
+  "use": "Desbloquea lo que pone \"requiere investigación\".",
+  "how": "",
+  "avoid": ""
+ },
+ "HELIPUERTO": {
+  "name": "Helipuerto",
+  "use": "Para comprar helicópteros y que vuelvan a recargar.",
+  "how": "",
+  "avoid": ""
+ },
+ "TRINCHERA": {
+  "name": "Trinchera",
+  "use": "La mejor protección barata. Sirve para disparar a cubierto y moverse.",
+  "how": "",
+  "avoid": ""
+ },
+ "ALAMBRADA": {
+  "name": "Alambrada",
+  "use": "Los soldados a pie tienen que rodearla. Ponla donde llegue tu ametralladora.",
+  "how": "",
+  "avoid": ""
+ },
+ "ALAMBR.": {
+  "name": "Alambrada",
+  "use": "Los soldados a pie tienen que rodearla. Ponla donde llegue tu ametralladora.",
+  "how": "",
+  "avoid": ""
+ },
+ "MINAS": {
+  "name": "Minas",
+  "use": "Se colocan siguiendo la línea que dibujes. Ponlas en los caminos por donde entra el enemigo.",
+  "how": "",
+  "avoid": ""
+ },
+ "ZANJA ANTICARRO": {
+  "name": "Zanja y obstáculos anticarro",
+  "use": "Los vehículos no pueden cruzar los obstáculos. Sirven para obligarlos a ir por donde tú quieras.",
+  "how": "",
+  "avoid": ""
+ },
+ "OBSTÁCULOS ANTICARRO": {
+  "name": "Zanja y obstáculos anticarro",
+  "use": "Los vehículos no pueden cruzar los obstáculos. Sirven para obligarlos a ir por donde tú quieras.",
+  "how": "",
+  "avoid": ""
+ },
+ "OBST. ANTICARRO": {
+  "name": "Zanja y obstáculos anticarro",
+  "use": "Los vehículos no pueden cruzar los obstáculos. Sirven para obligarlos a ir por donde tú quieras.",
+  "how": "",
+  "avoid": ""
+ },
+ "MALLA CAMUFLAJE": {
+  "name": "Red de camuflaje",
+  "use": "Protege de los drones lo que está debajo.",
+  "how": "",
+  "avoid": ""
+ },
+ "RED DE CAMUFLAJE": {
+  "name": "Red de camuflaje",
+  "use": "Protege de los drones lo que está debajo.",
+  "how": "",
+  "avoid": ""
+ },
+ "BÚNKER": {
+  "name": "Búnker",
+  "use": "Un techo sobre una trinchera ya cavada. No entran morteros ni drones, y aguanta varios disparos de tanque.",
+  "how": "",
+  "avoid": ""
+ },
+ "AMETR. FIJA": {
+  "name": "Ametralladora fija",
+  "use": "Un arma montada que usa el soldado que mandes a ella.",
+  "how": "",
+  "avoid": ""
+ },
+ "AMETRALLADORA": {
+  "name": "Ametralladora fija",
+  "use": "Un arma montada que usa el soldado que mandes a ella.",
+  "how": "",
+  "avoid": ""
+ },
+ "UTILITARIO": {
+  "name": "Vehículo utilitario",
+  "use": "Transporte ligero sin armas.",
+  "how": "Lleva heridos a la tienda médica, prisioneros y munición al frente. También transporta un pelotón.",
+  "avoid": "No lo metas en combate."
+ },
+ "KATIUSHA": {
+  "name": "Katyusha",
+  "use": "Camión de cohetes de los rebeldes.",
+  "how": "Menos cohetes y menos alcance que el Grad, pero recarga antes.",
+  "avoid": "Poca puntería y ningún blindaje.",
+  "stats": [
+   [
+    "Arma",
+    "7 cohetes"
+   ],
+   [
+    "Alcance",
+    "Hasta 136 m"
+   ]
+  ]
+ },
+ "DRON TERR.": {
+  "name": "Dron terrestre",
+  "use": "Robot con dos bombas de mortero encima.",
+  "how": "Acércalo al enemigo y hazlo explotar.",
+  "avoid": "Un solo cohete lo para.",
+  "stats": [
+   [
+    "Arma",
+    "2 granadas de mortero"
+   ],
+   [
+    "Aguanta",
+    "Cae de 1 cohete"
+   ]
+  ]
+ },
+ "CAMIÓN RADAR": {
+  "name": "Camión radar",
+  "use": "Activa tu radar.",
+  "how": "Abre el helipuerto, el silo y el bombardeo.",
+  "avoid": "Protégelo."
+ },
+ "BÚNKER HORMIGÓN": {
+  "name": "Búnker de hormigón",
+  "use": "Trinchera cuadrada con techo de hormigón y dieciséis troneras. Muy difícil de romper. Clic derecho con soldados seleccionados para ocuparlo.",
+  "how": "",
+  "avoid": ""
+ },
+ "BÚNKER DE HORMIGÓN": {
+  "name": "Búnker de hormigón",
+  "use": "Trinchera cuadrada con techo de hormigón y dieciséis troneras. Muy difícil de romper. Clic derecho con soldados seleccionados para ocuparlo.",
+  "how": "",
+  "avoid": ""
+ },
+ "MURO HORMIGÓN": {
+  "name": "Muro de hormigón",
+  "use": "Cobertura que aguanta mucho castigo.",
+  "how": "",
+  "avoid": ""
+ },
+ "MURO DE HORMIGÓN": {
+  "name": "Muro de hormigón",
+  "use": "Cobertura que aguanta mucho castigo.",
+  "how": "",
+  "avoid": ""
+ },
+ "MURO PROTECTOR": {
+  "name": "Muro protector",
+  "use": "Un muro para cubrirte.",
+  "how": "",
+  "avoid": ""
+ },
+ "MURO DE PROTECCIÓN": {
+  "name": "Muro protector",
+  "use": "Un muro para cubrirte.",
+  "how": "",
+  "avoid": ""
+ },
+ "LÍNEA DEFENSIVA": {
+  "name": "Línea defensiva",
+  "use": "Coloca de una vez trincheras, alambrada, armas, obstáculos y minas en la línea que dibujes.",
+  "how": "",
+  "avoid": ""
+ },
+ "LÍNEA DE DEFENSA": {
+  "name": "Línea defensiva",
+  "use": "Coloca de una vez trincheras, alambrada, armas, obstáculos y minas en la línea que dibujes.",
+  "how": "",
+  "avoid": ""
+ },
+ "CAMILLEROS": {
+  "name": "Camilleros",
+  "use": "Recogen a tus heridos y los llevan a la tienda médica.",
+  "how": "",
+  "avoid": ""
+ },
+ "MUELLES": {
+  "name": "Muelles",
+  "use": "Van junto al río. Desbloquean el carro puente.",
+  "how": "",
+  "avoid": ""
+ },
+ "EL MUELLE": {
+  "name": "Muelles",
+  "use": "Van junto al río. Desbloquean el carro puente.",
+  "how": "",
+  "avoid": ""
+ },
+ "MUELLE": {
+  "name": "Muelles",
+  "use": "Van junto al río. Desbloquean el carro puente.",
+  "how": "",
+  "avoid": ""
+ },
+ "SILO MISILES": {
+  "name": "Silo de misiles",
+  "use": "Construye y lanza la bomba nuclear. Si lo destruyen, se pierde con él.",
+  "how": "",
+  "avoid": ""
+ },
+ "SILO DE MISILES": {
+  "name": "Silo de misiles",
+  "use": "Construye y lanza la bomba nuclear. Si lo destruyen, se pierde con él.",
+  "how": "",
+  "avoid": ""
+ },
+ "BOMBAS": {
+  "name": "Bombardeo",
+  "use": "Marcas dónde cae la primera bomba y hacia dónde vuela el avión. Bueno contra una línea entera.",
+  "how": "",
+  "avoid": ""
+ },
+ "ATAQUE SU-35": {
+  "name": "A-10 o Su-35",
+  "use": "Un avión ataca dentro de un círculo: misiles a los vehículos, cañón a los soldados.",
+  "how": "",
+  "avoid": ""
+ },
+ "B. GUIADA": {
+  "name": "Bomba guiada",
+  "use": "Arrasa todo alrededor de un punto que tus hombres puedan ver.",
+  "how": "",
+  "avoid": ""
+ },
+ "MINAS B52": {
+  "name": "Lanzaminas",
+  "use": "Un B-52 siembra minas en una franja. Desaparecen a los pocos minutos.",
+  "how": "",
+  "avoid": ""
+ },
+ "KAMIKAZE": {
+  "name": "Dron kamikaze",
+  "use": "Barato. Va contra un tanque, un edificio o el suelo. Las ametralladoras pueden derribarlo.",
+  "how": "",
+  "avoid": ""
+ },
+ "NUCLEAR": {
+  "name": "Bomba nuclear",
+  "use": "Sale de un silo con una cuenta atrás que ven todos. Si destruyes el silo antes, no sale.",
+  "how": "",
+  "avoid": ""
+ }
+}
