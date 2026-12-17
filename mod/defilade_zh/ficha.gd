@@ -130,18 +130,18 @@ func _card_under_mouse() -> Control:
 			continue
 		if hovered != null and hovered != card and not card.is_ancestor_of(hovered) and not hovered.is_ancestor_of(card):
 			continue
-		if _clipped_away(card) or _holds_other_cards(card):
+		if _clipped_away(card) or not _card_sized(card):
 			continue
 		return card
 	return null
 
 
-## Some army groups carry a unit name too, but they are the block that holds the cards, not a card.
-func _holds_other_cards(card: Control) -> bool:
-	for other in _cards:
-		if other != card and card.is_ancestor_of(other):
-			return true
-	return false
+## The army list has an invisible block the size of the whole list that carries a unit name too. Real cards are at most about 90 x 75.
+const MAX_CARD_SIZE := Vector2(160.0, 140.0)
+
+func _card_sized(card: Control) -> bool:
+	var size := card.get_global_transform_with_canvas().get_scale() * card.size
+	return size.x <= MAX_CARD_SIZE.x and size.y <= MAX_CARD_SIZE.y
 
 
 ## A card scrolled out of its list is still "visible" to Godot; the mouse must also be inside every clipping parent.
