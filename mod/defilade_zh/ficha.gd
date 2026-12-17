@@ -49,6 +49,7 @@ var _stats: GridContainer
 var _purpose: Label
 var _advice: Label
 var _warning: Label
+var _rule: ColorRect
 var _game_tip: Control = null
 var _tip_age := 0.0
 
@@ -97,6 +98,7 @@ func _process(delta: float) -> void:
 		label = _find_hovered_unit()
 	if label != _shown_label:
 		_shown_label = label
+		_tip_age = RESCAN_SECONDS
 		if label == "":
 			_show_hint()
 		else:
@@ -105,6 +107,7 @@ func _process(delta: float) -> void:
 	if _tip_age >= RESCAN_SECONDS:
 		_tip_age = 0.0
 		_game_tip = _find_game_tip()
+	_show_only_what_the_game_lacks()
 	_place_panel()
 
 
@@ -388,6 +391,17 @@ func _place_panel() -> void:
 	_panel.position = spot
 
 
+## While the game's own tooltip shows the name, cost and purpose, keep only the figures and advice it does not give.
+func _show_only_what_the_game_lacks() -> void:
+	var beside_tip := _shown_label != "" and _game_tip != null and is_instance_valid(_game_tip) and _game_tip.is_visible_in_tree()
+	_title.visible = not beside_tip
+	_price.visible = not beside_tip and _price.text != ""
+	_rule.visible = not beside_tip
+	_purpose.visible = not beside_tip and _purpose.text != ""
+	var has_own_info := _stats.visible or _advice.visible or _warning.visible
+	_panel.visible = not beside_tip or has_own_info
+
+
 ## Since game version 0.1.249 the game shows its own tooltip beside the card list; stack this panel above it, or below or left when there is no room.
 func _spot_beside(tip: Rect2, screen: Vector2) -> Vector2:
 	var above := tip.position.y - MARGIN - _panel.size.y
@@ -461,6 +475,7 @@ func _build_panel() -> void:
 	_advice = _make_label(11, 420, 0, SOFT)
 	_warning = _make_label(11, 420, 0, ALERT)
 	var rule := ColorRect.new()
+	_rule = rule
 	rule.color = Color(1.0, 1.0, 1.0, 0.16)
 	rule.custom_minimum_size = Vector2(0.0, 1.0)
 	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
