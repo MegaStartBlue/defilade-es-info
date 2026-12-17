@@ -374,7 +374,11 @@ func _place_panel() -> void:
 	var list_left := card_area.position.x
 	if list != null:
 		list_left = minf(list_left, (list.get_global_transform_with_canvas() * Vector2.ZERO).x)
-	var spot := _spot_beside(_painted_tip_area(card_area, list_left), screen)
+	var spot := Vector2(list_left - MARGIN * 2.0 - _panel.size.x, card_area.position.y)
+	if spot.x < 0.0:
+		spot.x = card_area.end.x + MARGIN
+	if _game_paints_tooltip(_card):
+		spot = _spot_beside(_painted_tip_area(card_area, list_left), screen)
 	spot.x = clampf(spot.x, 0.0, maxf(0.0, screen.x - _panel.size.x))
 	spot.y = clampf(spot.y, 0.0, maxf(0.0, screen.y - _panel.size.y))
 	_panel.position = spot
@@ -382,7 +386,7 @@ func _place_panel() -> void:
 
 ## While the game's own tooltip shows the name, cost and purpose, keep only the figures and advice it does not give.
 func _show_only_what_the_game_lacks() -> void:
-	var beside_tip := _shown_label != "" and _card != null and is_instance_valid(_card)
+	var beside_tip := _shown_label != "" and _card != null and is_instance_valid(_card) and _game_paints_tooltip(_card)
 	_title.visible = not beside_tip
 	_price.visible = not beside_tip and _price.text != ""
 	_rule.visible = not beside_tip
@@ -393,7 +397,20 @@ func _show_only_what_the_game_lacks() -> void:
 
 ## Since game version 0.1.249 the game paints a tooltip left of the card list, its top level with the card. It is drawn, not a node, so its place is reckoned from the card.
 const TIP_WIDTH := 300.0
+const TIP_LIST_PREFIX := "Production"
 const TIP_GAP := 8.0
+
+## Only the build menu of the base modes (ProductionCards) has the game's tooltip; FRONTLINES and DEFEND cards (CampaignBasePanel) have none.
+func _game_paints_tooltip(card: Control) -> bool:
+	var node: Node = card.get_parent()
+	for _step in MAX_PARENTS:
+		if node == null:
+			return false
+		if String(node.name).begins_with(TIP_LIST_PREFIX):
+			return true
+		node = node.get_parent()
+	return false
+
 
 func _painted_tip_area(card_area: Rect2, list_left: float) -> Rect2:
 	return Rect2(list_left - TIP_GAP - TIP_WIDTH, card_area.position.y, TIP_WIDTH, card_area.size.y)
