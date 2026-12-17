@@ -130,10 +130,18 @@ func _card_under_mouse() -> Control:
 			continue
 		if hovered != null and hovered != card and not card.is_ancestor_of(hovered) and not hovered.is_ancestor_of(card):
 			continue
-		if _clipped_away(card):
+		if _clipped_away(card) or _holds_other_cards(card):
 			continue
 		return card
 	return null
+
+
+## Some army groups carry a unit name too, but they are the block that holds the cards, not a card.
+func _holds_other_cards(card: Control) -> bool:
+	for other in _cards:
+		if other != card and card.is_ancestor_of(other):
+			return true
+	return false
 
 
 ## A card scrolled out of its list is still "visible" to Godot; the mouse must also be inside every clipping parent.
@@ -428,7 +436,7 @@ func _log_place(card_area: Rect2) -> void:
 		_write_log(line)
 
 
-## Left edge of the column that holds the card: the leftmost ancestor that is still a side column. Some ancestors span the whole screen, so they do not count.
+## Left edge of the column that holds the card: the leftmost ancestor that surrounds the card and is still a side column. Ancestors that span the whole screen, or have no size, do not count.
 func _list_left(card_area: Rect2, screen: Vector2) -> float:
 	var left := card_area.position.x
 	var node: Node = _card.get_parent()
@@ -437,7 +445,8 @@ func _list_left(card_area: Rect2, screen: Vector2) -> float:
 		if box == null:
 			break
 		var area := box.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, box.size)
-		if area.size.x < screen.x * 0.5 and area.position.x <= card_area.position.x:
+		var surrounds_card := area.position.x <= card_area.position.x and area.end.x >= card_area.end.x
+		if surrounds_card and area.size.x < screen.x * 0.5:
 			left = minf(left, area.position.x)
 		node = box.get_parent()
 	return left
