@@ -1,0 +1,23 @@
+Defilade Español + Info · {{VERSION}}
+=========================================
+
+Desarrollado por EL LOBO SOFTWARE: esta edición, el panel F2 y el manual de unidades.
+
+Obra derivada de Defilade_es, la traducción al castellano de linkdeb
+(https://www.nexusmods.com/defilade/mods/92, CC BY 4.0), que a su vez adapta
+Defilade_zh de Minidoracat (código MIT).
+
+Cambios de esta versión respecto a la de linkdeb:
+- Unida con los textos y arreglos posteriores de Defilade_zh para versiones nuevas del juego.
+- Frases mal traducidas corregidas y nombres de unidades acortados para que quepan en su ficha.
+- Panel nuevo (ficha.gd y fichas_es.json): con F2 explica la unidad, el edificio
+  o el ataque que hay bajo el ratón.
+- Manual de unidades en una página aparte.
+- El cargador hid.dll es el de Defilade_zh v0.3.1 (MIT), no el v0.2.3 que se cita más abajo.
+
+El panel F2, sus textos y el manual se comparten con la misma licencia CC BY 4.0.
+Las descripciones se basan en los textos del propio juego, de RBGames.
+
+A continuación, los créditos del paquete original, sin cambios.
+
+------------------------------------------------------------------

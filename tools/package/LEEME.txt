@@ -1,0 +1,43 @@
+DEFILADE ESPAÑOL + INFO · {{VERSION}}
+Desarrollado por EL LOBO SOFTWARE. Traducción base de linkdeb.
+Mod no oficial, hecho para el juego completo de Steam, versión 0.1.246.
+
+
+INSTALAR
+--------
+1. Extrae el ZIP: clic derecho en el archivo > "Extraer todo".
+2. Cierra Defilade.
+3. Haz doble clic en INSTALAR.bat.
+
+Ya está. Abre el juego desde Steam y deja su idioma en English: el español lo pone el mod.
+Windows puede avisar de que el archivo es desconocido, porque no lleva firma digital.
+
+
+CÓMO SE USA
+-----------
+En la partida, pulsa F2 y pon el ratón sobre una unidad, un edificio o un ataque.
+Verás para qué sirve, cómo usarlo, qué evitar y sus datos. Pulsa F2 otra vez para quitarlo.
+
+
+ACTUALIZAR
+----------
+Descarga la versión nueva y repite los mismos pasos.
+
+
+QUITAR
+------
+Cierra Defilade y haz doble clic en DESINSTALAR.bat.
+
+
+SI INSTALAR.bat NO ENCUENTRA EL JUEGO
+-------------------------------------
+1. En Steam: clic derecho en Defilade > Administrar > Ver archivos locales.
+2. Copia ahí hid.dll y la carpeta defilade_zh, junto a Defilade.exe.
+
+
+SI ALGO FALLA
+-------------
+- El menú sale en inglés: instala el mod otra vez. Puede pasar tras una actualización del juego.
+- F2 no reconoce una ficha: avísanos con una captura.
+
+Créditos y licencias: CREDITOS-Y-LICENCIAS.txt
