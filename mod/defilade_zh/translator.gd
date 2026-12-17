@@ -166,10 +166,41 @@ func _exact(src: String, ctx: String) -> String:
 	return String(exact_default.get(src, ""))
 
 
+const MAPA_ES := {"WINTER":"INVIERNO","SUMMER":"VERANO","SPRING":"PRIMAVERA","AUTUMN":"OTOÑO","DESERT":"DESIERTO",
+	"SNOW":"NIEVE","STEPPE":"ESTEPA","FOREST":"BOSQUE"," CITIES":" CIUDADES"," CITY":" CIUDAD"," TOWNS":" PUEBLOS"," TOWN":" PUEBLO",
+	" RIVERS":" RÍOS"," RIVER":" RÍO"," HILLS":" COLINAS"," HILL":" COLINA"}
+
+
+## Textos compuestos del mapa de Frentes, según linkdeb (Defilade_es beta12). Devuelve "" si no es uno de ellos.
+func _texto_de_mapa(src: String, ctx: String) -> String:
+	if src.contains(" KM · ") and src.get_slice(" · ",0) in ["WINTER","SUMMER","SPRING","AUTUMN","DESERT","SNOW","STEPPE","FOREST"]:
+		var leyenda := src
+		for palabra in MAPA_ES:
+			leyenda = leyenda.replace(palabra,MAPA_ES[palabra])
+		return leyenda.replace(".",",")
+	if not ctx.begins_with("scripts/ui/campaign_"):
+		return ""
+	if src.begins_with("SIGHT ") and src.ends_with(" M"):
+		return "VISIÓN " + src.substr(6)
+	if src.ends_with("% AMMUNITION"):
+		return src.trim_suffix(" AMMUNITION") + " MUNICIÓN"
+	if src.ends_with(" FUEL/H") or src.ends_with(" FUEL"):
+		return src.replace(" FUEL"," COMB.")
+	if src.begins_with("+") and src.ends_with(" SUPPLY"):
+		return src.trim_suffix(" SUPPLY") + " SUMIN."
+	if src.begins_with("AIRFIELD") or src.begins_with("STRIP"):
+		return src.replace("AIRFIELD","AERÓDROMO").replace("STRIP","PISTA").replace(" BEING LAID"," EN OBRAS").replace(" LOST"," PERDIDO" if src.begins_with("AIRFIELD") else " PERDIDA").replace(" AIR "," AIRE ")
+	return ""
+
+
 ## 回傳譯文；沒有譯文回傳 ""。樣板 replace 裡的 $tN 表示第 N 組再翻一次（翻不到就用原文），
 ## $TN 也是再翻一次，但翻不到就整條樣板不套、改試下一條（scripts/patterns.py expand 同步）。
 ## 含 U+200B，或含中文而沒有英文單字時不試樣板（scripts/patterns.py skip_patterns 同步）：中文玩家名＋英文模板照試。
 func _translate_text(src: String, ctx: String, depth: int, segment := false) -> String:
+	if depth == 0 and _exact(src, ctx) == "":
+		var mapa := _texto_de_mapa(src, ctx)
+		if mapa != "":
+			return mapa
 	if src.begins_with("CODE  "):
 		return "CÓDIGO  " + src.substr(6)
 	if src.contains(" km · ") and src.contains(" · "):

@@ -339,6 +339,13 @@ const TARJETAS := {
 	"SU-35 STRIKE":"ATAQUE SU-35","GUIDED BOMB":"B. GUIADA","MINE DROP":"MINAS B52","BLAST WALL":"MURO PROTECTOR",
 	"MEDEVAC":"CAMILLEROS","BARRACKS":"CUARTEL","FACTORY":"FÁBRICA","HELIPAD":"HELIPUERTO","ENGINEERS":"ZAPADORES"
 }
+# Nombres de infantería que llevan la banda oscura, porque la foto del soldado los tapa.
+const INFANTERIA := ["MEDEVAC","RIFLE SQUAD","RIFLE SECTION","MG TEAM","AT TEAM","ATGM TEAM","RECON TEAM","RECON SQUAD",
+	"RECON SECTION","ENGINEERS","MANPADS TEAM","MORTAR TEAM","MORTAR SQUAD","MORTAR SECTION","SNIPER PAIR","SNIPER TEAM",
+	"SUPPORT SQUAD","SPECIAL FORCES","MECH SQUAD","DRONE OP","FPV SECTION"]
+const CUPO_LLENO := ["EVERY BASE HAS ITS LORRIES","EVERY BASE HAS ITS LORRY","BASE HAS ITS LORRIES","BASE HAS ITS LORRY",
+	"BASE HAS ITS SUPPLY LORRY","BASE HAS ITS AMMO TRUCK"]
+
 func _nueva_tarjeta(n: Node) -> void:
 	if n is Control and n.get_parent() != null and n.get_parent().name == &"ProductionCards" and "label" in n and "_face" in n:
 		_enlazar.call_deferred(n)
@@ -349,6 +356,12 @@ func _enlazar(n: Control) -> void:
 	var cara := n.get("_face") as Control
 	if cara != null and not cara.draw.is_connected(_rotulo.bind(n)):
 		cara.draw.connect(_rotulo.bind(n))
+		var banda := Control.new()
+		banda.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		banda.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		cara.add_child(banda)
+		banda.draw.connect(_pintar_nombre.bind(banda,n))
+		cara.draw.connect(banda.queue_redraw)
 		cara.queue_redraw()
 
 func _rotulo(n: Control) -> void:
@@ -357,11 +370,32 @@ func _rotulo(n: Control) -> void:
 	if _log_missing and not n.has_meta("es_visto"):
 		n.set_meta("es_visto",true)
 		print("[Ficha ES] ",etiqueta," / ",aviso)
+	if etiqueta in INFANTERIA:
+		n.set_meta("es_infanteria",true)
 	if TARJETAS.has(etiqueta):
 		n.set("label",TARJETAS[etiqueta])
 	if aviso.begins_with("NEEDS "):
 		var req := aviso.substr(6).trim_prefix("A ")
 		n.set("why","REQUIERE " + str(TARJETAS.get(req,TranslationServer.translate(req))))
+	elif aviso in CUPO_LLENO or (aviso.begins_with("BASE HAS ALL ") and aviso.ends_with(" LORRIES")):
+		n.set("why","CUPO LLENO")
+
+# Banda de contraste de linkdeb (Defilade_es beta12), con los nombres de esta edición.
+func _pintar_nombre(banda: Control, n: Control) -> void:
+	if not is_instance_valid(n) or not n.has_meta("es_infanteria") or banda.size.x < 20:
+		return
+	var nombre := str(n.get("label"))
+	var alto := 17.0
+	var y := banda.size.y - alto
+	if n.has_method("is_hovered") and n.call("is_hovered") and (str(n.get("why")) != "" or n.get("has_queue")):
+		y -= 26.0
+	var fuente := ThemeDB.fallback_font
+	var px := 11
+	var ancho := banda.size.x - 6.0
+	while px > 8 and fuente.get_string_size(nombre,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x > ancho:
+		px -= 1
+	banda.draw_rect(Rect2(1,y,banda.size.x-2,alto),Color("#101419"))
+	banda.draw_string(fuente,Vector2(3,y+roundf((alto-fuente.get_height(px))/2.0+fuente.get_ascent(px))),nombre,HORIZONTAL_ALIGNMENT_CENTER,ancho,px,Color.WHITE)
 
 # El panel de F2 va aparte: si falla, la traducción sigue funcionando.
 func _cargar_ficha() -> void:

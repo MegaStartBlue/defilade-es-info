@@ -9,6 +9,8 @@ Defilade_zh de Minidoracat (código MIT).
 
 Cambios de esta versión respecto a la de linkdeb:
 - Unida con los textos y arreglos posteriores de Defilade_zh para versiones nuevas del juego.
+- Incluye textos, reglas de traducción, avisos breves y la banda de contraste de las
+  tarjetas de infantería de la versión 0.2.3-es5-beta12 de linkdeb.
 - Frases mal traducidas corregidas y nombres de unidades acortados para que quepan en su ficha.
 - Panel nuevo (ficha.gd y fichas_es.json): con F2 explica la unidad, el edificio
   o el ataque que hay bajo el ratón.
