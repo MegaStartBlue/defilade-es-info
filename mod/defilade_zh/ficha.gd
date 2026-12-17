@@ -115,10 +115,27 @@ func _forget_card(node: Node) -> void:
 
 
 func _card_under_mouse() -> Control:
+	var hovered := get_viewport().gui_get_hovered_control()
 	for card in _cards:
-		if card.is_visible_in_tree() and Rect2(Vector2.ZERO, card.size).has_point(card.get_local_mouse_position()):
-			return card
+		if not card.is_visible_in_tree() or not Rect2(Vector2.ZERO, card.size).has_point(card.get_local_mouse_position()):
+			continue
+		if hovered != null and hovered != card and not card.is_ancestor_of(hovered):
+			continue
+		if _clipped_away(card):
+			continue
+		return card
 	return null
+
+
+## A card scrolled out of its list is still "visible" to Godot; the mouse must also be inside every clipping parent.
+func _clipped_away(card: Control) -> bool:
+	var node: Node = card.get_parent()
+	while node != null:
+		var box := node as Control
+		if box != null and box.clip_contents and not Rect2(Vector2.ZERO, box.size).has_point(box.get_local_mouse_position()):
+			return true
+		node = node.get_parent()
+	return false
 
 
 ## Other panels use cards of another kind: look for the one unit named by the control under the mouse.
