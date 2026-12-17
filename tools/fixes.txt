@@ -228,3 +228,11 @@ tanks come from wave 3, mortars from wave 3, the TOS from wave 5 and helicopters
 the next wave comes when 70% of the last one is out of the fight or when the wave timer runs out, whichever is first. the timer is 2:00 for the first wave and 20 seconds longer every wave=>la siguiente oleada llega cuando el 70% de la anterior está fuera de combate o cuando se acaba el tiempo, lo que pase antes. el tiempo es 2:00 en la primera y 20 segundos más en cada una
 when a wave is too big for the map the rest of it waits off the map and comes on as the first ones fall. past that its guys get harder, they push harder and break later=>cuando una oleada no cabe en el mapa, el resto espera fuera y entra cuando caen los primeros. a partir de ahí sus hombres son más duros, presionan más y aguantan más
 while a wave is on, the bar shows its number, how strong it is next to the first one, how much of it is destroyed and where the next one gets called=>durante una oleada, la barra muestra su número, su fuerza comparada con la primera, cuánto has destruido y cuándo se llama a la siguiente
+ON THE SUPPLY ROAD=>EN LA RUTA DE SUMINISTRO
+SETTING TANK TRAPS=>PONIENDO OBST. ANTICARRO
+TO CASUALTY=>HACIA EL HERIDO
+DROP AMMO=>SOLTAR MUNICIÓN
+THE ENEMY IS ON ITS ROAD=>EL ENEMIGO ESTÁ EN SU CARRETERA
+ENEMY CONTACT!=>¡CONTACTO ENEMIGO!
+STAY SHARP.=>ATENTOS.
+HOSTILES IN FRONT OF US.=>HOSTILES AL FRENTE.

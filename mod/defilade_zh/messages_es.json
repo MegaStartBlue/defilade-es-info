@@ -14628,7 +14628,15 @@
   "GOING TO THE WORK": "YENDO A LA OBRA",
   "1 VEHICLE": "1 VEHÍCULO",
   "VEHICLE DRIVES": "VEHÍCULO VIENE",
-  "A long wave along the ground. Easy to walk, and no two stretches line up.": "Una ondulación larga del terreno. Fácil de recorrer, y no hay dos tramos alineados."
+  "A long wave along the ground. Easy to walk, and no two stretches line up.": "Una ondulación larga del terreno. Fácil de recorrer, y no hay dos tramos alineados.",
+  "ON THE SUPPLY ROAD": "EN LA RUTA DE SUMINISTRO",
+  "SETTING TANK TRAPS": "PONIENDO OBST. ANTICARRO",
+  "TO CASUALTY": "HACIA EL HERIDO",
+  "DROP AMMO": "SOLTAR MUNICIÓN",
+  "THE ENEMY IS ON ITS ROAD": "EL ENEMIGO ESTÁ EN SU CARRETERA",
+  "ENEMY CONTACT!": "¡CONTACTO ENEMIGO!",
+  "STAY SHARP.": "ATENTOS.",
+  "HOSTILES IN FRONT OF US.": "HOSTILES AL FRENTE."
  },
  "sinks": {
   "calls": {
