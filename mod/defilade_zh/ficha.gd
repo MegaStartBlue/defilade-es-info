@@ -371,10 +371,7 @@ func _place_panel() -> void:
 		_panel.position = Vector2(MARGIN, (screen.y - _panel.size.y) * 0.4)
 		return
 	var card_area := _card.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, _card.size)
-	var list := _card.get_parent() as Control
-	var list_left := card_area.position.x
-	if list != null:
-		list_left = minf(list_left, (list.get_global_transform_with_canvas() * Vector2.ZERO).x)
+	var list_left := _list_left(card_area, screen)
 	var spot := Vector2(list_left - MARGIN * 2.0 - _panel.size.x, card_area.position.y)
 	if spot.x < 0.0:
 		spot.x = card_area.end.x + MARGIN
@@ -383,6 +380,21 @@ func _place_panel() -> void:
 	spot.x = clampf(spot.x, 0.0, maxf(0.0, screen.x - _panel.size.x))
 	spot.y = clampf(spot.y, 0.0, maxf(0.0, screen.y - _panel.size.y))
 	_panel.position = spot
+
+
+## Left edge of the column that holds the card: the leftmost ancestor that is still a side column. Some ancestors span the whole screen, so they do not count.
+func _list_left(card_area: Rect2, screen: Vector2) -> float:
+	var left := card_area.position.x
+	var node: Node = _card.get_parent()
+	for _step in MAX_PARENTS:
+		var box := node as Control
+		if box == null:
+			break
+		var area := box.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, box.size)
+		if area.size.x < screen.x * 0.5 and area.position.x <= card_area.position.x:
+			left = minf(left, area.position.x)
+		node = box.get_parent()
+	return left
 
 
 ## While the game's own tooltip shows the name, cost and purpose, keep only the figures and advice it does not give.
