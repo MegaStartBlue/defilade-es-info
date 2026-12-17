@@ -106,6 +106,9 @@ func load_bundle(messages_path: String, patterns_path: String) -> bool:
 
 func _get_message(src_message: StringName, context: StringName) -> StringName:
 	calls += 1
+	var extra := _tip_extra(src_message)
+	if extra != "":
+		return StringName(_resolve(String(src_message), String(context)) + extra)
 	var sub: Variant = _cache.get(context)
 	if sub != null:
 		var hit: Variant = sub.get(src_message)
@@ -123,6 +126,16 @@ func _get_message(src_message: StringName, context: StringName) -> StringName:
 	sub[src_message] = res
 	_cache_size += 1
 	return res
+
+
+## While F2 is on, ficha.gd adds its figures and advice to the game's build-menu descriptions. Checked before the cache, which holds the plain text.
+func _tip_extra(src_message: StringName) -> String:
+	if not Engine.get_meta(&"defilade_es_tip_on", false):
+		return ""
+	var extras: Variant = Engine.get_meta(&"defilade_es_tip_extras", null)
+	if not extras is Dictionary or extras.is_empty():
+		return ""
+	return str(extras.get(String(src_message), ""))
 
 
 func _get_plural_message(

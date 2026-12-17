@@ -52,7 +52,6 @@ var _stats: GridContainer
 var _purpose: Label
 var _advice: Label
 var _warning: Label
-var _rule: ColorRect
 var _log: FileAccess
 var _log_lines := 0
 var _logged_place := ""
@@ -84,6 +83,7 @@ func _input(event: InputEvent) -> void:
 	if key == null or not key.pressed or key.echo or key.keycode != TOGGLE_KEY:
 		return
 	_enabled = not _enabled
+	Engine.set_meta(TIP_ON_META, _enabled)
 	_write_log("F2 %s" % ("activado" if _enabled else "desactivado"))
 	_shown_label = ""
 	_scanned = null
@@ -409,8 +409,6 @@ func _place_panel() -> void:
 	var spot := Vector2(list_left - MARGIN * 2.0 - _panel.size.x, card_area.position.y)
 	if spot.x < 0.0:
 		spot.x = card_area.end.x + MARGIN
-	if _game_paints_tooltip(_card):
-		spot = _spot_beside(_painted_tip_area(card_area, list_left), screen)
 	spot.x = clampf(spot.x, 0.0, maxf(0.0, screen.x - _panel.size.x))
 	spot.y = clampf(spot.y, 0.0, maxf(0.0, screen.y - _panel.size.y))
 	_panel.position = spot
@@ -456,19 +454,48 @@ func _list_left(card_area: Rect2, screen: Vector2) -> float:
 
 ## While the game's own tooltip shows the name, cost and purpose, keep only the figures and advice it does not give.
 func _show_only_what_the_game_lacks() -> void:
-	var beside_tip := _shown_label != "" and _card != null and is_instance_valid(_card) and _game_paints_tooltip(_card)
-	_title.visible = not beside_tip
-	_price.visible = not beside_tip and _price.text != ""
-	_rule.visible = not beside_tip
-	_purpose.visible = not beside_tip and _purpose.text != ""
-	var has_own_info := _stats.visible or _advice.visible or _warning.visible
-	_panel.visible = not beside_tip or has_own_info
+	var in_game_tip := _shown_label != "" and _card != null and is_instance_valid(_card) and _game_paints_tooltip(_card)
+	if in_game_tip:
+		_add_to_game_tip(_card)
+	_panel.visible = not in_game_tip
 
 
-## Since game version 0.1.249 the game paints a tooltip left of the card list, its top level with the card. It is drawn, not a node, so its place is reckoned from the card.
-const TIP_WIDTH := 300.0
+## Appends this card's figures and advice to the game's own description of it. The description is found as the long text of the card's data that the catalog translates.
+func _add_to_game_tip(card: Control) -> void:
+	var unit: Variant = _units.get(str(card.get("label")).to_upper())
+	if not unit is Dictionary:
+		return
+	var extra := _tip_extra(unit)
+	if extra == "":
+		return
+	var extras: Dictionary = Engine.get_meta(TIP_EXTRAS_META, {})
+	for value: Variant in _definition_of(card).values():
+		var text := str(value) if value is String else ""
+		if text.length() >= DESCRIPTION_MIN_LENGTH and not extras.has(text) and TranslationServer.translate(text) != text:
+			extras[text] = extra
+			_write_log("ayuda del juego ampliada: %s" % _shown_label)
+	Engine.set_meta(TIP_EXTRAS_META, extras)
+
+
+func _tip_extra(unit: Dictionary) -> String:
+	var lines: PackedStringArray = []
+	var rows: Variant = unit.get("stats", [])
+	if rows is Array:
+		for row: Variant in rows:
+			lines.append("%s: %s" % [str(row[0]), str(row[1])])
+	for field in ["how", "avoid"]:
+		if str(unit.get(field, "")) != "":
+			lines.append(str(unit.get(field)))
+	return "" if lines.is_empty() else "\n\n" + "\n".join(lines)
+
+
+## Since game version 0.1.249 the build menu has the game's own tooltip. It is painted, not a node, and the game moves it around, so the panel never sits beside it:
+## the figures and advice go inside it instead, appended to the game's description by the translator.
 const TIP_LIST_PREFIX := "Production"
-const TIP_GAP := 8.0
+## Shared with translator.gd: English description -> text to append, and whether F2 is on.
+const TIP_EXTRAS_META := &"defilade_es_tip_extras"
+const TIP_ON_META := &"defilade_es_tip_on"
+const DESCRIPTION_MIN_LENGTH := 40
 
 ## Only the build menu of the base modes (ProductionCards) has the game's tooltip; FRONTLINES and DEFEND cards (CampaignBasePanel) have none.
 func _game_paints_tooltip(card: Control) -> bool:
@@ -480,18 +507,6 @@ func _game_paints_tooltip(card: Control) -> bool:
 			return true
 		node = node.get_parent()
 	return false
-
-
-func _painted_tip_area(card_area: Rect2, list_left: float) -> Rect2:
-	return Rect2(list_left - TIP_GAP - TIP_WIDTH, card_area.position.y, TIP_WIDTH, card_area.size.y)
-
-
-## Above the tooltip, right-aligned with it; left of it when there is no room above.
-func _spot_beside(tip: Rect2, _screen: Vector2) -> Vector2:
-	var above := tip.position.y - MARGIN - _panel.size.y
-	if above >= 0.0:
-		return Vector2(tip.end.x - _panel.size.x, above)
-	return Vector2(tip.position.x - MARGIN - _panel.size.x, tip.position.y)
 
 
 func _build_panel() -> void:
@@ -516,7 +531,6 @@ func _build_panel() -> void:
 	_advice = _make_label(11, 420, 0, SOFT)
 	_warning = _make_label(11, 420, 0, ALERT)
 	var rule := ColorRect.new()
-	_rule = rule
 	rule.color = Color(1.0, 1.0, 1.0, 0.16)
 	rule.custom_minimum_size = Vector2(0.0, 1.0)
 	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE

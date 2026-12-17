@@ -37,7 +37,7 @@ Con F2 activado, se recorren estas pantallas y se manda una captura de cada una:
 | 2 | Partida, F2 sin señalar nada | El aviso sale a la izquierda, sin coste y sin tapar la barra de arriba. |
 | 3 | Mover el ratón por el mapa | No aparece ninguna ficha de tarjeta. |
 | 4 | Construcción: base avanzada | Solo se ve la ayuda del juego; el panel no sale. |
-| 5 | Construcción: minas | Panel corto, solo con datos, encima de la ayuda del juego y sin pisarla. |
+| 5 | Construcción: minas | Nuestro panel no sale: sus datos y consejos aparecen dentro de la ayuda del juego, debajo de su descripción. |
 | 6 | Ejército: tanque | Panel completo a la izquierda de la columna de tarjetas, sin taparlas. |
 | 7 | Una unidad del mapa | Panel completo con sus datos. |
 | 8 | Fin de partida | El informe de batalla en español. |
