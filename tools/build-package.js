@@ -1,10 +1,14 @@
 // Builds the shareable zip in dist/: translation, F2 unit panel and manual, with every credit the licences require.
-const { execFileSync } = require('child_process');
+const { execFileSync, spawnSync } = require('child_process');
 const crypto = require('crypto'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const VERSION = fs.readFileSync(path.join(ROOT, 'mod/defilade_zh/VERSION'), 'utf8').trim();
 const NAME = `Defilade-Espanol-Info-${VERSION.replace(/^v/, '')}`;
 const DIST = path.join(ROOT, 'dist'), OUT = path.join(DIST, NAME), ZIP = OUT + '.zip';
+// Never package what the checks reject.
+for (const check of ['check.js', 'check-scripts.js']) {
+  if (spawnSync(process.execPath, [path.join(__dirname, check)], { stdio: 'inherit' }).status !== 0) throw new Error(check + ' failed: nothing was built');
+}
 if (fs.existsSync(OUT) || fs.existsSync(ZIP)) throw new Error('already built, raise mod/defilade_zh/VERSION or empty dist/: ' + NAME);
 fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(ROOT, 'mod'), OUT, { recursive: true });
