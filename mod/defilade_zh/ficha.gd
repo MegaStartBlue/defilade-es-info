@@ -236,6 +236,7 @@ func _show_hint() -> void:
 	_purpose.text = "Pon el ratón encima de una ficha."
 	_advice.text = "F2 para cerrar."
 	_advice.visible = true
+	_price.text = ""
 	_price.visible = false
 	_stats.visible = false
 	_warning.visible = false
@@ -362,12 +363,12 @@ func _price_of(card: Control) -> String:
 	return "  ·  ".join(parts)
 
 
-## Beside the game's tooltip and never over it or the card list; the hint waits at the top of the screen.
+## Beside the game's tooltip and never over it or the card list; the hint waits at the left edge, clear of the game's top bar.
 func _place_panel() -> void:
 	_panel.reset_size()
 	var screen := get_viewport().get_visible_rect().size
 	if _card == null or not is_instance_valid(_card):
-		_panel.position = Vector2((screen.x - _panel.size.x) * 0.5, MARGIN)
+		_panel.position = Vector2(MARGIN, (screen.y - _panel.size.y) * 0.4)
 		return
 	var card_area := _card.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, _card.size)
 	var list := _card.get_parent() as Control
