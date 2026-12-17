@@ -50,9 +50,6 @@ var _purpose: Label
 var _advice: Label
 var _warning: Label
 var _rule: ColorRect
-var _game_tip: Control = null
-var _tip_age := 0.0
-var _hover_age := 0.0
 
 
 func setup(base_dir: String) -> void:
@@ -99,17 +96,10 @@ func _process(delta: float) -> void:
 		label = _find_hovered_unit()
 	if label != _shown_label:
 		_shown_label = label
-		_tip_age = RESCAN_SECONDS
-		_hover_age = 0.0
 		if label == "":
 			_show_hint()
 		else:
 			_show_unit(label)
-	_tip_age += delta
-	_hover_age += delta
-	if _tip_age >= RESCAN_SECONDS:
-		_tip_age = 0.0
-		_game_tip = _find_game_tip()
 	_show_only_what_the_game_lacks()
 	_place_panel()
 
@@ -372,7 +362,7 @@ func _price_of(card: Control) -> String:
 	return "  ·  ".join(parts)
 
 
-## Beside the card list and never over it or the game's tooltip; the hint waits at the top of the screen.
+## Beside the game's tooltip and never over it or the card list; the hint waits at the top of the screen.
 func _place_panel() -> void:
 	_panel.reset_size()
 	var screen := get_viewport().get_visible_rect().size
@@ -384,11 +374,7 @@ func _place_panel() -> void:
 	var list_left := card_area.position.x
 	if list != null:
 		list_left = minf(list_left, (list.get_global_transform_with_canvas() * Vector2.ZERO).x)
-	var spot := Vector2(list_left - MARGIN * 2.0 - _panel.size.x, card_area.position.y)
-	if spot.x < 0.0:
-		spot.x = card_area.end.x + MARGIN
-	if _game_tip != null and is_instance_valid(_game_tip) and _game_tip.is_visible_in_tree():
-		spot = _spot_beside(_area_of(_game_tip), screen)
+	var spot := _spot_beside(_painted_tip_area(card_area, list_left), screen)
 	spot.x = clampf(spot.x, 0.0, maxf(0.0, screen.x - _panel.size.x))
 	spot.y = clampf(spot.y, 0.0, maxf(0.0, screen.y - _panel.size.y))
 	_panel.position = spot
@@ -396,7 +382,7 @@ func _place_panel() -> void:
 
 ## While the game's own tooltip shows the name, cost and purpose, keep only the figures and advice it does not give.
 func _show_only_what_the_game_lacks() -> void:
-	var beside_tip := _shown_label != "" and _game_tip != null and is_instance_valid(_game_tip) and _game_tip.is_visible_in_tree()
+	var beside_tip := _shown_label != "" and _card != null and is_instance_valid(_card)
 	_title.visible = not beside_tip
 	_price.visible = not beside_tip and _price.text != ""
 	_rule.visible = not beside_tip
@@ -405,136 +391,20 @@ func _show_only_what_the_game_lacks() -> void:
 	_panel.visible = not beside_tip or has_own_info
 
 
-## Since game version 0.1.249 the game shows its own tooltip beside the card list; stack this panel above it, or below or left when there is no room.
-func _spot_beside(tip: Rect2, screen: Vector2) -> Vector2:
+## Since game version 0.1.249 the game paints a tooltip left of the card list, its top level with the card. It is drawn, not a node, so its place is reckoned from the card.
+const TIP_WIDTH := 300.0
+const TIP_GAP := 8.0
+
+func _painted_tip_area(card_area: Rect2, list_left: float) -> Rect2:
+	return Rect2(list_left - TIP_GAP - TIP_WIDTH, card_area.position.y, TIP_WIDTH, card_area.size.y)
+
+
+## Above the tooltip, right-aligned with it; left of it when there is no room above.
+func _spot_beside(tip: Rect2, _screen: Vector2) -> Vector2:
 	var above := tip.position.y - MARGIN - _panel.size.y
 	if above >= 0.0:
-		return Vector2(tip.position.x, above)
-	var below := tip.end.y + MARGIN
-	if below + _panel.size.y <= screen.y:
-		return Vector2(tip.position.x, below)
+		return Vector2(tip.end.x - _panel.size.x, above)
 	return Vector2(tip.position.x - MARGIN - _panel.size.x, tip.position.y)
-
-
-## The game's tooltip: the largest visible box with text left of the card list, near the card. null when there is none.
-func _find_game_tip() -> Control:
-	if _card == null or not is_instance_valid(_card):
-		return null
-	var card_area := _card.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, _card.size)
-	var popup := _tooltip_window()
-	if popup != null:
-		return popup
-	var best: Control = null
-	var best_area := 0.0
-	var pending: Array[Node] = [get_tree().root]
-	while not pending.is_empty():
-		var node: Node = pending.pop_back()
-		if node == _panel or node is Node3D or (node is Window and node != get_tree().root):
-			continue
-		var box := node as Control
-		if box != null:
-			if not box.is_visible_in_tree():
-				continue
-			var area := box.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, box.size)
-			var tip_sized := area.size.x >= 150.0 and area.size.x <= 700.0 and area.size.y >= 40.0 and area.size.y <= 600.0
-			var beside := area.end.x <= card_area.position.x + 4.0 and area.end.x >= card_area.position.x - 400.0
-			var level := area.position.y <= card_area.end.y + 40.0 and area.end.y >= card_area.position.y - 40.0
-			if tip_sized and beside and level and area.get_area() > best_area and _has_text(box):
-				best = box
-				best_area = area.get_area()
-		for child in node.get_children():
-			pending.append(child)
-	if best == null and _hover_age > 1.5:
-		_describe_surroundings(card_area)
-	return best
-
-
-## A visible popup of the root window, internal ones included: Godot shows tooltips in one.
-func _tooltip_window() -> Control:
-	for window in get_tree().root.get_children(true):
-		var popup := window as Popup
-		if popup == null or not popup.visible or popup.get_child_count(true) == 0:
-			continue
-		var content := popup.get_child(0, true) as Control
-		if content != null:
-			_note_tip(popup, content)
-			return content
-	return null
-
-
-## Where the tip lies in this panel's coordinates.
-func _area_of(tip: Control) -> Rect2:
-	var popup := tip.get_parent() as Window
-	if popup != null:
-		return get_viewport().get_final_transform().affine_inverse() * Rect2(Vector2(popup.position), Vector2(popup.size))
-	return tip.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, tip.size)
-
-
-var _noted: Dictionary = {}
-
-## Saved at once to the mod's own file, because the game writes its log only now and then.
-func _note(line: String) -> void:
-	if _noted.has(line) or _noted.size() > 60:
-		return
-	_noted[line] = true
-	var path := "user://defilade_zh/ficha_registro.txt"
-	var f := FileAccess.open(path, FileAccess.READ_WRITE) if FileAccess.file_exists(path) else FileAccess.open(path, FileAccess.WRITE)
-	if f == null:
-		return
-	f.seek_end()
-	f.store_line(line)
-	f.close()
-
-
-func _note_tip(popup: Window, content: Control) -> void:
-	_note("ventana %s %s pos %s tam %s escala %s contenido %s" % [popup.get_class(), popup.name, popup.position, popup.size, get_viewport().get_final_transform(), content.get_class()])
-
-
-func _has_text(node: Node) -> bool:
-	for child in node.get_children():
-		var box := child as Control
-		if box != null and box.is_visible_in_tree() and _text_of(box) != "":
-			return true
-		if _has_text(child):
-			return true
-	return false
-
-
-func _text_of(box: Control) -> String:
-	if box is Label:
-		return (box as Label).text.strip_edges()
-	if box is RichTextLabel:
-		return (box as RichTextLabel).get_parsed_text().strip_edges()
-	if box is Button:
-		return (box as Button).text.strip_edges()
-	return ""
-
-
-var _described_once := false
-
-## Writes once to the log what lies left of the hovered card, so the tooltip can be told apart if it is not found.
-func _describe_surroundings(card_area: Rect2) -> void:
-	if _described_once:
-		return
-	_described_once = true
-	_note("sin ayuda junto a %s %s" % [_shown_label, card_area])
-	var pending: Array[Node] = [get_tree().root]
-	var listed := 0
-	while not pending.is_empty() and listed < 40:
-		var node: Node = pending.pop_back()
-		if node == _panel or node is Node3D:
-			continue
-		var box := node as Control
-		if box != null:
-			if not box.is_visible_in_tree():
-				continue
-			var area := box.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, box.size)
-			if area.end.x <= card_area.position.x + 4.0 and area.end.x >= card_area.position.x - 600.0 and area.size.x >= 100.0 and area.size.y >= 30.0:
-				var script: Variant = box.get_script()
-				_note("cerca %s %s < %s | %s | %s | texto %s" % [box.get_class(), box.name, box.get_parent().name, area, script.resource_path if script != null else "", _has_text(box)])
-				listed += 1
-		for child in node.get_children():
-			pending.append(child)
 
 
 func _build_panel() -> void:
