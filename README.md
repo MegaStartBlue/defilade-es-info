@@ -35,7 +35,7 @@ Copia ahí `hid.dll` y la carpeta `defilade_zh`, junto a `Defilade.exe`.
 
 ## Estado
 
-Hecho para la versión 0.1.246 del juego completo de Steam.
+Hecho para la versión 0.1.250 del juego completo de Steam.
 El panel F2 se ha probado con el bando azul; faltan por probar el rojo y los rebeldes.
 Si una ficha no se reconoce o ves un texto en inglés, abre un aviso en [Issues](https://github.com/MegaStartBlue/defilade-es-info/issues) con una captura.
 

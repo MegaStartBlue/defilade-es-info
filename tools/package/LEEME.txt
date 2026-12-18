@@ -1,6 +1,6 @@
 DEFILADE ESPAÑOL + INFO · {{VERSION}}
 Desarrollado por EL LOBO SOFTWARE. Traducción base de linkdeb.
-Mod no oficial, hecho para el juego completo de Steam, versión 0.1.246.
+Mod no oficial, hecho para el juego completo de Steam, versión 0.1.250.
 
 
 INSTALAR
