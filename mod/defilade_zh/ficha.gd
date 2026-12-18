@@ -84,7 +84,6 @@ func _input(event: InputEvent) -> void:
 	if key == null or not key.pressed or key.echo or key.keycode != TOGGLE_KEY:
 		return
 	_enabled = not _enabled
-	Engine.set_meta(TIP_ON_META, _enabled)
 	_write_log("F2 %s" % ("activado" if _enabled else "desactivado"))
 	_shown_label = ""
 	_scanned = null
@@ -478,60 +477,17 @@ func _list_left(card_area: Rect2, screen: Vector2) -> float:
 	return left
 
 
-## While the game's own tooltip shows the name, cost and purpose, keep only the figures and advice it does not give.
+## The game's build-menu tooltip already gives the name, cost and purpose: the panel does not repeat it there.
+## The game's build-menu tooltip already gives the name, cost and purpose: the panel does not repeat it there.
 func _show_only_what_the_game_lacks() -> void:
 	var in_game_tip := _shown_label != "" and _card != null and is_instance_valid(_card) and _game_paints_tooltip(_card)
-	if in_game_tip:
-		_add_to_game_tip(_card)
-	else:
-		Engine.set_meta(TIP_WATCH_META, "")
 	_panel.visible = not in_game_tip
 
 
-## Appends this card's figures and advice to the game's own description of it. Cards carry only a tool number, so the description is
-## learned from the translator: the long text the game asks it to translate only while this card is hovered.
-func _add_to_game_tip(card: Control) -> void:
-	var unit: Variant = _units.get(str(card.get("label")).to_upper())
-	if not unit is Dictionary:
-		return
-	var card_name := str(unit.get("name", ""))
-	Engine.set_meta(TIP_WATCH_META, card_name)
-	var extra := _tip_extra(unit)
-	if extra == "":
-		return
-	var seen: Dictionary = Engine.get_meta(TIP_SEEN_META, {})
-	var extras: Dictionary = Engine.get_meta(TIP_EXTRAS_META, {})
-	for text: String in seen:
-		var names: Dictionary = seen[text]
-		if names.size() == 1 and names.has(card_name) and not extras.has(text):
-			extras[text] = extra
-			_write_log("ayuda del juego ampliada: %s <- %s" % [card_name, text.left(60)])
-	Engine.set_meta(TIP_EXTRAS_META, extras)
-
-
-func _tip_extra(unit: Dictionary) -> String:
-	var lines: PackedStringArray = []
-	var rows: Variant = unit.get("stats", [])
-	if rows is Array:
-		for row: Variant in rows:
-			lines.append("%s: %s" % [str(row[0]), str(row[1])])
-	for field in ["how", "avoid"]:
-		if str(unit.get(field, "")) != "":
-			lines.append(str(unit.get(field)))
-	return "" if lines.is_empty() else "\n\n" + "\n".join(lines)
-
-
-## Since game version 0.1.249 the build menu has the game's own tooltip. It is painted, not a node, and the game moves it around, so the panel never sits beside it:
-## the figures and advice go inside it instead, appended to the game's description by the translator.
+## Since game version 0.1.249 the build menu (ProductionCards) has the game's own tooltip. It is painted and the game moves and rebuilds it, so the panel
+## stays hidden there: neither beside it nor inside it could be made reliable. FRONTLINES and DEFEND army cards (CampaignBasePanel) have none.
 const TIP_LIST_PREFIX := "Production"
-## Shared with translator.gd: English description -> text to append, and whether F2 is on.
-const TIP_EXTRAS_META := &"defilade_es_tip_extras"
-const TIP_ON_META := &"defilade_es_tip_on"
-## Shared with translator.gd: the card hovered now, and for each long text which cards it was asked for under.
-const TIP_WATCH_META := &"defilade_es_tip_watch"
-const TIP_SEEN_META := &"defilade_es_tip_seen"
 
-## Only the build menu of the base modes (ProductionCards) has the game's tooltip; FRONTLINES and DEFEND cards (CampaignBasePanel) have none.
 func _game_paints_tooltip(card: Control) -> bool:
 	var node: Node = card.get_parent()
 	for _step in MAX_PARENTS:

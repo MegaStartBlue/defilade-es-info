@@ -106,10 +106,6 @@ func load_bundle(messages_path: String, patterns_path: String) -> bool:
 
 func _get_message(src_message: StringName, context: StringName) -> StringName:
 	calls += 1
-	_note_tip_text(src_message, context)
-	var extra := _tip_extra(src_message)
-	if extra != "":
-		return StringName(_resolve(String(src_message), String(context)) + extra)
 	var sub: Variant = _cache.get(context)
 	if sub != null:
 		var hit: Variant = sub.get(src_message)
@@ -127,49 +123,6 @@ func _get_message(src_message: StringName, context: StringName) -> StringName:
 	sub[src_message] = res
 	_cache_size += 1
 	return res
-
-
-const TIP_TEXT_MIN_LENGTH := 40
-var _whole_translations := {}
-
-
-func _is_whole_translation(text: String) -> bool:
-	if _whole_translations.is_empty():
-		for spanish: Variant in exact_default.values():
-			_whole_translations[str(spanish)] = true
-		for spanish: Variant in exact_ctx.values():
-			_whole_translations[str(spanish)] = true
-	return _whole_translations.has(text)
-
-## While a build card is hovered, ficha.gd names it here; long texts asked for meanwhile are candidates for its description.
-## Only whole texts of the catalog count, English or the Spanish translation: the game translates a build card's description when it
-## creates the card, and while it is hovered asks again only for the Spanish text and for its wrapped line pieces.
-func _note_tip_text(src_message: StringName, context: StringName) -> void:
-	if src_message.length() < TIP_TEXT_MIN_LENGTH:
-		return
-	if str(Engine.get_meta(&"defilade_es_tip_watch", "")) == "":
-		return
-	if _exact(String(src_message), String(context)) == "" and not _is_whole_translation(String(src_message)):
-		return
-	var card_name := str(Engine.get_meta(&"defilade_es_tip_watch", ""))
-	if card_name == "":
-		return
-	var seen: Dictionary = Engine.get_meta(&"defilade_es_tip_seen", {})
-	var text := String(src_message)
-	if not seen.has(text):
-		seen[text] = {}
-	seen[text][card_name] = true
-	Engine.set_meta(&"defilade_es_tip_seen", seen)
-
-
-## While F2 is on, ficha.gd adds its figures and advice to the game's build-menu descriptions. Checked before the cache, which holds the plain text.
-func _tip_extra(src_message: StringName) -> String:
-	if not Engine.get_meta(&"defilade_es_tip_on", false):
-		return ""
-	var extras: Variant = Engine.get_meta(&"defilade_es_tip_extras", null)
-	if not extras is Dictionary or extras.is_empty():
-		return ""
-	return str(extras.get(String(src_message), ""))
 
 
 func _get_plural_message(
