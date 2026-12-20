@@ -35,7 +35,7 @@ const LABELS = {
 };
 
 // Only figures the game itself states in its own texts.
-// Weapon data from the in-game wiki of game version 0.1.249.
+// Weapon data from the in-game wiki of game version 0.1.249, with the ranges game version 0.1.256 changed.
 const STATS = {
   'Ametralladora': [['Arma', 'Ametralladora PKM'], ['Cinta', '100 balas'], ['Cadencia', '800 disparos/min'], ['Recarga', '6,2 s']],
   'Anticarro': [['Arma', 'RPG, 4 cohetes por tirador'], ['Alcance', '11-58 m; 90 m si está parado'], ['Tejado', 'Doble de alcance']],
@@ -45,17 +45,17 @@ const STATS = {
   'Puesto avanzado': [['Armas', '2 ametralladoras']],
   'MANPADS': [['Arma', 'Verba, 2 misiles'], ['Alcance', '26-160 m; 208 m en tejado'], ['Objetivo', 'Solo aeronaves']],
   'Equipo MANPADS': [['Arma', 'Verba, 2 misiles'], ['Alcance', '26-160 m; 208 m en tejado'], ['Objetivo', 'Solo aeronaves']],
-  'Morteros': [['Arma', '2 morteros de 60 mm'], ['Alcance', '42-210 m'], ['En Frentes', '80-1400 m, 72 granadas'], ['Recargar', '3 cajas de munición']],
+  'Morteros': [['Arma', '2 morteros de 60 mm'], ['Alcance', '42-250 m'], ['En Frentes', '80-1400 m, 72 granadas'], ['Recargar', '3 cajas de munición']],
   'Zapadores': [['Equipo', 'Zapador y 2 fusileros'], ['Obras', '10 % más rápido'], ['Repara', 'Orugas de vehículos']],
   'Fuerzas especiales': [['Equipo', 'Ametralladora, francotirador, RPG y dron'], ['Despliegue', 'Hasta 400 m de tus bases'], ['Moral', 'Nunca se rinden']],
-  'IFV + fusileros': [['Cañón', '96 m, 30 disparos'], ['Recarga', '9 s'], ['Misiles', '4, 18-180 m, solo parado'], ['BMP-3', 'Y cañón de 100 mm a 125 m'], ['En Frentes', 'Cañón 154 m, misil 288 m']],
-  'M2A3 y BMP-3': [['Cañón', '96 m, 30 disparos'], ['Recarga', '9 s'], ['Misiles', '4, 18-180 m, solo parado'], ['BMP-3', 'Y cañón de 100 mm a 125 m'], ['Pasajeros', '10 dentro']],
+  'IFV + fusileros': [['Cañón', '115 m, 30 disparos'], ['Recarga', '9 s'], ['Misiles', '4, 18-216 m, solo parado'], ['BMP-3', 'Y cañón de 100 mm a 150 m'], ['En Frentes', 'Cañón 184 m, misil 345 m']],
+  'M2A3 y BMP-3': [['Cañón', '115 m, 30 disparos'], ['Recarga', '9 s'], ['Misiles', '4, 18-216 m, solo parado'], ['BMP-3', 'Y cañón de 100 mm a 150 m'], ['Pasajeros', '10 dentro']],
   'APC + fusileros': [['M1130', 'Ametralladora 12,7 mm, 92 m'], ['BTR-80', 'Cañón 14,5 mm, 98 m'], ['Daña', 'Vehículos ligeros']],
   'M1130 y BTR-80': [['M1130', 'Ametralladora 12,7 mm, 92 m'], ['BTR-80', 'Cañón 14,5 mm, 98 m'], ['Pasajeros', '10 dentro y 6 encima']],
   '2 MRAP + fusileros': [['Arma', 'Ametralladora pesada, 84 m'], ['Antiaéreo', 'También dispara a aeronaves'], ['Munición', '4 cajas por camión'], ['Aguanta', 'Más de 1 cohete']],
   'MRAP': [['Arma', 'Ametralladora pesada, 84 m'], ['Antiaéreo', 'También dispara a aeronaves'], ['Pasajeros', '7 u 8'], ['Aguanta', 'Más de 1 cohete']],
   '2 transportes': [['Arma', 'Ninguna'], ['Pasajeros', '10 dentro'], ['Encima', '4 en M113, 6 en MT-LB']],
-  'Tanque': [['A tropas', '105 m'], ['A blindados', '240 m'], ['En Frentes', '168 m y 384 m'], ['Munición', '24 proyectiles'], ['Recarga', '13,5 s']],
+  'Tanque': [['A tropas', '115 m'], ['A blindados', '264 m'], ['En Frentes', '184 m y 422 m'], ['Munición', '24 proyectiles'], ['Recarga', '13,5 s']],
   'Antiaéreo': [['Gepard', '2 cañones 35 mm, 9-230 m'], ['Munición', '640, recarga 36 s'], ['Kub', '3 misiles, 44-260 m'], ['Sin aviones', 'Gepard tira a tropas a 120 m']],
   'M119 y Grad': [['M119', 'Obús de 105 mm, 12 disparos'], ['Alcance M119', '72-260 m, 1 cada 11 s'], ['Grad', 'Cohetes, 45-170 m'], ['Recarga Grad', '30 s y 6 cajas']],
   'Katyusha': [['Arma', 'Cohetes muy dispersos'], ['Alcance', 'Hasta 136 m'], ['Recarga', '12 s y 2 cajas'], ['Aguanta', 'Cae de 1 cohete']],

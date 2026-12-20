@@ -1,5 +1,47 @@
 [
  {
+  "regex": "^Delete (.+) \\((.+)\\)\\? It cannot be brought back\\.$",
+  "replace": "¿Borrar $t1 ($t2)? No se podrá recuperar.",
+  "key": "",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.+) · (.+) · played (\\d+:\\d\\d)$",
+  "replace": "$t1 · $t2 · jugada $3",
+  "key": "",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.+) · (.+) · (\\d+:\\d\\d) · TODAY (\\d+:\\d\\d)$",
+  "replace": "$t1 · $t2 · $3 · HOY $4",
+  "key": "",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.+) · (.+) · (\\d+:\\d\\d) · YESTERDAY (\\d+:\\d\\d)$",
+  "replace": "$t1 · $t2 · $3 · AYER $4",
+  "key": "",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^SAVING\\s*(?:…|\\.\\.\\.)\\s*(\\d+) S · A LONG BATTLE TAKES LONGER, IT IS STILL SAVING$",
+  "replace": "GUARDANDO… $1 S · UNA BATALLA LARGA TARDA MÁS, SIGUE GUARDANDO",
+  "key": "",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^SAVED (.+)$",
+  "replace": "GUARDADA: $t1",
+  "key": "",
+  "prefix": "",
+  "contains": ""
+ },
+ {
   "regex": "^SHEAF (\\d+) m( +| · )(\\d+) ROUNDS$",
   "replace": "HAZ $1 m$2$3 MUNIC.",
   "key": "",

@@ -149,7 +149,7 @@
    ],
    [
     "Alcance",
-    "42-210 m"
+    "42-250 m"
    ],
    [
     "En Frentes",
@@ -173,7 +173,7 @@
    ],
    [
     "Alcance",
-    "42-210 m"
+    "42-250 m"
    ],
    [
     "En Frentes",
@@ -197,7 +197,7 @@
    ],
    [
     "Alcance",
-    "42-210 m"
+    "42-250 m"
    ],
    [
     "En Frentes",
@@ -277,7 +277,7 @@
   "stats": [
    [
     "Cañón",
-    "96 m, 30 disparos"
+    "115 m, 30 disparos"
    ],
    [
     "Recarga",
@@ -285,15 +285,15 @@
    ],
    [
     "Misiles",
-    "4, 18-180 m, solo parado"
+    "4, 18-216 m, solo parado"
    ],
    [
     "BMP-3",
-    "Y cañón de 100 mm a 125 m"
+    "Y cañón de 100 mm a 150 m"
    ],
    [
     "En Frentes",
-    "Cañón 154 m, misil 288 m"
+    "Cañón 184 m, misil 345 m"
    ]
   ]
  },
@@ -561,15 +561,15 @@
   "stats": [
    [
     "A tropas",
-    "105 m"
+    "115 m"
    ],
    [
     "A blindados",
-    "240 m"
+    "264 m"
    ],
    [
     "En Frentes",
-    "168 m y 384 m"
+    "184 m y 422 m"
    ],
    [
     "Munición",
@@ -589,15 +589,15 @@
   "stats": [
    [
     "A tropas",
-    "105 m"
+    "115 m"
    ],
    [
     "A blindados",
-    "240 m"
+    "264 m"
    ],
    [
     "En Frentes",
-    "168 m y 384 m"
+    "184 m y 422 m"
    ],
    [
     "Munición",
@@ -617,15 +617,15 @@
   "stats": [
    [
     "A tropas",
-    "105 m"
+    "115 m"
    ],
    [
     "A blindados",
-    "240 m"
+    "264 m"
    ],
    [
     "En Frentes",
-    "168 m y 384 m"
+    "184 m y 422 m"
    ],
    [
     "Munición",
@@ -645,15 +645,15 @@
   "stats": [
    [
     "A tropas",
-    "105 m"
+    "115 m"
    ],
    [
     "A blindados",
-    "240 m"
+    "264 m"
    ],
    [
     "En Frentes",
-    "168 m y 384 m"
+    "184 m y 422 m"
    ],
    [
     "Munición",
@@ -673,15 +673,15 @@
   "stats": [
    [
     "A tropas",
-    "105 m"
+    "115 m"
    ],
    [
     "A blindados",
-    "240 m"
+    "264 m"
    ],
    [
     "En Frentes",
-    "168 m y 384 m"
+    "184 m y 422 m"
    ],
    [
     "Munición",
@@ -701,15 +701,15 @@
   "stats": [
    [
     "A tropas",
-    "105 m"
+    "115 m"
    ],
    [
     "A blindados",
-    "240 m"
+    "264 m"
    ],
    [
     "En Frentes",
-    "168 m y 384 m"
+    "184 m y 422 m"
    ],
    [
     "Munición",
@@ -729,7 +729,7 @@
   "stats": [
    [
     "Cañón",
-    "96 m, 30 disparos"
+    "115 m, 30 disparos"
    ],
    [
     "Recarga",
@@ -737,11 +737,11 @@
    ],
    [
     "Misiles",
-    "4, 18-180 m, solo parado"
+    "4, 18-216 m, solo parado"
    ],
    [
     "BMP-3",
-    "Y cañón de 100 mm a 125 m"
+    "Y cañón de 100 mm a 150 m"
    ],
    [
     "Pasajeros",
@@ -757,7 +757,7 @@
   "stats": [
    [
     "Cañón",
-    "96 m, 30 disparos"
+    "115 m, 30 disparos"
    ],
    [
     "Recarga",
@@ -765,11 +765,11 @@
    ],
    [
     "Misiles",
-    "4, 18-180 m, solo parado"
+    "4, 18-216 m, solo parado"
    ],
    [
     "BMP-3",
-    "Y cañón de 100 mm a 125 m"
+    "Y cañón de 100 mm a 150 m"
    ],
    [
     "Pasajeros",
@@ -1703,7 +1703,7 @@
    ],
    [
     "Alcance",
-    "42-210 m"
+    "42-250 m"
    ],
    [
     "En Frentes",
@@ -1727,7 +1727,7 @@
    ],
    [
     "Alcance",
-    "42-210 m"
+    "42-250 m"
    ],
    [
     "En Frentes",
@@ -1801,7 +1801,7 @@
   "stats": [
    [
     "Cañón",
-    "96 m, 30 disparos"
+    "115 m, 30 disparos"
    ],
    [
     "Recarga",
@@ -1809,15 +1809,15 @@
    ],
    [
     "Misiles",
-    "4, 18-180 m, solo parado"
+    "4, 18-216 m, solo parado"
    ],
    [
     "BMP-3",
-    "Y cañón de 100 mm a 125 m"
+    "Y cañón de 100 mm a 150 m"
    ],
    [
     "En Frentes",
-    "Cañón 154 m, misil 288 m"
+    "Cañón 184 m, misil 345 m"
    ]
   ]
  },
@@ -2061,15 +2061,15 @@
   "stats": [
    [
     "A tropas",
-    "105 m"
+    "115 m"
    ],
    [
     "A blindados",
-    "240 m"
+    "264 m"
    ],
    [
     "En Frentes",
-    "168 m y 384 m"
+    "184 m y 422 m"
    ],
    [
     "Munición",
