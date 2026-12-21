@@ -28,6 +28,10 @@ Cada versión publica el SHA-256 de su ZIP para que puedas comprobarlo.
 - **Actualizar**: descarga la versión nueva y repite los mismos pasos.
 - **Quitar**: haz doble clic en **DESINSTALAR.bat** y el juego vuelve a estar como antes.
 
+Desde la versión 0.2.7, el menú principal avisa cuando hay una versión nueva.
+Para saberlo, el mod hace una sola consulta a GitHub al abrir el juego, sin enviar ningún dato, y nunca descarga ni instala nada por su cuenta.
+Si no quieres que se conecte a internet, pon `check_update = false` en `defilade_zh/config.cfg`.
+
 ### A mano
 
 En Steam, haz clic derecho en Defilade > **Administrar > Ver archivos locales**.

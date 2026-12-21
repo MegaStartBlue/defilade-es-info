@@ -22,6 +22,10 @@ Verás para qué sirve, cómo usarlo, qué evitar y sus datos. Pulsa F2 otra vez
 ACTUALIZAR
 ----------
 Descarga la versión nueva y repite los mismos pasos.
+Cuando salga una versión nueva, el menú principal del juego lo avisa arriba a la derecha.
+Para comprobarlo, el mod hace una sola consulta a GitHub al abrir el juego, sin enviar ningún dato.
+Nunca descarga ni instala nada por su cuenta.
+Si no quieres que se conecte a internet, abre defilade_zh\config.cfg y pon check_update = false.
 
 
 QUITAR
