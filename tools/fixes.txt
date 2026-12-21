@@ -368,3 +368,6 @@ blood on the ground and on the men from before a save is not drawn again after y
 THE BATTLE=>LA BATALLA
 %d COMMAND%s WITH NO KEY=>%d COMANDO(S) SIN TECLA%s
 the battle=>la batalla
+trains one, again for more=>añade una
+cancels one=>quita una
+cancels one and pays it back=>quita una y la reembolsa

@@ -290,15 +290,35 @@ func _log_unknown(hovered: Control) -> void:
 		node = parent
 
 
+## With nothing pointed at, the panel is a short reminder of what beats what. Taken from the unit sheets in fichas_es.json.
+const BEATS := [
+	["Blindados", "ATGM, anticarro, tanque, dron kamikaze"],
+	["Aviación", "MANPADS, antiaéreo"],
+	["Atrincherados", "morteros, napalm, TOS-1A"],
+	["Infantería", "ametralladora, artillería"],
+	["Drones", "red de camuflaje, ametralladoras"],
+]
+
 func _show_hint() -> void:
-	_title.text = "INFORMACIÓN DE UNIDADES"
-	_purpose.text = "Pon el ratón encima de una ficha."
+	_title.text = "QUÉ GANA A QUÉ"
+	_purpose.text = "Pon el ratón sobre una ficha para ver más."
 	_advice.text = "F2 para cerrar."
+	_fill_beats()
+	_purpose.visible = true
 	_advice.visible = true
 	_price.text = ""
 	_price.visible = false
-	_stats.visible = false
 	_warning.visible = false
+
+
+func _fill_beats() -> void:
+	for cell in _stats.get_children():
+		_stats.remove_child(cell)
+		cell.queue_free()
+	for row: Array in BEATS:
+		_add_stat(row[0], row[1])
+	_stats.visible = true
+
 
 
 func _show_unit(label: String) -> void:
@@ -426,8 +446,10 @@ func _price_of(card: Control) -> String:
 func _place_panel() -> void:
 	_panel.reset_size()
 	var screen := get_viewport().get_visible_rect().size
-	if _card == null or not is_instance_valid(_card):
+	if _card == null or not is_instance_valid(_card) or _beside_game_tip():
 		_panel.position = Vector2(MARGIN, (screen.y - _panel.size.y) * 0.4)
+		if _card != null and is_instance_valid(_card):
+			_log_place(_card.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, _card.size))
 		return
 	var card_area := _card.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, _card.size)
 	var list_left := _list_left(card_area, screen)
@@ -477,11 +499,20 @@ func _list_left(card_area: Rect2, screen: Vector2) -> float:
 	return left
 
 
-## The game's build-menu tooltip already gives the name, cost and purpose: the panel does not repeat it there.
-## The game's build-menu tooltip already gives the name, cost and purpose: the panel does not repeat it there.
+## The game's build-menu tooltip already gives the cost and purpose: there the panel keeps only the figures and the advice,
+## in a fixed place at the left of the screen, away from the tooltip the game moves around.
 func _show_only_what_the_game_lacks() -> void:
-	var in_game_tip := _shown_label != "" and _card != null and is_instance_valid(_card) and _game_paints_tooltip(_card)
-	_panel.visible = not in_game_tip
+	var in_game_tip := _beside_game_tip()
+	var adds_something := _stats.visible or _advice.text != "" or _warning.text != ""
+	# Over a menu or the HUD with nothing to say (the pause menu, say), the panel gets out of the way.
+	var over_other_ui := _shown_label == "" and get_viewport().gui_get_hovered_control() != null
+	_panel.visible = not over_other_ui and (not in_game_tip or adds_something)
+	_purpose.visible = not in_game_tip and _purpose.text != ""
+	_price.visible = not in_game_tip and _price.text != ""
+
+
+func _beside_game_tip() -> bool:
+	return _shown_label != "" and _card != null and is_instance_valid(_card) and _game_paints_tooltip(_card)
 
 
 ## Since game version 0.1.249 the build menu (ProductionCards) has the game's own tooltip. It is painted and the game moves and rebuilds it, so the panel

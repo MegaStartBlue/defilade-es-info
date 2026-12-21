@@ -17,6 +17,8 @@ CÓMO SE USA
 -----------
 En la partida, pulsa F2 y pon el ratón sobre una unidad, un edificio o un ataque.
 Verás para qué sirve, cómo usarlo, qué evitar y sus datos. Pulsa F2 otra vez para quitarlo.
+Sin nada señalado, el panel muestra una chuleta de qué gana a qué.
+En el menú de construcción, el panel sale a la izquierda solo con lo que no dice la ayuda del juego.
 
 
 ACTUALIZAR
