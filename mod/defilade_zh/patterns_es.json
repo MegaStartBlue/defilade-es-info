@@ -1,5 +1,12 @@
 [
  {
+  "regex": "^(\\d{1,2}) (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)$",
+  "replace": "$1 $t2",
+  "key": "",
+  "prefix": "",
+  "contains": ""
+ },
+ {
   "regex": "^LINKS TO THE FOB  (\\d+) M$",
   "replace": "CONECTA CON LA FOB  $1 M",
   "key": "",
@@ -5993,7 +6000,7 @@
  },
  {
   "regex": "^([-+]?\\d+)\\ COMMAND([A-Za-z]{0,3})\\ WITH\\ NO\\ KEY$",
-  "replace": "$1 ORDEN SIN TECLA",
+  "replace": "$1 COMANDO$2 SIN TECLA",
   "key": "WITH",
   "prefix": "",
   "contains": ""
