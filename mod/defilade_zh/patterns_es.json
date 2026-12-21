@@ -1,5 +1,26 @@
 [
  {
+  "regex": "^LINKS TO THE FOB  (\\d+) M$",
+  "replace": "CONECTA CON LA FOB  $1 M",
+  "key": "",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^THE FOB  (\\d+) M, (\\d+) AT LEAST$",
+  "replace": "LA FOB  $1 M, $2 COMO MÍNIMO",
+  "key": "",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^MEN/MIN  POINT ([A-Z])$",
+  "replace": "HOMBRES/MIN  PUNTO $1",
+  "key": "",
+  "prefix": "",
+  "contains": ""
+ },
+ {
   "regex": "^Delete (.+) \\((.+)\\)\\? It cannot be brought back\\.$",
   "replace": "¿Borrar $t1 ($t2)? No se podrá recuperar.",
   "key": "",
