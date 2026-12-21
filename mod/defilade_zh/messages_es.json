@@ -17629,7 +17629,9 @@
   "in a skirmish artillery and rockets reach twice as far as in the other modes": "En escaramuza la artillería y los cohetes llegan el doble de lejos que en los demás modos.",
   "in a skirmish every side pays the same 700 supply for it, and no discount applies. in DEFEND it costs 1000": "En escaramuza todos los bandos pagan 700 suministros, sin descuentos. En DEFENDER cuesta 1000.",
   "their reach is 42 to 250 m in every mode but FRONTLINES, where it is 80 to 1400 m": "Su alcance es de 42 a 250 m en todos los modos salvo FRENTES, donde va de 80 a 1400 m.",
-  "DEFEND sells it as the AMMO DROP. in FRONTLINES it costs 750 supply and": "En DEFENDER figura como entrega de munición. En FRENTES cuesta 750 suministros y"
+  "DEFEND sells it as the AMMO DROP. in FRONTLINES it costs 750 supply and": "En DEFENDER figura como entrega de munición. En FRENTES cuesta 750 suministros y",
+  "to everybody": "a todos",
+  "everybody": "todos"
  },
  "sinks": {
   "calls": {

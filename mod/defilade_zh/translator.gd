@@ -12,6 +12,12 @@ const WRAP_SUFFIX := "#w"
 const NO_START := "，。、？！；：」』）》】.,?!:;…—–·%％)]}”’"
 const NO_END := "「『（《【([{“‘"
 const WORD_CHARS := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_./+-',:"
+const CHAT_CTX := "scripts/ui/chat_box.gdc"     # 玩家打的字：不做大小寫回退
+# 製作名單頁用 Label 顯示的人名（credits_page.gd 的 _names、_row）：類別 -> 常數名
+const CREDIT_NAMES := {
+	&"CreditsPatrons": ["NAMES"],
+	&"CreditsRoll": ["TRAILER", "ZH_TRANSLATORS", "LEAD_BACKER", "LEAD_TESTERS", "PLAYTESTERS", "LOGO", "KOFI"],
+}
 
 var exact_default: Dictionary = {}       # msgid -> msgstr（ui）
 var exact_ctx: Dictionary = {}           # "ctx\u0004msgid" -> msgstr（script 與逐檔 scripts/<檔>.gdc）
@@ -29,6 +35,9 @@ var _skip_rx: RegEx = null
 var _cjk_rx: RegEx = null
 var _word_rx: RegEx = null
 var _seg_rx: RegEx = null
+var _word2_rx: RegEx = null
+var _fmt_rx: RegEx = null
+var _upper := false                      # 正在試整串轉大寫：$tN 組翻不到又含英文單字就不套
 
 
 func _init() -> void:
@@ -41,6 +50,8 @@ func _init() -> void:
 	_word_rx.compile("[A-Za-z][A-Za-z']*")
 	_seg_rx = RegEx.new()
 	_seg_rx.compile("[.!?;:][ \\t\\n\\r\\f\\v]+")
+	_word2_rx = RegEx.new()
+	_word2_rx.compile("[A-Za-z]{2}|\\d [A-Za-z]")
 
 
 func load_bundle(messages_path: String, patterns_path: String) -> bool:
@@ -101,7 +112,26 @@ func load_bundle(messages_path: String, patterns_path: String) -> bool:
 					if not _pat_by_key.has(key):
 						_pat_by_key[key] = []
 					_pat_by_key[key].append(idx)
+	_keep_credit_names()
 	return true
+
+
+## 製作名單的人名原樣顯示：原大小寫查不到的名字登記成原文，就不會被大小寫回退翻成詞條（贊助者 no → 零、Sam → SAM）。
+## 讀遊戲自己的常數，repo 不存名單；遊戲改版找不到類別或常數時略過。
+func _keep_credit_names() -> void:
+	for c in ProjectSettings.get_global_class_list():
+		var keys: Variant = CREDIT_NAMES.get(c["class"])
+		if keys == null:
+			continue
+		var s := load(c["path"]) as Script
+		if s == null:
+			continue
+		var consts := s.get_script_constant_map()
+		for k in keys:
+			var v: Variant = consts.get(k)
+			for n in (v if v is Array else [v]):
+				if n is String and n != "" and _exact(n, "") == "":
+					exact_default[n] = n
 
 
 func _get_message(src_message: StringName, context: StringName) -> StringName:
@@ -140,9 +170,49 @@ func _get_plural_message(
 func _resolve(src: String, ctx: String) -> StringName:
 	if src == "":
 		return &""
+	# Language.as_word 的 kind 是原版術語分類；不讓通用 UI 詞或樣板先占用自繪詞。
+	if ctx != "" and not ctx.begins_with("scripts/") and ctx != "script" and not ctx.ends_with(WRAP_SUFFIX):
+		return StringName(exact_ctx.get(ctx + "\u0004" + src, ""))
+	if ctx == CHAT_CTX:
+		for suffix in [" left", " joined"]:
+			if src.ends_with(suffix) and src.length() > suffix.length():
+				var line := _exact("%s" + suffix, ctx)
+				if line != "":
+					return StringName(line.replace("%s", src.trim_suffix(suffix)))
+	if ctx == "" and src.begins_with("ON THE SCREEN NOW:  ") and _exact("ON THE SCREEN NOW:  ", ctx) != "":
+		var sides := src.trim_prefix("ON THE SCREEN NOW:  ").split("  against  ")
+		for i in sides.size():
+			var cut := sides[i].rfind(" ")
+			while cut > 0:
+				var team := sides[i].left(cut)
+				var side := _exact(team, ctx)
+				if side == "" and team.begins_with("SQUAD ") and team.substr(6).is_valid_int():
+					side = _translate_text(team, ctx, 1)
+				if side != "":
+					var officer := sides[i].substr(cut + 1)
+					var title := _exact(officer, ctx) if officer.begins_with("THE ") else ""
+					sides[i] = side + " " + (title if title != "" else officer)
+					break
+				cut = sides[i].rfind(" ", cut - 1)
+		return StringName(_exact("ON THE SCREEN NOW:  ", ctx) + "  VS  ".join(sides))
+	if ctx == "" and src.begins_with("to "):
+		const BACK := "      reading back, PAGE DOWN for the newest"
+		var audience := src.trim_suffix(BACK)
+		var hint := _exact(audience, ctx)
+		if hint == "":
+			hint = _exact("to %s", ctx).replace("%s", audience.trim_prefix("to "))
+		if hint != "":
+			return StringName(hint + (_exact(BACK, ctx) if audience != src else ""))
 	var wrap := ctx.ends_with(WRAP_SUFFIX)
 	var file_ctx := ctx.trim_suffix(WRAP_SUFFIX) if wrap else ctx
-	var out := _translate_text(src, file_ctx, 0)
+	var out := _translate_any_case(src, file_ctx, 0)
+	if ctx == "scripts/ui/front_line_bar.gdc":
+		out = out.trim_suffix("。")
+		var who := src.find(": ")
+		if who > 0 and who <= 28:
+			var cut := out.find("：")
+			if cut > 0 and cut <= 28:
+				out = out.left(cut) + ": " + out.substr(cut + 1).strip_edges()
 	if out == "" and log_missing:
 		_record_miss(src, file_ctx)
 	if wrap:
@@ -193,6 +263,82 @@ func _texto_de_mapa(src: String, ctx: String) -> String:
 	return ""
 
 
+## 遊戲常把詞句 to_lower()、capitalize() 或句首大寫後再畫：原大小寫翻不到時整串轉大寫再試一次
+## （建置時每條譯文都有大寫別名，capitalize 拆開的連字號／數字也存成大寫鍵）。轉大寫那一趟不能吐出
+## 遊戲沒顯示過的大寫英文，所以 $tN 組翻不到又含英文單字時整條樣板不套（scripts/patterns.py PatternSet.resolve 同步）。
+func _translate_any_case(src: String, ctx: String, depth: int) -> String:
+	var out := _translate_text(src, ctx, depth)
+	if out != "" or _upper or ctx == CHAT_CTX:
+		return out
+	var up := src.to_upper()
+	if up == src:
+		return ""
+	_upper = true
+	out = _translate_text(up, ctx, depth)
+	_upper = false
+	return _match_case(out, src)
+
+
+## Defilade_es: el respaldo en mayúsculas devuelve la traducción de la clave en mayúsculas. En chino da igual,
+## pero en español hay que devolverla con la forma que el juego iba a mostrar: todo en minúsculas, cada palabra
+## con mayúscula inicial, o solo la primera letra. Las siglas que el original ya tenía en mayúsculas (RTS, BMP-3) se conservan.
+func _match_case(out: String, src: String) -> String:
+	if out == "" or _has_lower(out) or not _has_lower(src):
+		return out
+	var acronyms := {}
+	for w in src.split(" ", false):
+		if w.length() >= 2 and w == w.to_upper() and w != w.to_lower():
+			acronyms[w] = true
+	var lowered := PackedStringArray()
+	for w in out.split(" "):
+		lowered.append(w if acronyms.has(w) or w.begins_with("%") else w.to_lower())
+	if src == src.to_lower():
+		return " ".join(lowered)
+	var title := true
+	var words := 0
+	for w in src.split(" ", false):
+		var c := w.left(1)
+		if c.to_upper() != c.to_lower():
+			words += 1
+			if c != c.to_upper():
+				title = false
+	for i in lowered.size():
+		if (title and words > 1) or i == _first_word(lowered):
+			lowered[i] = _capital(lowered[i])
+	return " ".join(lowered)
+
+
+## Si hay minúsculas fuera de los marcadores de formato (%d, %s).
+func _has_lower(s: String) -> bool:
+	var plain := _format_rx().sub(s, "", true)
+	return plain != plain.to_upper()
+
+
+func _format_rx() -> RegEx:
+	if _fmt_rx == null:
+		_fmt_rx = RegEx.new()
+		_fmt_rx.compile("%[-+ 0-9.]*[a-zA-Z]")
+	return _fmt_rx
+
+
+## Mayúscula en la primera letra, saltando signos iniciales como ¿ ¡ « ( y los marcadores de formato.
+func _capital(w: String) -> String:
+	if w.begins_with("%"):
+		return w
+	for i in w.length():
+		var c := w[i]
+		if c.to_upper() != c.to_lower():
+			return w.left(i) + c.to_upper() + w.substr(i + 1)
+	return w
+
+
+func _first_word(words: PackedStringArray) -> int:
+	for i in words.size():
+		if words[i] != "":
+			return i
+	return -1
+
+
 ## 回傳譯文；沒有譯文回傳 ""。樣板 replace 裡的 $tN 表示第 N 組再翻一次（翻不到就用原文），
 ## $TN 也是再翻一次，但翻不到就整條樣板不套、改試下一條（scripts/patterns.py expand 同步）。
 ## 含 U+200B，或含中文而沒有英文單字時不試樣板（scripts/patterns.py skip_patterns 同步）：中文玩家名＋英文模板照試。
@@ -222,10 +368,23 @@ func _translate_text(src: String, ctx: String, depth: int, segment := false) -> 
 						campos[i] = str(exact_default.get(key,key)).replace("%d",num)
 			return " · ".join(campos)
 	var hit := _exact(src, ctx)
+	# 每層先查原大小寫：有 130 組 msgid 只差大小寫而譯文不同（Winter 冬季、WINTER 寒冬）。
+	if hit == "" and ctx != CHAT_CTX:
+		var up := src.to_upper()
+		if up != src:
+			hit = _match_case(_exact(up, ctx), src)
 	if hit != "" or depth > 2 or patterns.is_empty():
 		return hit
 	if src.contains("\u200b") or (_cjk_rx.search(src) != null and _word_rx.search(src) == null):
 		return hit
+	# 先讓外層 battle time 樣板取出戰果列；分欄不算樣板巢狀，保留 SQUAD n 的查表深度。
+	if depth <= 1 and src.ends_with(" left") and src.contains(" left       "):
+		var teams := src.split("       ")
+		for i in teams.size():
+			var line := _translate_text(teams[i], ctx, depth)
+			if line != "":
+				teams[i] = line
+		return "       ".join(teams)
 	# 先拼可完整翻譯的句子，避免「%s at %s. %s」等短樣板吞下整段教學。
 	if depth <= 1 and not src.contains("\n") and src.contains(" "):
 		var parts := _translate_sentences(src, ctx)
@@ -246,7 +405,23 @@ func _translate_text(src: String, ctx: String, depth: int, segment := false) -> 
 		var out := _apply_pattern(patterns[k], src, ctx, depth, segment)
 		if out != "":
 			return out
-	if depth == 0 and src.contains("\n"):
+	# 只有完整樣板全都沒中才拆欄，否則個別短詞會蓋掉整句的意思。
+	if depth <= 1 and src.contains(" · "):
+		const sep := " · "
+		var fields := src.split(sep)
+		var changed := false
+		for i in fields.size():
+			var part := fields[i].strip_edges()
+			var val := _translate_text(part, ctx, depth + 1) if part != "" else ""
+			if val != "":
+				fields[i] = fields[i].replace(part, val)
+				changed = true
+			elif part.length() > 1 and _word_rx.search(part) != null:
+				changed = false
+				break
+		if changed:
+			return sep.join(fields)
+	if depth == 0 and not _upper and src.contains("\n"):
 		return _translate_lines(src, ctx)
 	return ""
 
@@ -273,8 +448,19 @@ func _translate_sentences(src: String, ctx: String) -> String:
 				t = _translate_text(core, ctx, 2, true)
 				if t != "":
 					t += seg.substr(core.length())
+			# msgid 以兩格空白開頭（"  %s has no key now."）時，句間空白被切在前一段尾：借回來查，前一段就去掉段尾空白。
+			# 單一空白開頭的多半是整句模板的後半（" An open seat …"），交給後面的整句樣板。
+			var k := cuts[i]
+			while t == "" and k > 0 and " \t\n\r\f\v".contains(src[k - 1]):
+				k -= 1
+			var borrowed := false
+			if t == "" and k < cuts[i] - 1:
+				t = _translate_text(src.substr(k, cuts[i] - k) + core, ctx, 2, true)
+				borrowed = t != ""
+				if borrowed:
+					t += seg.substr(core.length())
 			if t != "":
-				best[j] = best[i] + t
+				best[j] = (String(best[i]).rstrip(" \t\n\r\f\v") if borrowed else String(best[i])) + t
 				break
 	return best.get(cuts.size() - 1, "")
 
@@ -290,7 +476,7 @@ func _translate_lines(src: String, ctx: String) -> String:
 			continue
 		var t := _translate_text(ln + "\n", ctx, 1).trim_suffix("\n")
 		if t == "":
-			t = _translate_text(ln, ctx, 1)
+			t = _translate_any_case(ln, ctx, 1)
 		if t != "":
 			lines[i] = t
 		else:
@@ -318,16 +504,16 @@ func _apply_pattern(pat: Dictionary, src: String, ctx: String, depth: int, segme
 		var grp := m.get_string(i)
 		var tk := "$t%d" % i
 		if out.contains(tk):
-			var t := _translate_text(grp, ctx, depth + 1)
-			# 試切段落時，不能把未譯片段當成成功的斷點。
-			if segment and grp != "" and t == "":
+			var t := _translate_any_case(grp, ctx, depth + 1)
+			# 試切段落時，不能把未譯的英文當成成功的斷點；轉大寫那一趟也不能留下轉大寫的英文（W、F1 等按鍵名照留）。
+			if t == "" and grp != "" and (segment or _upper) and _word2_rx.search(grp) != null:
 				return ""
-			if t == "" and log_missing:
+			if t == "" and log_missing and not _upper:
 				_record_miss(grp, ctx)
 			out = out.replace(tk, t if t != "" else grp)
 		var rk := "$T%d" % i
 		if out.contains(rk):
-			var r := _translate_text(grp, ctx, depth + 1)
+			var r := _translate_any_case(grp, ctx, depth + 1)
 			if r == "":
 				return ""
 			out = out.replace(rk, r)
