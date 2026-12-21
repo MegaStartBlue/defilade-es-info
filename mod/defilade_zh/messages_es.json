@@ -8768,7 +8768,7 @@
   "script\u0004SUPPLY DROP TAKEN  +%S": "SUMINISTROS TOMADOS  +%s",
   "script\u0004SUPPLY DROP SECURED  +%S SUPPLY": "LANZAMIENTO DE SUMINISTROS ASEGURADO  +%s SUMINISTROS",
   "script\u0004POINT %S": "PUNTO %s",
-  "script\u0004THE BATTLE": "la batalla",
+  "script\u0004THE BATTLE": "LA BATALLA",
   "script\u0004DAY %D  %S": "DÍA %d  %s",
   "script\u0004OFF THE FRONT": "fuera del frente",
   "script\u0004%.0FX CHOSEN": "%.0fx elegido",
@@ -8912,7 +8912,7 @@
   "%d AT THE HQ": "%d EN EL CG",
   "%d AT THE RAILHEAD": "%d EN LA BARANDILLA",
   "%d BOTS": "%d BOTS",
-  "%d COMMAND%s WITH NO KEY": "%d COMANDO%s SIN TECLA",
+  "%d COMMAND%s WITH NO KEY": "%d COMANDO(S) SIN TECLA%s",
   "%d CUT OFF": "%d AISLADO",
   "%d EACH · %d TOTAL": "%d CADA UNO %d TOTAL",
   "%d FORWARD": "%d AL FRENTE",
@@ -17695,7 +17695,13 @@
   "a change in the engine for the crash on amd radeon rx 5000 cards, the one where the game freezes for a few seconds in a match and then closes. it has not been played on one of those cards yet. if you have an rx 5500, an rx 5600 or an rx 5700, please play this build and tell us if it still happens": "Un cambio en el motor para el cierre en las tarjetas AMD Radeon RX 5000, en el que el juego se congela unos segundos en una partida y luego se cierra. Aún no se ha probado en una de esas tarjetas. Si tienes una RX 5500, RX 5600 o RX 5700, juega esta versión y dinos si sigue pasando.",
   "the same kind of crash on nvidia cards is not fixed. its cause is not found yet": "El mismo tipo de cierre en tarjetas NVIDIA no está corregido. Aún no se ha encontrado la causa.",
   "an explosion or smoke that was in the air when you saved is not drawn again after a load": "Una explosión o humo que estaba en el aire al guardar no se vuelve a dibujar tras cargar.",
-  "blood on the ground and on the men from before a save is not drawn again after you load a skirmish on windows": "La sangre del suelo y de los hombres de antes de guardar no se vuelve a dibujar al cargar una escaramuza en Windows."
+  "blood on the ground and on the men from before a save is not drawn again after you load a skirmish on windows": "La sangre del suelo y de los hombres de antes de guardar no se vuelve a dibujar al cargar una escaramuza en Windows.",
+  "scripts/ui/hotkeys_page.gdc\u0004DOWN": "ABAJO",
+  "scripts/ui/hotkeys_page.gdc\u0004UP": "ARRIBA",
+  "scripts/ui/hotkey_words.gdc\u0004DOWN": "ABAJO",
+  "scripts/ui/hotkey_words.gdc\u0004UP": "ARRIBA",
+  "THE BATTLE": "LA BATALLA",
+  "the battle": "la batalla"
  },
  "sinks": {
   "calls": {

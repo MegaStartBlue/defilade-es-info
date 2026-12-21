@@ -365,3 +365,6 @@ a change in the engine for the crash on amd radeon rx 5000 cards, the one where 
 the same kind of crash on nvidia cards is not fixed. its cause is not found yet=>El mismo tipo de cierre en tarjetas NVIDIA no está corregido. Aún no se ha encontrado la causa.
 an explosion or smoke that was in the air when you saved is not drawn again after a load=>Una explosión o humo que estaba en el aire al guardar no se vuelve a dibujar tras cargar.
 blood on the ground and on the men from before a save is not drawn again after you load a skirmish on windows=>La sangre del suelo y de los hombres de antes de guardar no se vuelve a dibujar al cargar una escaramuza en Windows.
+THE BATTLE=>LA BATALLA
+%d COMMAND%s WITH NO KEY=>%d COMANDO(S) SIN TECLA%s
+the battle=>la batalla

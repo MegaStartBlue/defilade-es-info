@@ -6000,7 +6000,7 @@
  },
  {
   "regex": "^([-+]?\\d+)\\ COMMAND([A-Za-z]{0,3})\\ WITH\\ NO\\ KEY$",
-  "replace": "$1 COMANDO$2 SIN TECLA",
+  "replace": "$1 COMANDO(S) SIN TECLA",
   "key": "WITH",
   "prefix": "",
   "contains": ""
