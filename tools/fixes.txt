@@ -301,3 +301,5 @@ their reach is 42 to 250 m in every mode but FRONTLINES, where it is 80 to 1400 
 DEFEND sells it as the AMMO DROP. in FRONTLINES it costs 750 supply and=>En DEFENDER figura como entrega de munición. En FRENTES cuesta 750 suministros y
 to everybody=>a todos
 everybody=>todos
+K OPENS THE AI PANEL WITH ITS DIALS=>K ABRE EL PANEL DE IA CON SUS AJUSTES
+K opens the AI panel with its dials=>K abre el panel de IA con sus ajustes

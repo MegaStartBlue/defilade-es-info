@@ -10041,7 +10041,7 @@
   "JR SGT %s   %s": "SARGENTO %s   %s",
   "JUMP": "SALTO",
   "Join a game": "Unirse a partida",
-  "K opens the AI panel with its dials": "K abre el IA panel con sus diales",
+  "K opens the AI panel with its dials": "K abre el panel de IA con sus ajustes",
   "KEEP 300": "MANTENER 300",
   "KEEP ALIVE": "SIGUE VIVO",
   "KEEP FOR A MISSION": "MANTENER UNA MISIÓN",
@@ -12378,7 +12378,7 @@
   "script\u0004INCOME PUT BY FOR VEHICLES": "INGRESOS POR VEHÍCULOS",
   "script\u0004INDUSTRY": "INDUSTRIA",
   "script\u0004ITS FIGURES, BESIDE THE CARD: ITS GUNS, WHAT IT TAKES FROM THE FRONT, THE FLANK AND THE REAR, THE HULL, AND ITS GUNNER'S RANK.": "SUS FIGURAS, AL LADO DE LA TARJETA: SUS ARMAS, LO QUE TOMA DESDE EL FRENTE, EL FLANCO Y LA PARTE TRASERA, EL CASCO Y SU RANGO DE ARTILLERO.",
-  "script\u0004K OPENS THE AI PANEL WITH ITS DIALS": "K ABRE EL IA PANEL CON SUS DIALES",
+  "script\u0004K OPENS THE AI PANEL WITH ITS DIALS": "K ABRE EL PANEL DE IA CON SUS AJUSTES",
   "script\u0004KEEP THE ENEMY OUT OF {place} UNTIL {for} HAS PASSED.": "MANTENER AL ENEMIGO FUERA DE {place} HASTA {for} HA PASADO.",
   "script\u0004KEEP {groups} ALIVE.": "MANTENER {groups} VIVO.",
   "script\u0004KEPT BACK IN RESERVE": "REGRESÓ A LA RESERVA",
@@ -17631,7 +17631,8 @@
   "their reach is 42 to 250 m in every mode but FRONTLINES, where it is 80 to 1400 m": "Su alcance es de 42 a 250 m en todos los modos salvo FRENTES, donde va de 80 a 1400 m.",
   "DEFEND sells it as the AMMO DROP. in FRONTLINES it costs 750 supply and": "En DEFENDER figura como entrega de munición. En FRENTES cuesta 750 suministros y",
   "to everybody": "a todos",
-  "everybody": "todos"
+  "everybody": "todos",
+  "K OPENS THE AI PANEL WITH ITS DIALS": "K ABRE EL PANEL DE IA CON SUS AJUSTES"
  },
  "sinks": {
   "calls": {
