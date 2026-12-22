@@ -2,7 +2,7 @@
 // Needs Godot 4.7.1 in .tools/godot (see docs/testing.md). Exits with 1 when any script has an error.
 const fs = require('fs');
 const path = require('path');
-const { spawnSync } = require('child_process');
+const { execFile } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
 const MOD = path.join(ROOT, 'mod', 'defilade_zh');
@@ -19,28 +19,29 @@ function prepareProject() {
 }
 
 function checkScript(file) {
-  const run = spawnSync(GODOT, ['--headless', '--path', PROJECT, '--check-only', '--script', `res://defilade_zh/${file}`], { encoding: 'utf8', timeout: 120000 });
-  const output = `${run.stdout || ''}${run.stderr || ''}`;
-  const problems = output.split(/\r?\n/).filter(line => /SCRIPT ERROR|Parse Error|Parser Error|Compile Error|Failed to load script/i.test(line));
-  return { ok: run.status === 0 && problems.length === 0, problems, status: run.status, output };
+  const args = ['--headless', '--path', PROJECT, '--check-only', '--script', `res://defilade_zh/${file}`];
+  return new Promise(resolve => execFile(GODOT, args, { encoding: 'utf8', timeout: 120000 }, (error, stdout, stderr) => {
+    const output = `${stdout}${stderr}`;
+    const problems = output.split(/\r?\n/).filter(line => /SCRIPT ERROR|Parse Error|Parser Error|Compile Error|Failed to load script/i.test(line));
+    resolve({ file, ok: !error && problems.length === 0, problems, status: error ? error.code ?? error.signal : 0, output });
+  }));
 }
 
 if (!fs.existsSync(GODOT)) {
   console.error(`Godot not found at ${GODOT}. See docs/testing.md.`);
   process.exit(1);
 }
-prepareProject();
-let failed = 0;
-for (const file of fs.readdirSync(MOD).filter(f => f.endsWith('.gd'))) {
-  const result = checkScript(file);
-  if (result.ok) {
-    console.log(`ok     ${file}`);
-    continue;
+async function main() {
+  prepareProject();
+  const results = await Promise.all(fs.readdirSync(MOD).filter(f => f.endsWith('.gd')).map(checkScript));
+  fs.rmSync(PROJECT, { recursive: true, force: true });
+  for (const { file, ok, problems, status, output } of results) {
+    console.log(ok ? `ok     ${file}` : `ERROR  ${file} (exit ${status})`);
+    if (!ok) for (const line of (problems.length ? problems : output.split(/\r?\n/).slice(-15))) console.log(`       ${line}`);
   }
-  failed++;
-  console.log(`ERROR  ${file} (exit ${result.status})`);
-  for (const line of (result.problems.length ? result.problems : result.output.split(/\r?\n/).slice(-15))) console.log(`       ${line}`);
+  const failed = results.filter(result => !result.ok).length;
+  console.log(failed ? `${failed} script(s) with errors` : 'all scripts parse');
+  process.exit(failed ? 1 : 0);
 }
-fs.rmSync(PROJECT, { recursive: true, force: true });
-console.log(failed ? `${failed} script(s) with errors` : 'all scripts parse');
-process.exit(failed ? 1 : 0);
+
+main();
