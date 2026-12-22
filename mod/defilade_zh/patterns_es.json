@@ -1,5 +1,222 @@
 [
  {
+  "regex": "^SKIRMISH RTS · (.+) · (\\d+:\\d\\d) · TODAY (\\d+:\\d\\d)$",
+  "replace": "ESCARAMUZA · $t1 · $2 · HOY $3",
+  "key": "",
+  "prefix": "SKIRMISH RTS · ",
+  "contains": ""
+ },
+ {
+  "regex": "^SKIRMISH RTS · (.+) · (\\d+:\\d\\d) · YESTERDAY (\\d+:\\d\\d)$",
+  "replace": "ESCARAMUZA · $t1 · $2 · AYER $3",
+  "key": "",
+  "prefix": "SKIRMISH RTS · ",
+  "contains": ""
+ },
+ {
+  "regex": "^SKIRMISH RTS · (.+) · (\\d+:\\d\\d) · (\\d{1,2}) (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC) (\\d+:\\d\\d)$",
+  "replace": "ESCARAMUZA · $t1 · $2 · $3 $t4 $5",
+  "key": "",
+  "prefix": "SKIRMISH RTS · ",
+  "contains": ""
+ },
+ {
+  "regex": "^(.+) gets ([A-Z0-9+ ]{1,14})\\.$",
+  "replace": "$t1 pasa a $t2.",
+  "key": "",
+  "prefix": "",
+  "contains": " gets "
+ },
+ {
+  "regex": "^(.+) get ([A-Z0-9+ ]{1,14})\\.$",
+  "replace": "$t1 pasan a $t2.",
+  "key": "",
+  "prefix": "",
+  "contains": " get "
+ },
+ {
+  "regex": "^TODAY (\\d+:\\d\\d)$",
+  "replace": "HOY $1",
+  "key": "",
+  "prefix": "TODAY ",
+  "contains": ""
+ },
+ {
+  "regex": "^YESTERDAY (\\d+:\\d\\d)$",
+  "replace": "AYER $1",
+  "key": "",
+  "prefix": "YESTERDAY ",
+  "contains": ""
+ },
+ {
+  "regex": "^(\\d{1,2}) (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC) (\\d+:\\d\\d)$",
+  "replace": "$1 $t2 $3",
+  "key": "",
+  "prefix": "",
+  "contains": ":"
+ },
+ {
+  "regex": "^NEWEST DAMAGED · (.+)$",
+  "replace": "LA MÁS RECIENTE, DAÑADA · $t1",
+  "key": "",
+  "prefix": "NEWEST DAMAGED · ",
+  "contains": ""
+ },
+ {
+  "regex": "^(.+) · (.+) · (\\d+:\\d\\d) · (\\d{1,2}) (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC) (\\d+:\\d\\d)$",
+  "replace": "$t1 · $t2 · $3 · $4 $t5 $6",
+  "key": "",
+  "prefix": "",
+  "contains": " · "
+ },
+ {
+  "regex": "^SAVED · (.+)$",
+  "replace": "GUARDADA · $t1",
+  "key": "",
+  "prefix": "SAVED · ",
+  "contains": ""
+ },
+ {
+  "regex": "^NOT SAVED: (.+)\\.$",
+  "replace": "NO SE HA GUARDADO: $t1.",
+  "key": "",
+  "prefix": "NOT SAVED: ",
+  "contains": ""
+ },
+ {
+  "regex": "^NOT DELETED: (.+)\\.$",
+  "replace": "NO SE HA BORRADO: $t1.",
+  "key": "",
+  "prefix": "NOT DELETED: ",
+  "contains": ""
+ },
+ {
+  "regex": "^NOT RECOVERED: (.+)\\.$",
+  "replace": "NO SE HA RECUPERADO: $t1.",
+  "key": "",
+  "prefix": "NOT RECOVERED: ",
+  "contains": ""
+ },
+ {
+  "regex": "^THIS SAVE CANNOT BE LOADED: (.+)\\.$",
+  "replace": "NO SE PUEDE CARGAR ESTA PARTIDA: $t1.",
+  "key": "",
+  "prefix": "THIS SAVE ",
+  "contains": ""
+ },
+ {
+  "regex": "^THIS SAVE COULD NOT BE WRITTEN BACK: (.+)\\.$",
+  "replace": "NO SE PUDO RESTAURAR ESTA PARTIDA: $t1.",
+  "key": "",
+  "prefix": "THIS SAVE ",
+  "contains": ""
+ },
+ {
+  "regex": "^THIS BATTLE COULD NOT BE SAVED, SO NOTHING WAS LOADED: (.+)\\.$",
+  "replace": "NO SE PUDO GUARDAR ESTA BATALLA, ASÍ QUE NO SE HA CARGADO NADA: $t1.",
+  "key": "",
+  "prefix": "THIS BATTLE ",
+  "contains": ""
+ },
+ {
+  "regex": "^CANNOT WRITE \\((\\d+)\\)$",
+  "replace": "NO SE PUEDE ESCRIBIR ($1)",
+  "key": "",
+  "prefix": "CANNOT WRITE ",
+  "contains": ""
+ },
+ {
+  "regex": "^WRITE FAILED \\((\\d+)\\)$",
+  "replace": "ERROR AL ESCRIBIR ($1)",
+  "key": "",
+  "prefix": "WRITE FAILED ",
+  "contains": ""
+ },
+ {
+  "regex": "^CANNOT OPEN \\((\\d+)\\)$",
+  "replace": "NO SE PUEDE ABRIR ($1)",
+  "key": "",
+  "prefix": "CANNOT OPEN ",
+  "contains": ""
+ },
+ {
+  "regex": "^cannot write \\((\\d+)\\)$",
+  "replace": "no se puede escribir ($1)",
+  "key": "",
+  "prefix": "cannot write ",
+  "contains": ""
+ },
+ {
+  "regex": "^write failed \\((\\d+)\\)$",
+  "replace": "error al escribir ($1)",
+  "key": "",
+  "prefix": "write failed ",
+  "contains": ""
+ },
+ {
+  "regex": "^cannot open \\((\\d+)\\)$",
+  "replace": "no se puede abrir ($1)",
+  "key": "",
+  "prefix": "cannot open ",
+  "contains": ""
+ },
+ {
+  "regex": "^ITS SETUP HAS NO (.+)$",
+  "replace": "A SU CONFIGURACIÓN LE FALTA $t1",
+  "key": "",
+  "prefix": "ITS SETUP HAS NO ",
+  "contains": ""
+ },
+ {
+  "regex": "^its setup has no (.+)$",
+  "replace": "a su configuración le falta $t1",
+  "key": "",
+  "prefix": "its setup has no ",
+  "contains": ""
+ },
+ {
+  "regex": "^THE MATCH BUILT IS NOT THE ONE SAVED \\((.+), NOT (.+)\\)$",
+  "replace": "LA PARTIDA CREADA NO ES LA GUARDADA ($t1, NO $t2)",
+  "key": "",
+  "prefix": "THE MATCH BUILT ",
+  "contains": ""
+ },
+ {
+  "regex": "^played (\\d+:\\d\\d)$",
+  "replace": "jugada $1",
+  "key": "",
+  "prefix": "played ",
+  "contains": ""
+ },
+ {
+  "regex": "^The weather: (blizzard|fog|thaw) coming in\\.$",
+  "replace": "El tiempo: se acerca $t1.",
+  "key": "",
+  "prefix": "The weather: ",
+  "contains": ""
+ },
+ {
+  "regex": "^  The newest (\\d+) of (\\d+) are shown\\.$",
+  "replace": "  Se muestran las $1 más recientes de $2.",
+  "key": "",
+  "prefix": "  The newest ",
+  "contains": ""
+ },
+ {
+  "regex": "^Save over (.+) \\((.+)\\)\\? What it holds now is replaced by this battle\\.$",
+  "replace": "¿Sobrescribir $t1 ($t2)? Su contenido se sustituirá por esta batalla.",
+  "key": "",
+  "prefix": "Save over ",
+  "contains": ""
+ },
+ {
+  "regex": "^Bring back the copy of (.+) saved before the damaged one\\? The damaged copy is set aside\\.$",
+  "replace": "¿Recuperar la copia de $t1 guardada antes de la dañada? La copia dañada se apartará.",
+  "key": "",
+  "prefix": "Bring back the copy of ",
+  "contains": ""
+ },
+ {
   "regex": "^(\\d{1,2}) (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)$",
   "replace": "$1 $t2",
   "key": "",
@@ -5524,7 +5741,7 @@
  },
  {
   "regex": "^No\\ swap\\:\\ (.*?)\\ cannot\\ have\\ (.*?)\\.$",
-  "replace": "Nada de intercambio: $t1 no puede haber $t2.",
+  "replace": "No se pueden intercambiar: $t1 no puede usar $t2.",
   "key": "cannot",
   "prefix": "",
   "contains": ""
@@ -7462,8 +7679,8 @@
   "contains": ""
  },
  {
-  "regex": "^(.*?)\\ is\\ on\\ (.*?)\\ already\\.$",
-  "replace": "$t1 está encendida $t2 Ya.",
+  "regex": "^(.*?) is on ([A-Z0-9+ .,]{1,14}) already\\.$",
+  "replace": "$t1 ya está asignada a $t2.",
   "key": "already",
   "prefix": "",
   "contains": ""
@@ -8247,7 +8464,7 @@
  },
  {
   "regex": "^(.*?)\\ is\\ back\\ on\\ (.*?)\\.$",
-  "replace": "$t1 está de vuelta $t2.",
+  "replace": "$t1 vuelve a estar en $t2.",
   "key": "back",
   "prefix": "",
   "contains": ""
@@ -8562,7 +8779,7 @@
  },
  {
   "regex": "^On\\ it\\ now\\:\\ (.*?)\\.$",
-  "replace": "En ella ahora: $t1.",
+  "replace": "Asignado ahora: $t1.",
   "key": "now",
   "prefix": "",
   "contains": ""
@@ -9549,7 +9766,7 @@
  },
  {
   "regex": "^(.*?)\\ IS\\ TAKEN$",
-  "replace": "$t1 TOMADO",
+  "replace": "$t1 YA ESTÁ EN USO",
   "key": "TAKEN",
   "prefix": "",
   "contains": ""
@@ -9968,8 +10185,8 @@
   "contains": ""
  },
  {
-  "regex": "^(.*?)\\ is\\ on\\ (.*?)\\.$",
-  "replace": "$t1 está encendida $t2.",
+  "regex": "^(.*?) is on ([A-Z0-9+ .,]{1,14})\\.$",
+  "replace": "$t1 está asignada a $t2.",
   "key": "is",
   "prefix": "",
   "contains": ""
