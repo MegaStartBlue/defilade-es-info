@@ -19,4 +19,5 @@ Our catalogue still carried the hooks of the version before the v0.4.1 merge, so
 
 - The loader checks 92 files instead of 80.
 - `data/defilade.pot` is the reference to find missing texts: compare it with our catalogue on every loader release.
-- About 1,380 older texts of the game, not counting old patch notes, are still in English by that comparison.
+- That comparison also found about 1,220 older texts still in English; they were translated right after this decision.
+- Rules in `patterns_es.json` need an index word (`node tools/index-patterns.js`): 364 new rules without one made every unknown text cost 1.7 ms instead of 0.5 ms.

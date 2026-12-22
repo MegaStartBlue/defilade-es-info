@@ -1,50 +1,176 @@
 [
  {
+  "regex": "^Air strike on (.+?): bombs on target, (\\d+) of theirs under them\\.$",
+  "replace": "Ataque aéreo sobre $t1: bombas en el objetivo, $2 enemigos debajo.",
+  "key": "bombs",
+  "prefix": "",
+  "contains": "bombs on target"
+ },
+ {
+  "regex": "^(.+?): (\\d[\\d.,]*) of ours (.+?) held at (.+?) -- sending (.+?) to cut them loose\\.$",
+  "replace": "$t1: $2 de los nuestros retenidos en $t4. Envía a $t5 a liberarlos.",
+  "key": "sending",
+  "prefix": "",
+  "contains": " to cut them loose."
+ },
+ {
+  "regex": "^(.+?): (\\d[\\d.,]*) of ours (.+?) being walked back at (.+?) -- sending (.+?) after them\\.$",
+  "replace": "$t1: se llevan a pie a $2 de los nuestros en $t4. Envía a $t5 tras ellos.",
+  "key": "walked",
+  "prefix": "",
+  "contains": " being walked back at "
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) player(s?) with you\\. Press PLAY and they come too\\.$",
+  "replace": "$1 jugador(es) contigo. Pulsa JUGAR y vendrán también.",
+  "key": "PLAY",
+  "prefix": "",
+  "contains": " with you. Press PLAY and they come too."
+ },
+ {
+  "regex": "^([\\d.,]+) piece(s?)$",
+  "replace": "$1 pieza(s)",
+  "key": "",
+  "prefix": "",
+  "contains": " piece"
+ },
+ {
+  "regex": "^In a room: waiting for (\\d[\\d.,]*) more player(s?) \\.\\.\\.$",
+  "replace": "En una sala: faltan $1 jugador(es) ...",
+  "key": "In",
+  "prefix": "",
+  "contains": "In a room: waiting for "
+ },
+ {
+  "regex": "^A supply lorry bound for (.+?) was hit by a drone in (.+?)\\.$",
+  "replace": "Un dron alcanzó en $t2 un camión de suministros que iba a $t1.",
+  "key": "drone",
+  "prefix": "",
+  "contains": "A supply lorry bound for "
+ },
+ {
+  "regex": "^The Neutral's lists are in -- (\\d[\\d.,]*) more of ours (.+?) named held by them\\.$",
+  "replace": "Llegan las listas del Neutral: retienen a $1 más de los nuestros.",
+  "key": "Neutral's",
+  "prefix": "",
+  "contains": "The Neutral's lists are in -- "
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) (.+?) freed when (.+?) fell\\.$",
+  "replace": "$1 $t2 liberados al caer $t3.",
+  "key": "freed",
+  "prefix": "",
+  "contains": " freed when "
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) (.+?) taken in at our bases -- (\\d[\\d.,]*) supply for them\\.$",
+  "replace": "$1 $t2 internados en nuestras bases: $3 suministros por ellos.",
+  "key": "bases",
+  "prefix": "",
+  "contains": " taken in at our bases -- "
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) (.+?) taken in at our bases\\.$",
+  "replace": "$1 $t2 internados en nuestras bases.",
+  "key": "bases",
+  "prefix": "",
+  "contains": " taken in at our bases."
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) (.+?) got away on the road back\\.$",
+  "replace": "$1 $t2 escaparon en el camino de vuelta.",
+  "key": "got",
+  "prefix": "",
+  "contains": " got away on the road back."
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) (.+?) taken in the fighting at (.+)\\.$",
+  "replace": "$1 $t2 capturados en el combate de $t3.",
+  "key": "fighting",
+  "prefix": "",
+  "contains": " taken in the fighting at "
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) of our men (.+?) taken at (.+?)\\.$",
+  "replace": "$1 de nuestros hombres capturados en $t3.",
+  "key": "our",
+  "prefix": "",
+  "contains": " of our men "
+ },
+ {
+  "regex": "^(.+?) was raided -- (\\d[\\d.,]*) (.+?) freed from its pen\\.$",
+  "replace": "Asaltaron $t1: $2 $t3 liberados de su recinto.",
+  "key": "raided",
+  "prefix": "",
+  "contains": " freed from its pen."
+ },
+ {
+  "regex": "^Enemy reinforcements on their way(.*?): (\\d[\\d.,]*) unit(s?), about (\\d[\\d.,]*) minute(s?) out\\.$",
+  "replace": "Refuerzos enemigos en camino$t1: $2 unidad(es), llegan en unos $4 minuto(s).",
+  "key": "reinforcements",
+  "prefix": "",
+  "contains": "Enemy reinforcements on their way"
+ },
+ {
+  "regex": "^(.+?): (\\d[\\d.,]*) of our men (.+?) taken\\.$",
+  "replace": "$t1: $2 de nuestros hombres capturados.",
+  "key": "our",
+  "prefix": "",
+  "contains": " of our men "
+ },
+ {
+  "regex": "^(.+?) on (.+?) way up by lorry\\.$",
+  "replace": "$t1 en camino en camión.",
+  "key": "lorry",
+  "prefix": "",
+  "contains": " way up by lorry."
+ },
+ {
   "regex": "^SKIRMISH RTS · (.+) · (\\d+:\\d\\d) · TODAY (\\d+:\\d\\d)$",
   "replace": "ESCARAMUZA · $t1 · $2 · HOY $3",
-  "key": "",
+  "key": "TODAY",
   "prefix": "SKIRMISH RTS · ",
   "contains": ""
  },
  {
   "regex": "^SKIRMISH RTS · (.+) · (\\d+:\\d\\d) · YESTERDAY (\\d+:\\d\\d)$",
   "replace": "ESCARAMUZA · $t1 · $2 · AYER $3",
-  "key": "",
+  "key": "YESTERDAY",
   "prefix": "SKIRMISH RTS · ",
   "contains": ""
  },
  {
   "regex": "^SKIRMISH RTS · (.+) · (\\d+:\\d\\d) · (\\d{1,2}) (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC) (\\d+:\\d\\d)$",
   "replace": "ESCARAMUZA · $t1 · $2 · $3 $t4 $5",
-  "key": "",
+  "key": "RTS",
   "prefix": "SKIRMISH RTS · ",
   "contains": ""
  },
  {
   "regex": "^(.+) gets ([A-Z0-9+ ]{1,14})\\.$",
   "replace": "$t1 pasa a $t2.",
-  "key": "",
+  "key": "gets",
   "prefix": "",
   "contains": " gets "
  },
  {
   "regex": "^(.+) get ([A-Z0-9+ ]{1,14})\\.$",
   "replace": "$t1 pasan a $t2.",
-  "key": "",
+  "key": "get",
   "prefix": "",
   "contains": " get "
  },
  {
   "regex": "^TODAY (\\d+:\\d\\d)$",
   "replace": "HOY $1",
-  "key": "",
+  "key": "TODAY",
   "prefix": "TODAY ",
   "contains": ""
  },
  {
   "regex": "^YESTERDAY (\\d+:\\d\\d)$",
   "replace": "AYER $1",
-  "key": "",
+  "key": "YESTERDAY",
   "prefix": "YESTERDAY ",
   "contains": ""
  },
@@ -58,7 +184,7 @@
  {
   "regex": "^NEWEST DAMAGED · (.+)$",
   "replace": "LA MÁS RECIENTE, DAÑADA · $t1",
-  "key": "",
+  "key": "DAMAGED",
   "prefix": "NEWEST DAMAGED · ",
   "contains": ""
  },
@@ -72,147 +198,147 @@
  {
   "regex": "^SAVED · (.+)$",
   "replace": "GUARDADA · $t1",
-  "key": "",
+  "key": "SAVED",
   "prefix": "SAVED · ",
   "contains": ""
  },
  {
   "regex": "^NOT SAVED: (.+)\\.$",
   "replace": "NO SE HA GUARDADO: $t1.",
-  "key": "",
+  "key": "SAVED",
   "prefix": "NOT SAVED: ",
   "contains": ""
  },
  {
   "regex": "^NOT DELETED: (.+)\\.$",
   "replace": "NO SE HA BORRADO: $t1.",
-  "key": "",
+  "key": "DELETED",
   "prefix": "NOT DELETED: ",
   "contains": ""
  },
  {
   "regex": "^NOT RECOVERED: (.+)\\.$",
   "replace": "NO SE HA RECUPERADO: $t1.",
-  "key": "",
+  "key": "RECOVERED",
   "prefix": "NOT RECOVERED: ",
   "contains": ""
  },
  {
   "regex": "^THIS SAVE CANNOT BE LOADED: (.+)\\.$",
   "replace": "NO SE PUEDE CARGAR ESTA PARTIDA: $t1.",
-  "key": "",
+  "key": "LOADED",
   "prefix": "THIS SAVE ",
   "contains": ""
  },
  {
   "regex": "^THIS SAVE COULD NOT BE WRITTEN BACK: (.+)\\.$",
   "replace": "NO SE PUDO RESTAURAR ESTA PARTIDA: $t1.",
-  "key": "",
+  "key": "WRITTEN",
   "prefix": "THIS SAVE ",
   "contains": ""
  },
  {
   "regex": "^THIS BATTLE COULD NOT BE SAVED, SO NOTHING WAS LOADED: (.+)\\.$",
   "replace": "NO SE PUDO GUARDAR ESTA BATALLA, ASÍ QUE NO SE HA CARGADO NADA: $t1.",
-  "key": "",
+  "key": "LOADED",
   "prefix": "THIS BATTLE ",
   "contains": ""
  },
  {
   "regex": "^CANNOT WRITE \\((\\d+)\\)$",
   "replace": "NO SE PUEDE ESCRIBIR ($1)",
-  "key": "",
+  "key": "WRITE",
   "prefix": "CANNOT WRITE ",
   "contains": ""
  },
  {
   "regex": "^WRITE FAILED \\((\\d+)\\)$",
   "replace": "ERROR AL ESCRIBIR ($1)",
-  "key": "",
+  "key": "FAILED",
   "prefix": "WRITE FAILED ",
   "contains": ""
  },
  {
   "regex": "^CANNOT OPEN \\((\\d+)\\)$",
   "replace": "NO SE PUEDE ABRIR ($1)",
-  "key": "",
+  "key": "CANNOT",
   "prefix": "CANNOT OPEN ",
   "contains": ""
  },
  {
   "regex": "^cannot write \\((\\d+)\\)$",
   "replace": "no se puede escribir ($1)",
-  "key": "",
+  "key": "write",
   "prefix": "cannot write ",
   "contains": ""
  },
  {
   "regex": "^write failed \\((\\d+)\\)$",
   "replace": "error al escribir ($1)",
-  "key": "",
+  "key": "failed",
   "prefix": "write failed ",
   "contains": ""
  },
  {
   "regex": "^cannot open \\((\\d+)\\)$",
   "replace": "no se puede abrir ($1)",
-  "key": "",
+  "key": "cannot",
   "prefix": "cannot open ",
   "contains": ""
  },
  {
   "regex": "^ITS SETUP HAS NO (.+)$",
   "replace": "A SU CONFIGURACIÓN LE FALTA $t1",
-  "key": "",
+  "key": "SETUP",
   "prefix": "ITS SETUP HAS NO ",
   "contains": ""
  },
  {
   "regex": "^its setup has no (.+)$",
   "replace": "a su configuración le falta $t1",
-  "key": "",
+  "key": "setup",
   "prefix": "its setup has no ",
   "contains": ""
  },
  {
   "regex": "^THE MATCH BUILT IS NOT THE ONE SAVED \\((.+), NOT (.+)\\)$",
   "replace": "LA PARTIDA CREADA NO ES LA GUARDADA ($t1, NO $t2)",
-  "key": "",
+  "key": "BUILT",
   "prefix": "THE MATCH BUILT ",
   "contains": ""
  },
  {
   "regex": "^played (\\d+:\\d\\d)$",
   "replace": "jugada $1",
-  "key": "",
+  "key": "played",
   "prefix": "played ",
   "contains": ""
  },
  {
   "regex": "^The weather: (blizzard|fog|thaw) coming in\\.$",
   "replace": "El tiempo: se acerca $t1.",
-  "key": "",
+  "key": "weather",
   "prefix": "The weather: ",
   "contains": ""
  },
  {
   "regex": "^  The newest (\\d+) of (\\d+) are shown\\.$",
   "replace": "  Se muestran las $1 más recientes de $2.",
-  "key": "",
+  "key": "newest",
   "prefix": "  The newest ",
   "contains": ""
  },
  {
   "regex": "^Save over (.+) \\((.+)\\)\\? What it holds now is replaced by this battle\\.$",
   "replace": "¿Sobrescribir $t1 ($t2)? Su contenido se sustituirá por esta batalla.",
-  "key": "",
+  "key": "replaced",
   "prefix": "Save over ",
   "contains": ""
  },
  {
   "regex": "^Bring back the copy of (.+) saved before the damaged one\\? The damaged copy is set aside\\.$",
   "replace": "¿Recuperar la copia de $t1 guardada antes de la dañada? La copia dañada se apartará.",
-  "key": "",
+  "key": "damaged",
   "prefix": "Bring back the copy of ",
   "contains": ""
  },
@@ -226,98 +352,98 @@
  {
   "regex": "^LINKS TO THE FOB  (\\d+) M$",
   "replace": "CONECTA CON LA FOB  $1 M",
-  "key": "",
+  "key": "LINKS",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^THE FOB  (\\d+) M, (\\d+) AT LEAST$",
   "replace": "LA FOB  $1 M, $2 COMO MÍNIMO",
-  "key": "",
+  "key": "LEAST",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^MEN/MIN  POINT ([A-Z])$",
   "replace": "HOMBRES/MIN  PUNTO $1",
-  "key": "",
+  "key": "MIN",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^Delete (.+) \\((.+)\\)\\? It cannot be brought back\\.$",
   "replace": "¿Borrar $t1 ($t2)? No se podrá recuperar.",
-  "key": "",
+  "key": "Delete",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.+) · (.+) · played (\\d+:\\d\\d)$",
   "replace": "$t1 · $t2 · jugada $3",
-  "key": "",
+  "key": "played",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.+) · (.+) · (\\d+:\\d\\d) · TODAY (\\d+:\\d\\d)$",
   "replace": "$t1 · $t2 · $3 · HOY $4",
-  "key": "",
+  "key": "TODAY",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.+) · (.+) · (\\d+:\\d\\d) · YESTERDAY (\\d+:\\d\\d)$",
   "replace": "$t1 · $t2 · $3 · AYER $4",
-  "key": "",
+  "key": "YESTERDAY",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^SAVING\\s*(?:…|\\.\\.\\.)\\s*(\\d+) S · A LONG BATTLE TAKES LONGER, IT IS STILL SAVING$",
   "replace": "GUARDANDO… $1 S · UNA BATALLA LARGA TARDA MÁS, SIGUE GUARDANDO",
-  "key": "",
+  "key": "SAVING",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^SAVED (.+)$",
   "replace": "GUARDADA: $t1",
-  "key": "",
+  "key": "SAVED",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^SHEAF (\\d+) m( +| · )(\\d+) ROUNDS$",
   "replace": "HAZ $1 m$2$3 MUNIC.",
-  "key": "",
+  "key": "SHEAF",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^RE-ARM (\\d+)( +| · )(\\d+) / (\\d+) CRATES$",
   "replace": "REARMAR $1$2$3 / $4 CAJAS",
-  "key": "",
+  "key": "CRATES",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^NO MEN( +| · )(\\d+:\\d\\d)$",
   "replace": "SIN HOMBRES$1$2",
-  "key": "",
+  "key": "NO",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.+) left the match\\.$",
   "replace": "$1 ha abandonado la partida.",
-  "key": "",
+  "key": "left",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^Your game: (v[\\d.]+)$",
   "replace": "Tu juego: $1",
-  "key": "",
+  "key": "Your",
   "prefix": "",
   "contains": ""
  },
@@ -765,21 +891,21 @@
  {
   "regex": "^DEMO · (v[0-9.]+\\s+build\\s+.+?) · © (20[0-9]{2} RBGames)$",
   "replace": "DEMO · $1 · © $2",
-  "key": "",
+  "key": "DEMO",
   "prefix": "DEMO · ",
   "contains": "RBGames"
  },
  {
   "regex": "^↑↓ choose\\s+ENTER select\\s+F11 fullscreen\\s+F3 frame time$",
   "replace": "↑↓ elegir      INTRO seleccionar      F11 pantalla completa      F3 tiempo de fotograma",
-  "key": "",
+  "key": "time",
   "prefix": "↑↓ choose",
   "contains": "F11"
  },
  {
   "regex": "^the men think, see and shoot the same at every preset\\. Renderer: (.+)$",
   "replace": "los hombres piensan, ven y disparan igual en todos los preajustes. Renderizador: $1",
-  "key": "",
+  "key": "Renderer",
   "prefix": "the men think, see and shoot",
   "contains": "Renderer:"
  },
@@ -856,7 +982,7 @@
  {
   "regex": "^IED  ·  ([A-Z][A-Z ]*)$",
   "replace": "IED  ·  $T1",
-  "key": "",
+  "key": "IED",
   "prefix": "IED  ·  ",
   "contains": ""
  },
@@ -912,49 +1038,49 @@
  {
   "regex": "^NEEDS$",
   "replace": "FALTA",
-  "key": "",
+  "key": "NEEDS",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^DISSOLVE$",
   "replace": "DISOLV.",
-  "key": "",
+  "key": "DISSOLVE",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^PATIENT$",
   "replace": "PACIENTE",
-  "key": "",
+  "key": "PATIENT",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^STEADY$",
   "replace": "SERENO",
-  "key": "",
+  "key": "STEADY",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^DELIBERATE$",
   "replace": "PRUDENTE",
-  "key": "",
+  "key": "DELIBERATE",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^RESTLESS$",
   "replace": "INQUIETO",
-  "key": "",
+  "key": "RESTLESS",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^HOTHEAD$",
   "replace": "IMPULSIVO",
-  "key": "",
+  "key": "HOTHEAD",
   "prefix": "",
   "contains": ""
  },
@@ -1066,14 +1192,14 @@
  {
   "regex": "^PAIR$",
   "replace": "PAREJA",
-  "key": "",
+  "key": "PAIR",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^RIFLE$",
   "replace": "FUSIL.",
-  "key": "",
+  "key": "RIFLE",
   "prefix": "",
   "contains": ""
  },
@@ -7190,7 +7316,7 @@
  },
  {
   "regex": "^TO\\ THE\\ RAILHEAD\\ IN\\ (.*?)$",
-  "replace": "A LA CABEZA DE LÍNEA EN $t1",
+  "replace": "A LA TERMINAL EN $t1",
   "key": "RAILHEAD",
   "prefix": "",
   "contains": ""
@@ -7652,7 +7778,7 @@
  },
  {
   "regex": "^([-+]?\\d+)\\ AT\\ THE\\ RAILHEAD$",
-  "replace": "$1 EN LA BARANDILLA",
+  "replace": "$1 EN LA TERMINAL",
   "key": "RAILHEAD",
   "prefix": "",
   "contains": ""
@@ -16308,5 +16434,2686 @@
   "key": "",
   "prefix": "",
   "contains": ", "
+ },
+ {
+  "regex": "^Could not reach (.+?) in (\\d[\\d.,]*) minutes\\. If they let you in with your RETURN CODE and it still did not work, one of the two routers will not allow it\\. Use Tailscale \\(both install it, then type their 100\\.x address\\)\\.$",
+  "replace": "No se pudo conectar con $t1 en $2 minutos. Si te dejó entrar con tu CÓDIGO DE RESPUESTA y aun así no funcionó, uno de los dos routers no lo permite. Usad Tailscale (lo instaláis los dos y escribís su dirección 100.x).",
+  "key": "routers",
+  "prefix": "",
+  "contains": " minutes. If they let you in with your RETURN CODE and it still did not work, one of the two routers will not allow it. Use Tailscale (both install it, then type their 100.x address)."
+ },
+ {
+  "regex": "^Internet: your router did not open port (\\d[\\d.,]*), and the test servers did not answer over UDP\\. A firewall may be blocking the game\\. Forward UDP (\\d[\\d.,]*) here, or use Tailscale\\.$",
+  "replace": "Internet: tu router no abrió el puerto $1 y los servidores de prueba no respondieron por UDP. Puede que un cortafuegos bloquee el juego. Redirige aquí el puerto UDP $2 o usa Tailscale.",
+  "key": "Forward",
+  "prefix": "",
+  "contains": ", and the test servers did not answer over UDP. A firewall may be blocking the game. Forward UDP "
+ },
+ {
+  "regex": "^Internet: your router gives every connection its own port \\(symmetric NAT\\), so players outside will likely not get in\\. Use Tailscale, or forward UDP (\\d[\\d.,]*) here\\.$",
+  "replace": "Internet: tu router da un puerto distinto a cada conexión (NAT simétrico), así que los de fuera probablemente no podrán entrar. Usa Tailscale o redirige aquí el puerto UDP $1.",
+  "key": "symmetric",
+  "prefix": "",
+  "contains": "Internet: your router gives every connection its own port (symmetric NAT), so players outside will likely not get in. Use Tailscale, or forward UDP "
+ },
+ {
+  "regex": "^Internet: your router says port (\\d[\\d.,]*) is open, but a test packet from outside was kept out \\(the router's firewall, or your provider\\)\\.$",
+  "replace": "Internet: tu router dice que el puerto $1 está abierto, pero un paquete de prueba externo no entró (por el cortafuegos del router o tu proveedor).",
+  "key": "router's",
+  "prefix": "",
+  "contains": " is open, but a test packet from outside was kept out (the router's firewall, or your provider)."
+ },
+ {
+  "regex": "^Internet: your router opened port (\\d[\\d.,]*), but the test servers did not answer, so it is not confirmed from outside\\.$",
+  "replace": "Internet: tu router abrió el puerto $1, pero los servidores de prueba no respondieron, así que no está confirmado desde fuera.",
+  "key": "confirmed",
+  "prefix": "",
+  "contains": ", but the test servers did not answer, so it is not confirmed from outside."
+ },
+ {
+  "regex": "^Internet: your router opened port (\\d[\\d.,]*), but another router or your provider's shared address \\((.+?)\\) is in front of it\\.$",
+  "replace": "Internet: tu router abrió el puerto $1, pero hay delante otro router o la dirección compartida de tu proveedor ($t2).",
+  "key": "provider's",
+  "prefix": "",
+  "contains": ", but another router or your provider's shared address ("
+ },
+ {
+  "regex": "^Could not reach the host over Steam in (\\d[\\d.,]*) s\\. Ask them whether their game is up, then JOIN THE MATCH again\\.$",
+  "replace": "No se pudo conectar con el anfitrión por Steam en $1 s. Pregúntale si tiene la partida abierta y pulsa UNIRSE A LA PARTIDA otra vez.",
+  "key": "whether",
+  "prefix": "",
+  "contains": " s. Ask them whether their game is up, then JOIN THE MATCH again."
+ },
+ {
+  "regex": "^Connecting to the host over Steam \\.\\.\\. (\\d[\\d.,]*) s \\(Steam is still closing the last connection: trying again\\)$",
+  "replace": "Conectando con el anfitrión por Steam ... $1 s (Steam aún cierra la conexión anterior: reintentando)",
+  "key": "closing",
+  "prefix": "",
+  "contains": " s (Steam is still closing the last connection: trying again)"
+ },
+ {
+  "regex": "^You are on an older version \\((.+?)\\)\\. They are on (.+?)\\. Quit Defilade and open it again from Steam to update\\.$",
+  "replace": "Tienes una versión más antigua ($t1). Ellos tienen la $t2. Cierra Defilade y ábrelo de nuevo desde Steam para actualizar.",
+  "key": "older",
+  "prefix": "",
+  "contains": ". Quit Defilade and open it again from Steam to update."
+ },
+ {
+  "regex": "^A newer version is out: (.+?)\\. You are on (.+?)\\. Quit Defilade and open it again from Steam to update\\.$",
+  "replace": "Hay una versión más nueva: $t1. Tú tienes la $t2. Cierra Defilade y ábrelo de nuevo desde Steam para actualizar.",
+  "key": "newer",
+  "prefix": "",
+  "contains": ". Quit Defilade and open it again from Steam to update."
+ },
+ {
+  "regex": "^Front command: they are pressing us at (.+?) -- (\\d[\\d.,]*) units on the way, the first there in (\\d[\\d.,]*) minutes\\.$",
+  "replace": "Mando del frente: nos presionan en $t1. $2 unidades en camino, la primera llega en $3 minutos.",
+  "key": "pressing",
+  "prefix": "",
+  "contains": "Front command: they are pressing us at "
+ },
+ {
+  "regex": "^They are holding our line at (.+?) -- blocking it either side and digging a line behind it\\.$",
+  "replace": "Han ocupado nuestra línea en $t1. La bloqueamos a ambos lados y cavamos otra detrás.",
+  "key": "blocking",
+  "prefix": "",
+  "contains": " -- blocking it either side and digging a line behind it."
+ },
+ {
+  "regex": "^Supreme command: General (.+?) has the front\\. Your generals take their orders from him\\.$",
+  "replace": "Alto mando: el general $t1 tiene el frente. Tus generales reciben sus órdenes.",
+  "key": "General",
+  "prefix": "",
+  "contains": " has the front. Your generals take their orders from him."
+ },
+ {
+  "regex": "^They are on an older version \\((.+?)\\)\\. You are on (.+?)\\. They need to restart their game to update\\.$",
+  "replace": "Tienen una versión más antigua ($t1). Tú tienes la $t2. Deben reiniciar el juego para actualizarlo.",
+  "key": "older",
+  "prefix": "",
+  "contains": ". They need to restart their game to update."
+ },
+ {
+  "regex": "^Operation (.+?): H-hour -- engineers going forward to cut a lane through their wire at (.+?)\\.$",
+  "replace": "Operación $t1: hora H. Los zapadores avanzan para abrir un paso en su alambrada en $t2.",
+  "key": "engineers",
+  "prefix": "",
+  "contains": ": H-hour -- engineers going forward to cut a lane through their wire at "
+ },
+ {
+  "regex": "^Different game version \\(protocol (\\d[\\d.,]*), host has (\\d[\\d.,]*)\\)\\. Both players need the same build\\.$",
+  "replace": "Versión del juego distinta (protocolo $1, el anfitrión tiene el $2). Ambos jugadores necesitan la misma versión.",
+  "key": "Different",
+  "prefix": "",
+  "contains": "). Both players need the same build."
+ },
+ {
+  "regex": "^Your map came out different from the host's \\((.+?)\\)\\. Both players need the same build\\.$",
+  "replace": "Tu mapa ha salido distinto al del anfitrión ($t1). Ambos jugadores necesitan la misma versión.",
+  "key": "different",
+  "prefix": "",
+  "contains": "Your map came out different from the host's ("
+ },
+ {
+  "regex": "^Operation (.+?) has stalled at (.+?) with heavy losses -- pulling back to the start line\\.$",
+  "replace": "La Operación $t1 se ha estancado en $t2 con muchas bajas. Vuelve a la línea de partida.",
+  "key": "heavy",
+  "prefix": "",
+  "contains": " with heavy losses -- pulling back to the start line."
+ },
+ {
+  "regex": "^Joining the match on (.+?)'s computer \\.\\.\\.\nYour game loads the map as soon as you are in\\.$",
+  "replace": "Entrando en la partida en el ordenador de $t1 ...\nTu juego cargará el mapa en cuanto entres.",
+  "key": "Joining",
+  "prefix": "",
+  "contains": "'s computer ...\nYour game loads the map as soon as you are in."
+ },
+ {
+  "regex": "^Operation (.+?): no lane through their wire at (.+?) -- the armour goes in without one\\.$",
+  "replace": "Operación $t1: no hay paso en su alambrada en $t2. Los blindados entran sin él.",
+  "key": "without",
+  "prefix": "",
+  "contains": " -- the armour goes in without one."
+ },
+ {
+  "regex": "^(.+?): stopped at their anti-tank ditch at (.+?), waiting for engineers to bridge it\\.$",
+  "replace": "$t1: detenido en su zanja anticarro en $t2, a la espera de que los zapadores tiendan un puente.",
+  "key": "stopped",
+  "prefix": "",
+  "contains": ": stopped at their anti-tank ditch at "
+ },
+ {
+  "regex": "^Front command: Operation (.+?) -- a counterblow at (.+?) while they are spent, (\\d[\\d.,]*) units\\.$",
+  "replace": "Mando del frente: Operación $t1, un contragolpe en $t2 mientras están agotados, $3 unidades.",
+  "key": "counterblow",
+  "prefix": "",
+  "contains": "Front command: Operation "
+ },
+ {
+  "regex": "^Loading (.+?)'s map\\. Every army in this match has its player: you are watching \\.\\.\\.$",
+  "replace": "Cargando el mapa de $t1. Todos los ejércitos tienen ya su jugador: estás mirando ...",
+  "key": "watching",
+  "prefix": "",
+  "contains": "'s map. Every army in this match has its player: you are watching ..."
+ },
+ {
+  "regex": "^The Neutral has word of their raid on our pen -- trust between us falls to (\\d[\\d.,]*)\\.$",
+  "replace": "El Neutral sabe de su incursión en nuestro recinto. La confianza entre ambos baja a $1.",
+  "key": "word",
+  "prefix": "",
+  "contains": "The Neutral has word of their raid on our pen -- trust between us falls to "
+ },
+ {
+  "regex": "^(.+?)'s computer is building the map\\. Your game joins by itself when it is up\\.$",
+  "replace": "El ordenador de $t1 está creando el mapa. Tu juego entrará solo cuando esté listo.",
+  "key": "itself",
+  "prefix": "",
+  "contains": "'s computer is building the map. Your game joins by itself when it is up."
+ },
+ {
+  "regex": "^Supreme command: (\\d[\\d.,]*) FOBs down for the opening, one behind every stretch\\.$",
+  "replace": "Alto mando: $1 FOB construidas para el inicio, una detrás de cada tramo.",
+  "key": "opening",
+  "prefix": "",
+  "contains": " FOBs down for the opening, one behind every stretch."
+ },
+ {
+  "regex": "^We are losing this war\\. Our line breaks in (.+?) unless we take ground back\\.$",
+  "replace": "Estamos perdiendo esta guerra. Nuestra línea se rompe en $t1 si no recuperamos terreno.",
+  "key": "losing",
+  "prefix": "",
+  "contains": "We are losing this war. Our line breaks in "
+ },
+ {
+  "regex": "^Front command: counterattack at (.+?) -- throw them out before they dig in\\.$",
+  "replace": "Mando del frente: contraataque en $t1. Echadlos antes de que se atrincheren.",
+  "key": "counterattack",
+  "prefix": "",
+  "contains": " -- throw them out before they dig in."
+ },
+ {
+  "regex": "^Copied (.+?)\\. Send it to the other player; they paste it on their JOIN page\\.$",
+  "replace": "Copiado $t1. Envíaselo al otro jugador; lo pega en su página UNIRSE.",
+  "key": "paste",
+  "prefix": "",
+  "contains": ". Send it to the other player; they paste it on their JOIN page."
+ },
+ {
+  "regex": "^Front command: the enemy is massing at (.+?) -- reserves to meet him, dig in\\.$",
+  "replace": "Mando del frente: el enemigo se concentra en $t1. Reservas a su encuentro, atrincheraos.",
+  "key": "reserves",
+  "prefix": "",
+  "contains": "Front command: the enemy is massing at "
+ },
+ {
+  "regex": "^They are pushing at (.+?) -- (\\d[\\d.,]*) units coming in from the sectors either side\\.$",
+  "replace": "Empujan en $t1. Llegan $2 unidades de los sectores vecinos.",
+  "key": "pushing",
+  "prefix": "",
+  "contains": " units coming in from the sectors either side."
+ },
+ {
+  "regex": "^Letting in (.+?)\\. They keep their JOIN page open; it connects by itself\\.$",
+  "replace": "Dejando entrar a $t1. Debe mantener abierta su página UNIRSE; se conecta sola.",
+  "key": "connects",
+  "prefix": "",
+  "contains": ". They keep their JOIN page open; it connects by itself."
+ },
+ {
+  "regex": "^Operation (.+?) is called off: the way through their belt is blocked\\.$",
+  "replace": "Se cancela la Operación $t1: el paso por su cinturón defensivo está bloqueado.",
+  "key": "blocked",
+  "prefix": "",
+  "contains": " is called off: the way through their belt is blocked."
+ },
+ {
+  "regex": "^Internet: your router opened port (\\d[\\d.,]*) \\(not confirmed from outside\\)\\.$",
+  "replace": "Internet: tu router abrió el puerto $1 (sin confirmar desde fuera).",
+  "key": "confirmed",
+  "prefix": "",
+  "contains": "Internet: your router opened port "
+ },
+ {
+  "regex": "^Prisoners taken at (.+?) have talked -- what stood near them is marked\\.$",
+  "replace": "Los prisioneros tomados en $t1 han hablado. Lo que tenían cerca está marcado.",
+  "key": "Prisoners",
+  "prefix": "",
+  "contains": " have talked -- what stood near them is marked."
+ },
+ {
+  "regex": "^Operation (.+?) is called off: too many lost for what is left to take\\.$",
+  "replace": "Se cancela la Operación $t1: demasiadas bajas para lo que queda por tomar.",
+  "key": "many",
+  "prefix": "",
+  "contains": " is called off: too many lost for what is left to take."
+ },
+ {
+  "regex": "^Operation (.+?) is called off: they are stronger at (.+?) than we thought\\.$",
+  "replace": "Se cancela la Operación $t1: en $t2 son más fuertes de lo que creíamos.",
+  "key": "stronger",
+  "prefix": "",
+  "contains": " is called off: they are stronger at "
+ },
+ {
+  "regex": "^Copied (.+?)\\. Send it to your tester; they paste it on their JOIN page\\.$",
+  "replace": "Copiado $t1. Envíaselo a tu probador; lo pega en su página UNIRSE.",
+  "key": "tester",
+  "prefix": "",
+  "contains": ". Send it to your tester; they paste it on their JOIN page."
+ },
+ {
+  "regex": "^The Neutral has word of our raid -- trust between us falls to (\\d[\\d.,]*)\\.$",
+  "replace": "El Neutral sabe de nuestra incursión. La confianza entre ambos baja a $1.",
+  "key": "word",
+  "prefix": "",
+  "contains": "The Neutral has word of our raid -- trust between us falls to "
+ },
+ {
+  "regex": "^Operation (.+?): the pocket behind (.+?) is closed -- (\\d[\\d.,]*) of theirs cut off\\.$",
+  "replace": "Operación $t1: cerrada la bolsa detrás de $t2. $3 enemigos aislados.",
+  "key": "pocket",
+  "prefix": "",
+  "contains": ": the pocket behind "
+ },
+ {
+  "regex": "^Front command: a dump is going up behind the start line at (.+?)\\.$",
+  "replace": "Mando del frente: se construye un depósito tras la línea de partida en $t1.",
+  "key": "dump",
+  "prefix": "",
+  "contains": "Front command: a dump is going up behind the start line at "
+ },
+ {
+  "regex": "^Front command: pulling (.+?) out of the fight to rest and rearm\\.$",
+  "replace": "Mando del frente: $t1 sale del combate para descansar y rearmarse.",
+  "key": "rearm",
+  "prefix": "",
+  "contains": " out of the fight to rest and rearm."
+ },
+ {
+  "regex": "^Front command: the reserve follows the breakthrough at (.+?)\\.$",
+  "replace": "Mando del frente: la reserva aprovecha la ruptura en $t1.",
+  "key": "breakthrough",
+  "prefix": "",
+  "contains": "Front command: the reserve follows the breakthrough at "
+ },
+ {
+  "regex": "^Building the map on (.+?)'s computer \\.\\.\\.\nYou join as soon as it is up\\.$",
+  "replace": "Creando el mapa en el ordenador de $t1 ...\nEntrarás en cuanto esté listo.",
+  "key": "join",
+  "prefix": "",
+  "contains": "'s computer ...\nYou join as soon as it is up."
+ },
+ {
+  "regex": "^(.+?) rides with the lorries to (.+?): the road is under their drones\\.$",
+  "replace": "$t1 acompaña a los camiones a $t2: sus drones vigilan la carretera.",
+  "key": "drones",
+  "prefix": "",
+  "contains": ": the road is under their drones."
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) units are going for their forward base together\\. (.+?) leads\\.$",
+  "replace": "$1 unidades van juntas a por su base avanzada. Lidera $t2.",
+  "key": "leads",
+  "prefix": "",
+  "contains": " units are going for their forward base together. "
+ },
+ {
+  "regex": "^(.+?) has nobody on it\\. Sit there, or put a bot in one of its seats\\.$",
+  "replace": "$t1 no tiene a nadie. Siéntate ahí o pon un bot en uno de sus puestos.",
+  "key": "Sit",
+  "prefix": "",
+  "contains": " has nobody on it. Sit there, or put a bot in one of its seats."
+ },
+ {
+  "regex": "^(.+?) have nobody on them\\. Sit there, or put a bot in their seats\\.$",
+  "replace": "$t1 no tienen a nadie. Siéntate ahí o pon un bot en sus puestos.",
+  "key": "Sit",
+  "prefix": "",
+  "contains": " have nobody on them. Sit there, or put a bot in their seats."
+ },
+ {
+  "regex": "^Could not connect to (.+?)\\. Is the host's game open and hosting\\?$",
+  "replace": "No se pudo conectar con $t1. ¿Tiene el anfitrión la partida abierta?",
+  "key": "host's",
+  "prefix": "",
+  "contains": ". Is the host's game open and hosting?"
+ },
+ {
+  "regex": "^(.+?) is moving up behind (.+?), where their guns have been falling\\.$",
+  "replace": "$t1 avanza por detrás de $t2, donde han estado cayendo sus proyectiles.",
+  "key": "moving",
+  "prefix": "",
+  "contains": ", where their guns have been falling."
+ },
+ {
+  "regex": "^The enemy is near our railhead\\. (.+?) is going back to hold it\\.$",
+  "replace": "El enemigo está cerca de nuestra terminal. $t1 vuelve para defenderla.",
+  "key": "railhead",
+  "prefix": "",
+  "contains": "The enemy is near our railhead. "
+ },
+ {
+  "regex": "^(.+?) is contested: both sides have a FOB in it\\. It pays nobody\\.$",
+  "replace": "$t1 está en disputa: ambos bandos tienen una FOB. No da nada a nadie.",
+  "key": "pays",
+  "prefix": "",
+  "contains": " is contested: both sides have a FOB in it. It pays nobody."
+ },
+ {
+  "regex": "^(.+?): they are in our line at (.+?) -- counterattacking with (\\d[\\d.,]*) units\\.$",
+  "replace": "$t1: están en nuestra línea en $t2. Contraataca con $3 unidades.",
+  "key": "counterattacking",
+  "prefix": "",
+  "contains": ": they are in our line at "
+ },
+ {
+  "regex": "^Operation (.+?): the assault at (.+?) is called off, falling back\\.$",
+  "replace": "Operación $t1: se cancela el asalto en $t2, repliegue.",
+  "key": "assault",
+  "prefix": "",
+  "contains": " is called off, falling back."
+ },
+ {
+  "regex": "^A supply lorry bound for (.+?) was hit by a drone on the road\\.$",
+  "replace": "Un dron alcanzó en la carretera un camión de suministros que iba a $t1.",
+  "key": "drone",
+  "prefix": "",
+  "contains": " was hit by a drone on the road."
+ },
+ {
+  "regex": "^We sent one of theirs home through the Neutral -- trust (\\d[\\d.,]*)\\.$",
+  "replace": "Hemos enviado a casa a uno de los suyos a través del Neutral. Confianza: $1.",
+  "key": "trust",
+  "prefix": "",
+  "contains": "We sent one of theirs home through the Neutral -- trust "
+ },
+ {
+  "regex": "^Every flag is ours\\. Hold the city (\\d[\\d.,]*) minutes and it is won\\.$",
+  "replace": "Todas las banderas son nuestras. Resiste en la ciudad $1 minutos y habrás ganado.",
+  "key": "won",
+  "prefix": "",
+  "contains": "Every flag is ours. Hold the city "
+ },
+ {
+  "regex": "^Operation (.+?) has broken through at (.+?) -- (\\d[\\d.,]*) units going on to (.+?)\\.$",
+  "replace": "La Operación $t1 ha roto el frente en $t2. $3 unidades siguen hacia $t4.",
+  "key": "broken",
+  "prefix": "",
+  "contains": " has broken through at "
+ },
+ {
+  "regex": "^Front command: (.+?) is pulling out of (.+?) while it still can\\.$",
+  "replace": "Mando del frente: $t1 se retira de $t2 mientras aún puede.",
+  "key": "pulling",
+  "prefix": "",
+  "contains": " while it still can."
+ },
+ {
+  "regex": "^A recovery lorry from (.+?) is going out for a wrecked (.+?) at (.+?)\\.$",
+  "replace": "Un camión de recuperación de $t1 sale a por un $t2 destruido en $t3.",
+  "key": "recovery",
+  "prefix": "",
+  "contains": " is going out for a wrecked "
+ },
+ {
+  "regex": "^We are on their railhead\\. Hold it (.+?) and the war is ours\\.$",
+  "replace": "Estamos en su terminal. Resiste $t1 y la guerra es nuestra.",
+  "key": "railhead",
+  "prefix": "",
+  "contains": "We are on their railhead. Hold it "
+ },
+ {
+  "regex": "^Engineers have bridged their anti-tank ditch at (.+?)\\.$",
+  "replace": "Los zapadores han tendido un puente sobre su zanja anticarro en $t1.",
+  "key": "bridged",
+  "prefix": "",
+  "contains": "Engineers have bridged their anti-tank ditch at "
+ },
+ {
+  "regex": "^Connecting to the host over Steam \\.\\.\\. (\\d[\\d.,]*) s \\(trying again\\)$",
+  "replace": "Conectando con el anfitrión por Steam ... $1 s (reintentando)",
+  "key": "trying",
+  "prefix": "",
+  "contains": "Connecting to the host over Steam ... "
+ },
+ {
+  "regex": "^A supply lorry bound for (.+?) was ambushed on the road\\.$",
+  "replace": "Emboscaron en la carretera un camión de suministros que iba a $t1.",
+  "key": "ambushed",
+  "prefix": "",
+  "contains": " was ambushed on the road."
+ },
+ {
+  "regex": "^Engineers have filled the craters on the road at (.+?)\\.$",
+  "replace": "Los zapadores han rellenado los cráteres de la carretera en $t1.",
+  "key": "filled",
+  "prefix": "",
+  "contains": "Engineers have filled the craters on the road at "
+ },
+ {
+  "regex": "^Engineers have cut a lane through their wire at (.+?)\\.$",
+  "replace": "Los zapadores han abierto un paso en su alambrada en $t1.",
+  "key": "Engineers",
+  "prefix": "",
+  "contains": "Engineers have cut a lane through their wire at "
+ },
+ {
+  "regex": "^They have sent home (\\d[\\d.,]*) of ours through the Neutral\\.$",
+  "replace": "Han enviado a casa a $1 de los nuestros a través del Neutral.",
+  "key": "Neutral",
+  "prefix": "",
+  "contains": " of ours through the Neutral."
+ },
+ {
+  "regex": "^(.+?): no bridge standing over the (.+?) -- waiting on the bank\\.$",
+  "replace": "$t1: no queda ningún puente sobre $t2. Espera en la orilla.",
+  "key": "bank",
+  "prefix": "",
+  "contains": ": no bridge standing over the "
+ },
+ {
+  "regex": "^The enemy is near our HQ\\. (.+?) is going back to hold it\\.$",
+  "replace": "El enemigo está cerca de nuestro CG. $t1 vuelve para defenderlo.",
+  "key": "near",
+  "prefix": "",
+  "contains": "The enemy is near our HQ. "
+ },
+ {
+  "regex": "^(.+?) has been overrun: its aircraft are lost with it\\.$",
+  "replace": "$t1 ha sido invadido: sus aeronaves se pierden con él.",
+  "key": "aircraft",
+  "prefix": "",
+  "contains": " has been overrun: its aircraft are lost with it."
+ },
+ {
+  "regex": "^(.+?), cut off and out of ammunition, has surrendered\\.$",
+  "replace": "$t1, aislado y sin munición, se ha rendido.",
+  "key": "surrendered",
+  "prefix": "",
+  "contains": ", cut off and out of ammunition, has surrendered."
+ },
+ {
+  "regex": "^Operation (.+?): no guns in reach of (.+?) -- no preparation\\.$",
+  "replace": "Operación $t1: ningún cañón alcanza $t2. Sin preparación artillera.",
+  "key": "preparation",
+  "prefix": "",
+  "contains": ": no guns in reach of "
+ },
+ {
+  "regex": "^Supreme command: the main effort is on (.+?)'s front\\.$",
+  "replace": "Alto mando: el esfuerzo principal está en el frente de $t1.",
+  "key": "Supreme",
+  "prefix": "",
+  "contains": "Supreme command: the main effort is on "
+ },
+ {
+  "regex": "^Air strike on (.+?): (\\d[\\d.,]*) of its bombs held off our own men\\.$",
+  "replace": "Ataque aéreo sobre $t1: $2 bombas retenidas para no dar a los nuestros.",
+  "key": "bombs",
+  "prefix": "",
+  "contains": " of its bombs held off our own men."
+ },
+ {
+  "regex": "^no FOB has room to feed it \\((\\d[\\d.,]*) supporting, (\\d[\\d.,]*) off each\\)$",
+  "replace": "ninguna FOB puede alimentarla ($1 de apoyo, $2 como máximo cada una)",
+  "key": "supporting",
+  "prefix": "",
+  "contains": "no FOB has room to feed it ("
+ },
+ {
+  "regex": "^(.+?)'s computer did not answer\\. Press START again\\.$",
+  "replace": "El ordenador de $t1 no respondió. Pulsa EMPEZAR otra vez.",
+  "key": "answer",
+  "prefix": "",
+  "contains": "'s computer did not answer. Press START again."
+ },
+ {
+  "regex": "^Could not open port (\\d[\\d.,]*) \\((.+?)\\)\\. Is another copy hosting\\?$",
+  "replace": "No se pudo abrir el puerto $1 ($t2). ¿Hay otra copia del juego como anfitrión?",
+  "key": "Is",
+  "prefix": "",
+  "contains": "). Is another copy hosting?"
+ },
+ {
+  "regex": "^(.+?) joined\\. Pick a map and they will come with you\\.$",
+  "replace": "$t1 se ha unido. Elige un mapa e irá contigo.",
+  "key": "Pick",
+  "prefix": "",
+  "contains": " joined. Pick a map and they will come with you."
+ },
+ {
+  "regex": "^(.+?) has broken, and is cut off: there is no way back\\.$",
+  "replace": "$t1 se ha roto y está aislado: no tiene por dónde volver.",
+  "key": "broken",
+  "prefix": "",
+  "contains": " has broken, and is cut off: there is no way back."
+ },
+ {
+  "regex": "^Operation (.+?) is over: the new line is being dug\\.$",
+  "replace": "La Operación $t1 ha terminado: se cava la nueva línea.",
+  "key": "new",
+  "prefix": "",
+  "contains": " is over: the new line is being dug."
+ },
+ {
+  "regex": "^Operation (.+?) is called off: the front is yours\\.$",
+  "replace": "Se cancela la Operación $t1: el frente es tuyo.",
+  "key": "yours",
+  "prefix": "",
+  "contains": " is called off: the front is yours."
+ },
+ {
+  "regex": "^ \\(still replaying the war so far, (\\d[\\d.,]*) s after LIVE\\)$",
+  "replace": " (aún reproduciendo la guerra hasta ahora, $1 s después de EN DIRECTO)",
+  "key": "replaying",
+  "prefix": "",
+  "contains": " (still replaying the war so far, "
+ },
+ {
+  "regex": "^Letting in (.+?), (\\d[\\d.,]*) s\\. They keep their JOIN page open\\.$",
+  "replace": "Dejando entrar a $t1, $2 s. Debe mantener abierta su página UNIRSE.",
+  "key": "Letting",
+  "prefix": "",
+  "contains": " s. They keep their JOIN page open."
+ },
+ {
+  "regex": "^A supply lorry bound for (.+?) was hit on the road\\.$",
+  "replace": "Alcanzaron en la carretera un camión de suministros que iba a $t1.",
+  "key": "bound",
+  "prefix": "",
+  "contains": "A supply lorry bound for "
+ },
+ {
+  "regex": "^We are in their line at (.+?): a strongpoint taken\\.$",
+  "replace": "Estamos en su línea en $t1: punto fuerte tomado.",
+  "key": "strongpoint",
+  "prefix": "",
+  "contains": "We are in their line at "
+ },
+ {
+  "regex": "^We are on their HQ\\. Hold it (.+?) and the war is ours\\.$",
+  "replace": "Estamos en su CG. Resiste $t1 y la guerra es nuestra.",
+  "key": "Hold",
+  "prefix": "",
+  "contains": "We are on their HQ. Hold it "
+ },
+ {
+  "regex": "^(.+?) is ours no longer: no FOB of ours stands in it\\.$",
+  "replace": "$t1 ya no es nuestro: no queda ninguna FOB nuestra dentro.",
+  "key": "stands",
+  "prefix": "",
+  "contains": " is ours no longer: no FOB of ours stands in it."
+ },
+ {
+  "regex": "^(.+?) to their line, then in first: to draw the fire\\.$",
+  "replace": "$t1 hasta su línea y entra primero: para atraer el fuego.",
+  "key": "fire",
+  "prefix": "",
+  "contains": " to their line, then in first: to draw the fire."
+ },
+ {
+  "regex": "^twice your resolution, (\\d[\\d.,]*) x (\\d[\\d.,]*): needs a strong GPU$",
+  "replace": "el doble de tu resolución, $1 x $2: necesita una gráfica potente",
+  "key": "resolution",
+  "prefix": "",
+  "contains": "twice your resolution, "
+ },
+ {
+  "regex": "^Operation (.+?): H-hour -- the armour is going in at (.+?)\\.$",
+  "replace": "Operación $t1: hora H. Los blindados entran en $t2.",
+  "key": "hour",
+  "prefix": "",
+  "contains": ": H-hour -- the armour is going in at "
+ },
+ {
+  "regex": "^The air strike on (.+?) was shot down short of it\\.$",
+  "replace": "El ataque aéreo sobre $t1 fue derribado antes de llegar.",
+  "key": "air",
+  "prefix": "",
+  "contains": " was shot down short of it."
+ },
+ {
+  "regex": "^An exchange of prisoners: (\\d[\\d.,]*) of ours are home\\.$",
+  "replace": "Intercambio de prisioneros: $1 de los nuestros están en casa.",
+  "key": "exchange",
+  "prefix": "",
+  "contains": "An exchange of prisoners: "
+ },
+ {
+  "regex": "^(.+?): the front has moved on, a FOB is going up at (.+?)\\.$",
+  "replace": "$t1: el frente ha avanzado, se construye una FOB en $t2.",
+  "key": "moved",
+  "prefix": "",
+  "contains": ": the front has moved on, a FOB is going up at "
+ },
+ {
+  "regex": "^Operation (.+?) has taken the strongpoint at (.+?)\\.$",
+  "replace": "La Operación $t1 ha tomado el punto fuerte de $t2.",
+  "key": "strongpoint",
+  "prefix": "",
+  "contains": " has taken the strongpoint at "
+ },
+ {
+  "regex": "^Front command: the reserve is going in at (.+?)\\.$",
+  "replace": "Mando del frente: la reserva entra en $t1.",
+  "key": "reserve",
+  "prefix": "",
+  "contains": "Front command: the reserve is going in at "
+ },
+ {
+  "regex": "^(.+?) joined to watch: (.+?) already plays that seat$",
+  "replace": "$t1 ha entrado a mirar: $t2 ya juega en ese puesto",
+  "key": "already",
+  "prefix": "",
+  "contains": " already plays that seat"
+ },
+ {
+  "regex": "^(.+?) is open: its first aircraft are coming in\\.$",
+  "replace": "$t1 está abierto: llegan sus primeras aeronaves.",
+  "key": "aircraft",
+  "prefix": "",
+  "contains": " is open: its first aircraft are coming in."
+ },
+ {
+  "regex": "^(.+?), cut off and pinned down, has surrendered\\.$",
+  "replace": "$t1, aislado e inmovilizado, se ha rendido.",
+  "key": "surrendered",
+  "prefix": "",
+  "contains": ", cut off and pinned down, has surrendered."
+ },
+ {
+  "regex": "^A lorry carrying (.+?) was hit on the road: (\\d[\\d.,]*) lost\\.$",
+  "replace": "Un camión que llevaba a $t1 fue alcanzado en la carretera: $2 bajas.",
+  "key": "carrying",
+  "prefix": "",
+  "contains": " was hit on the road: "
+ },
+ {
+  "regex": "^(.+?) surrendered: nothing left to fight with$",
+  "replace": "$t1 se ha rendido: no le queda nada con qué luchar",
+  "key": "surrendered",
+  "prefix": "",
+  "contains": " surrendered: nothing left to fight with"
+ },
+ {
+  "regex": "^What the general and a player pay for one (.+?)\\.$",
+  "replace": "Lo que pagan el general y un jugador por: $t1.",
+  "key": "pay",
+  "prefix": "",
+  "contains": "What the general and a player pay for one "
+ },
+ {
+  "regex": "^The (.+?) line at (.+?) is waiting on stores for its (.+?)\\.$",
+  "replace": "La línea $t1 en $t2 espera suministros para $t3.",
+  "key": "stores",
+  "prefix": "",
+  "contains": " is waiting on stores for its "
+ },
+ {
+  "regex": "^Internet: your router did not open port (\\d[\\d.,]*) \\((.+?)\\)\\.$",
+  "replace": "Internet: tu router no abrió el puerto $1 ($t2).",
+  "key": "did",
+  "prefix": "",
+  "contains": "Internet: your router did not open port "
+ },
+ {
+  "regex": "^A train is in at the railhead: (\\d[\\d.,]*) supply, (\\d[\\d.,]*) men\\.$",
+  "replace": "Ha llegado un tren a la terminal: $1 suministros, $2 hombres.",
+  "key": "train",
+  "prefix": "",
+  "contains": "A train is in at the railhead: "
+ },
+ {
+  "regex": "^(.+?) has finished training at the main base\\.$",
+  "replace": "$t1 ha terminado su entrenamiento en la base principal.",
+  "key": "training",
+  "prefix": "",
+  "contains": " has finished training at the main base."
+ },
+ {
+  "regex": "^(.+?): going to fill the craters on the road at (.+?)\\.$",
+  "replace": "$t1: va a rellenar los cráteres de la carretera en $t2.",
+  "key": "craters",
+  "prefix": "",
+  "contains": ": going to fill the craters on the road at "
+ },
+ {
+  "regex": "^(.+?): low on ammunition, going back to rearm\\.$",
+  "replace": "$t1: poca munición, vuelve a rearmarse.",
+  "key": "rearm",
+  "prefix": "",
+  "contains": ": low on ammunition, going back to rearm."
+ },
+ {
+  "regex": "^Air strike on (.+?) from (.+?): over the target in (\\d[\\d.,]*) s\\.$",
+  "replace": "Ataque aéreo sobre $t1 desde $t2: en el objetivo en $3 s.",
+  "key": "target",
+  "prefix": "",
+  "contains": ": over the target in "
+ },
+ {
+  "regex": "^Radar has fixed a battery of theirs at (.+?)(: counter-battery fire on it|)\\.$",
+  "replace": "El radar ha localizado una batería enemiga en $t1$t2.",
+  "key": "battery",
+  "prefix": "",
+  "contains": "Radar has fixed a battery of theirs at "
+ },
+ {
+  "regex": "^(.+?), flag (.+?): still aboard\\. Dismount to take it\\.$",
+  "replace": "$t1, bandera $t2: siguen a bordo. Que desmonten para tomarla.",
+  "key": "Dismount",
+  "prefix": "",
+  "contains": ": still aboard. Dismount to take it."
+ },
+ {
+  "regex": "^(.+?): going in at (.+?) with (\\d[\\d.,]*) units, as you planned\\.$",
+  "replace": "$t1: ataca en $t2 con $3 unidades, según tu plan.",
+  "key": "planned",
+  "prefix": "",
+  "contains": " units, as you planned."
+ },
+ {
+  "regex": "^(.+?): the attack has stalled, pulling back\\.$",
+  "replace": "$t1: el ataque se ha estancado, se retira.",
+  "key": "stalled",
+  "prefix": "",
+  "contains": ": the attack has stalled, pulling back."
+ },
+ {
+  "regex": "^Operation (.+?): the objective at (.+?) is taken\\.$",
+  "replace": "Operación $t1: objetivo tomado en $t2.",
+  "key": "objective",
+  "prefix": "",
+  "contains": ": the objective at "
+ },
+ {
+  "regex": "^(.+?): a FOB is going up behind our ground at (.+?)\\.$",
+  "replace": "$t1: se construye una FOB detrás de nuestro terreno en $t2.",
+  "key": "ground",
+  "prefix": "",
+  "contains": ": a FOB is going up behind our ground at "
+ },
+ {
+  "regex": "^Operation (.+?): the barrage is falling on (.+?)\\.$",
+  "replace": "Operación $t1: la barrera de artillería cae sobre $t2.",
+  "key": "barrage",
+  "prefix": "",
+  "contains": ": the barrage is falling on "
+ },
+ {
+  "regex": "^Joined (.+?)\\. Waiting for them to pick a map \\.\\.\\.$",
+  "replace": "Te has unido a $t1. Esperando a que elija un mapa ...",
+  "key": "Joined",
+  "prefix": "",
+  "contains": ". Waiting for them to pick a map ..."
+ },
+ {
+  "regex": "^a replay of version (\\d[\\d.,]*); this build reads (\\d[\\d.,]*)$",
+  "replace": "una repetición de la versión $1; este juego lee la $2",
+  "key": "reads",
+  "prefix": "",
+  "contains": "a replay of version "
+ },
+ {
+  "regex": "^H-hour: Operation (.+?) goes in with (\\d[\\d.,]*) units\\.$",
+  "replace": "Hora H: la Operación $t1 arranca con $2 unidades.",
+  "key": "hour",
+  "prefix": "",
+  "contains": "H-hour: Operation "
+ },
+ {
+  "regex": "^Front command: (.+?) relieved in the line\\.$",
+  "replace": "Mando del frente: $t1 relevado en la línea.",
+  "key": "relieved",
+  "prefix": "",
+  "contains": " relieved in the line."
+ },
+ {
+  "regex": "^Connecting to the host over Steam \\.\\.\\. (\\d[\\d.,]*) s$",
+  "replace": "Conectando con el anfitrión por Steam ... $1 s",
+  "key": "Connecting",
+  "prefix": "",
+  "contains": "Connecting to the host over Steam ... "
+ },
+ {
+  "regex": "^(.+?) has found a way back: falling back to (.+?)\\.$",
+  "replace": "$t1 ha encontrado un camino: se repliega a $t2.",
+  "key": "found",
+  "prefix": "",
+  "contains": " has found a way back: falling back to "
+ },
+ {
+  "regex": "^(.+?) has towed a wrecked (.+?)( of theirs| \\(captured\\)|) into (.+?)'s workshop\\.$",
+  "replace": "$t1 ha remolcado un $t2 destruido$t3 al taller de $t4.",
+  "key": "workshop",
+  "prefix": "",
+  "contains": " has towed a wrecked "
+ },
+ {
+  "regex": "^(.+?) is no longer wholly ours: point (.+?) lost\\.$",
+  "replace": "$t1 ya no es del todo nuestro: punto $t2 perdido.",
+  "key": "wholly",
+  "prefix": "",
+  "contains": " is no longer wholly ours: point "
+ },
+ {
+  "regex": "^(.+?): nobody fit to carry out the attack\\.$",
+  "replace": "$t1: nadie en condiciones de atacar.",
+  "key": "fit",
+  "prefix": "",
+  "contains": ": nobody fit to carry out the attack."
+ },
+ {
+  "regex": "^Our drone over (.+?) was jammed and lost\\.$",
+  "replace": "Nuestro dron sobre $t1 fue interferido y se ha perdido.",
+  "key": "jammed",
+  "prefix": "",
+  "contains": " was jammed and lost."
+ },
+ {
+  "regex": "^Radar: a salvo coming in on (.+?), (\\d[\\d.,]*) seconds\\.$",
+  "replace": "Radar: llega una salva sobre $t1, $2 segundos.",
+  "key": "salvo",
+  "prefix": "",
+  "contains": "Radar: a salvo coming in on "
+ },
+ {
+  "regex": "^Units trained now go to the base by (.+?)\\.$",
+  "replace": "Las unidades entrenadas van ahora a la base junto a $t1.",
+  "key": "trained",
+  "prefix": "",
+  "contains": "Units trained now go to the base by "
+ },
+ {
+  "regex": "^(.+?) is no longer ours: the fight is in it\\.$",
+  "replace": "$t1 ya no es nuestro: se combate dentro.",
+  "key": "fight",
+  "prefix": "",
+  "contains": " is no longer ours: the fight is in it."
+ },
+ {
+  "regex": "^Waiting for (.+?) to accept the lag risk\\.$",
+  "replace": "Esperando a que $t1 acepte el riesgo de lag.",
+  "key": "accept",
+  "prefix": "",
+  "contains": " to accept the lag risk."
+ },
+ {
+  "regex": "^(.+?) left the lobby\\. Press START again\\.$",
+  "replace": "$t1 ha salido de la sala. Pulsa EMPEZAR otra vez.",
+  "key": "lobby",
+  "prefix": "",
+  "contains": " left the lobby. Press START again."
+ },
+ {
+  "regex": "^(.+?) is cut off: the enemy is on its road\\.$",
+  "replace": "$t1 está aislado: el enemigo está en su carretera.",
+  "key": "enemy",
+  "prefix": "",
+  "contains": " is cut off: the enemy is on its road."
+ },
+ {
+  "regex": "^(.+?) broke on the way: the raid at (.+?) is off\\.$",
+  "replace": "$t1 se rompió por el camino: se cancela la incursión en $t2.",
+  "key": "broke",
+  "prefix": "",
+  "contains": " broke on the way: the raid at "
+ },
+ {
+  "regex": "^(.+?) is going in to cut our men loose at (.+?)\\.$",
+  "replace": "$t1 entra a liberar a nuestros hombres en $t2.",
+  "key": "loose",
+  "prefix": "",
+  "contains": " is going in to cut our men loose at "
+ },
+ {
+  "regex": "^(.+?) is going after our men on the road\\.$",
+  "replace": "$t1 va tras nuestros hombres en la carretera.",
+  "key": "after",
+  "prefix": "",
+  "contains": " is going after our men on the road."
+ },
+ {
+  "regex": "^The strongpoint at (.+?) is ours again\\.$",
+  "replace": "El punto fuerte de $t1 vuelve a ser nuestro.",
+  "key": "strongpoint",
+  "prefix": "",
+  "contains": "The strongpoint at "
+ },
+ {
+  "regex": "^~(\\d[\\d.,]*) SUPPLY  ·  (\\d[\\d.,]*) MEN A MINUTE HERE  ·  (\\d[\\d.,]*)% FORWARD(.+?)$",
+  "replace": "~$1 SUMINISTROS  ·  $2 HOMBRES POR MINUTO AQUÍ  ·  $3% AVANCE$t4",
+  "key": "MINUTE",
+  "prefix": "",
+  "contains": " MEN A MINUTE HERE  ·  "
+ },
+ {
+  "regex": "^(.+?): a FOB is going up behind the city\\.$",
+  "replace": "$t1: se construye una FOB detrás de la ciudad.",
+  "key": "city",
+  "prefix": "",
+  "contains": ": a FOB is going up behind the city."
+ },
+ {
+  "regex": "^The host removed you from (.+?)'s game\\.$",
+  "replace": "El anfitrión te ha expulsado de la partida de $t1.",
+  "key": "removed",
+  "prefix": "",
+  "contains": "The host removed you from "
+ },
+ {
+  "regex": "^Could not open the game on Steam \\((.+?)\\)\\.$",
+  "replace": "No se pudo abrir la partida en Steam ($t1).",
+  "key": "Could",
+  "prefix": "",
+  "contains": "Could not open the game on Steam ("
+ },
+ {
+  "regex": "^(.+?) rifles and pieces of kit hidden$",
+  "replace": "$t1 fusiles y piezas de equipo ocultos",
+  "key": "rifles",
+  "prefix": "",
+  "contains": " rifles and pieces of kit hidden"
+ },
+ {
+  "regex": "^Joining the match on (.+?)'s computer \\.\\.\\.$",
+  "replace": "Entrando en la partida en el ordenador de $t1 ...",
+  "key": "Joining",
+  "prefix": "",
+  "contains": "Joining the match on "
+ },
+ {
+  "regex": "^We have lost the (.+?) at (.+?): it has gone up\\.$",
+  "replace": "Hemos perdido $t1 en $t2: ha volado por los aires.",
+  "key": "gone",
+  "prefix": "",
+  "contains": "We have lost the "
+ },
+ {
+  "regex": "^A train is in at the HQ: (\\d[\\d.,]*) supply, (\\d[\\d.,]*) men\\.$",
+  "replace": "Ha llegado un tren al CG: $1 suministros, $2 hombres.",
+  "key": "train",
+  "prefix": "",
+  "contains": "A train is in at the HQ: "
+ },
+ {
+  "regex": "^(.+?): low on fuel, going back to fill up\\.$",
+  "replace": "$t1: poco combustible, vuelve a repostar.",
+  "key": "fill",
+  "prefix": "",
+  "contains": ": low on fuel, going back to fill up."
+ },
+ {
+  "regex": "^(.+?): a (.+?)( taken from them| \\(captured\\)|) repaired at (.+?) and back in the war\\.$",
+  "replace": "$t1: un $t2$t3 reparado en $t4 y de vuelta en la guerra.",
+  "key": "repaired",
+  "prefix": "",
+  "contains": " and back in the war."
+ },
+ {
+  "regex": "^Freed when (.+?) took the ground back$",
+  "replace": "Liberado al recuperar $t1 el terreno",
+  "key": "Freed",
+  "prefix": "",
+  "contains": " took the ground back"
+ },
+ {
+  "regex": "^(.+?) driving in from the supply road\\.$",
+  "replace": "$t1 entra por la carretera de suministros.",
+  "key": "driving",
+  "prefix": "",
+  "contains": " driving in from the supply road."
+ },
+ {
+  "regex": "^the router refused \\(UPnP error (\\d[\\d.,]*)\\)$",
+  "replace": "el router lo rechazó (error UPnP $1)",
+  "key": "refused",
+  "prefix": "",
+  "contains": "the router refused (UPnP error "
+ },
+ {
+  "regex": "^Building the map on (.+?)'s computer \\.\\.\\.$",
+  "replace": "Creando el mapa en el ordenador de $t1 ...",
+  "key": "Building",
+  "prefix": "",
+  "contains": "Building the map on "
+ },
+ {
+  "regex": "^(.+?) is ours: our ground all round it\\.$",
+  "replace": "$t1 es nuestro: controlamos todo el terreno alrededor.",
+  "key": "all",
+  "prefix": "",
+  "contains": " is ours: our ground all round it."
+ },
+ {
+  "regex": "^A FOB is going up on our line in (.+?)\\.$",
+  "replace": "Se construye una FOB en nuestra línea en $t1.",
+  "key": "FOB",
+  "prefix": "",
+  "contains": "A FOB is going up on our line in "
+ },
+ {
+  "regex": "^-(\\d[\\d.,]*) SUPPLY  ·  (.+?) TAKEN IN AT THEIR BASE$",
+  "replace": "-$1 SUMINISTROS  ·  $t2 INTERNADOS EN SU BASE",
+  "key": "TAKEN",
+  "prefix": "",
+  "contains": " TAKEN IN AT THEIR BASE"
+ },
+ {
+  "regex": "^Could not connect over Steam \\((.+?)\\)\\.$",
+  "replace": "No se pudo conectar por Steam ($t1).",
+  "key": "connect",
+  "prefix": "",
+  "contains": "Could not connect over Steam ("
+ },
+ {
+  "regex": "^(.+?) pieces out of the sun's shadow$",
+  "replace": "$t1 piezas fuera de la sombra del sol",
+  "key": "shadow",
+  "prefix": "",
+  "contains": " pieces out of the sun's shadow"
+ },
+ {
+  "regex": "^too short to be a replay \\((\\d[\\d.,]*) bytes\\)$",
+  "replace": "demasiado corta para ser una repetición ($1 bytes)",
+  "key": "bytes",
+  "prefix": "",
+  "contains": "too short to be a replay ("
+ },
+ {
+  "regex": "^Air strike on (.+?): bombs on target(.+?)\\.$",
+  "replace": "Ataque aéreo sobre $t1: bombas en el objetivo$t2.",
+  "key": "bombs",
+  "prefix": "",
+  "contains": ": bombs on target"
+ },
+ {
+  "regex": "^(.+?) is being laid: open in (\\d[\\d.,]*) minutes\\.$",
+  "replace": "Se construye $t1: abre en $2 minutos.",
+  "key": "laid",
+  "prefix": "",
+  "contains": " is being laid: open in "
+ },
+ {
+  "regex": "^(.+?): going to recover a wrecked (.+?) at (.+?)\\.$",
+  "replace": "$t1: va a recuperar un $t2 destruido en $t3.",
+  "key": "recover",
+  "prefix": "",
+  "contains": ": going to recover a wrecked "
+ },
+ {
+  "regex": "^(.+?) is ours: every point of it held\\.$",
+  "replace": "$t1 es nuestro: controlamos todos sus puntos.",
+  "key": "point",
+  "prefix": "",
+  "contains": " is ours: every point of it held."
+ },
+ {
+  "regex": "^(.+?) is in reserve at the railhead\\.$",
+  "replace": "$t1 está en reserva en la terminal.",
+  "key": "reserve",
+  "prefix": "",
+  "contains": " is in reserve at the railhead."
+ },
+ {
+  "regex": "^switched off in PERFORMANCE   (.+?)$",
+  "replace": "desactivado en RENDIMIENTO   $t1",
+  "key": "switched",
+  "prefix": "",
+  "contains": "switched off in PERFORMANCE   "
+ },
+ {
+  "regex": "^(.+?): taking losses, falling back\\.$",
+  "replace": "$t1: sufre bajas y se repliega.",
+  "key": "taking",
+  "prefix": "",
+  "contains": ": taking losses, falling back."
+ },
+ {
+  "regex": "^The (.+?) line at (.+?): (.+?), dug in the battle\\.$",
+  "replace": "La línea $t1 en $t2: $t3, cavada en la batalla.",
+  "key": "dug",
+  "prefix": "",
+  "contains": ", dug in the battle."
+ },
+ {
+  "regex": "^Steam could not open a lobby \\((\\d[\\d.,]*)\\)\\.$",
+  "replace": "Steam no pudo abrir una sala ($1).",
+  "key": "lobby",
+  "prefix": "",
+  "contains": "Steam could not open a lobby ("
+ },
+ {
+  "regex": "^The enemy has emptied the (.+?) at (.+?)\\.$",
+  "replace": "El enemigo ha vaciado $t1 en $t2.",
+  "key": "emptied",
+  "prefix": "",
+  "contains": "The enemy has emptied the "
+ },
+ {
+  "regex": "^Supply drop secured\\. \\+(.+?) supply\\.$",
+  "replace": "Lanzamiento de suministros asegurado. +$t1 suministros.",
+  "key": "secured",
+  "prefix": "",
+  "contains": "Supply drop secured. +"
+ },
+ {
+  "regex": "^GOING TO (.+?) FOR ANOTHER BRIDGE$",
+  "replace": "VA A $t1 A POR OTRO PUENTE",
+  "key": "BRIDGE",
+  "prefix": "",
+  "contains": " FOR ANOTHER BRIDGE"
+ },
+ {
+  "regex": "^PEN LOST WITH THE BASE  ·  (.+?) FREE$",
+  "replace": "RECINTO PERDIDO CON LA BASE  ·  $t1 LIBRES",
+  "key": "FREE",
+  "prefix": "",
+  "contains": "PEN LOST WITH THE BASE  ·  "
+ },
+ {
+  "regex": "^SENDING TO DEFILADE CLIPS  ·  (\\d[\\d.,]*)%$",
+  "replace": "ENVIANDO A DEFILADE CLIPS  ·  $1%",
+  "key": "SENDING",
+  "prefix": "",
+  "contains": "SENDING TO DEFILADE CLIPS  ·  "
+ },
+ {
+  "regex": "^THE CLIP COULD NOT BE SAVED  ·  (.+?)$",
+  "replace": "NO SE PUDO GUARDAR EL CLIP  ·  $t1",
+  "key": "CLIP",
+  "prefix": "",
+  "contains": "THE CLIP COULD NOT BE SAVED  ·  "
+ },
+ {
+  "regex": "^Connected to (.+?)\\. Saying hello \\.\\.\\.$",
+  "replace": "Conectado con $t1. Saludando ...",
+  "key": "Connected",
+  "prefix": "",
+  "contains": ". Saying hello ..."
+ },
+ {
+  "regex": "^the 3D picture (\\d[\\d.,]*) x (\\d[\\d.,]*), enlarged by (.+?)$",
+  "replace": "la imagen 3D $1 x $2, ampliada con $t3",
+  "key": "enlarged",
+  "prefix": "",
+  "contains": "the 3D picture "
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) of their wounded sent back$",
+  "replace": "$1 de sus heridos devueltos",
+  "key": "sent",
+  "prefix": "",
+  "contains": " of their wounded sent back"
+ },
+ {
+  "regex": "^(.+?) is to go for their supply at (.+?)\\.$",
+  "replace": "$t1 debe ir a por sus suministros en $t2.",
+  "key": "go",
+  "prefix": "",
+  "contains": " is to go for their supply at "
+ },
+ {
+  "regex": "^(.+?) has broken: falling back to (.+?)\\.$",
+  "replace": "$t1 se ha roto: se repliega a $t2.",
+  "key": "broken",
+  "prefix": "",
+  "contains": " has broken: falling back to "
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) of ours freed on the road by (.+?)\\.$",
+  "replace": "$1 de los nuestros liberados en la carretera por $t2.",
+  "key": "freed",
+  "prefix": "",
+  "contains": " of ours freed on the road by "
+ },
+ {
+  "regex": "^(.+?): the raid at (.+?) came to nothing\\.$",
+  "replace": "$t1: la incursión en $t2 no ha dado resultado.",
+  "key": "came",
+  "prefix": "",
+  "contains": " came to nothing."
+ },
+ {
+  "regex": "^The bridge at (.+?) is open again\\.$",
+  "replace": "El puente de $t1 vuelve a estar abierto.",
+  "key": "bridge",
+  "prefix": "",
+  "contains": " is open again."
+ },
+ {
+  "regex": "^(.+?) has come up to the railhead\\.$",
+  "replace": "$t1 ha llegado a la terminal.",
+  "key": "railhead",
+  "prefix": "",
+  "contains": " has come up to the railhead."
+ },
+ {
+  "regex": "^UH-60: lifting (.+?) up to the line at (.+?)\\.$",
+  "replace": "UH-60: lleva a $t1 hasta la línea en $t2.",
+  "key": "UH",
+  "prefix": "",
+  "contains": " up to the line at "
+ },
+ {
+  "regex": "^(.+?) waiting at the supply road\\.$",
+  "replace": "$t1 espera en la carretera de suministros.",
+  "key": "waiting",
+  "prefix": "",
+  "contains": " waiting at the supply road."
+ },
+ {
+  "regex": "^(.+?) is ours: our FOB stands in it\\.$",
+  "replace": "$t1 es nuestro: tenemos una FOB dentro.",
+  "key": "stands",
+  "prefix": "",
+  "contains": " is ours: our FOB stands in it."
+ },
+ {
+  "regex": "^vehicles knocked out  (\\d[\\d.,]*)   lost  (\\d[\\d.,]*)$",
+  "replace": "vehículos destruidos  $1   perdidos  $2",
+  "key": "knocked",
+  "prefix": "",
+  "contains": "vehicles knocked out  "
+ },
+ {
+  "regex": "^(.+?)(.*?)   ·   (.+?) (\\d[\\d.,]*) men, (\\d[\\d.,]*) vehicles   ·   (.+?) (\\d[\\d.,]*) men, (\\d[\\d.,]*) vehicles$",
+  "replace": "$t1$t2   ·   $t3 $4 hombres, $5 vehículos   ·   $t6 $7 hombres, $8 vehículos",
+  "key": "vehicles",
+  "prefix": "",
+  "contains": " vehicles   ·   "
+ },
+ {
+  "regex": "^(.+?) is spent: nobody left of it\\.$",
+  "replace": "$t1 ha dejado de existir: no queda nadie.",
+  "key": "spent",
+  "prefix": "",
+  "contains": " is spent: nobody left of it."
+ },
+ {
+  "regex": "^The match is on (.+?)'s computer\\.$",
+  "replace": "La partida está en el ordenador de $t1.",
+  "key": "computer",
+  "prefix": "",
+  "contains": "The match is on "
+ },
+ {
+  "regex": "^The map is up on (.+?)'s computer\\.$",
+  "replace": "El mapa está listo en el ordenador de $t1.",
+  "key": "computer",
+  "prefix": "",
+  "contains": "The map is up on "
+ },
+ {
+  "regex": "^Hosting\\. (\\d[\\d.,]*) player\\(s\\) with you\\. (.+?)$",
+  "replace": "Partida creada. $1 jugador(es) contigo. $t2",
+  "key": "Hosting",
+  "prefix": "",
+  "contains": " player(s) with you. "
+ },
+ {
+  "regex": "^Copied (.+?)\\. Send it to the host\\.$",
+  "replace": "Copiado $t1. Envíaselo al anfitrión.",
+  "key": "Copied",
+  "prefix": "",
+  "contains": ". Send it to the host."
+ },
+ {
+  "regex": "^The match could not start: (.+?)$",
+  "replace": "No se pudo empezar la partida: $t1",
+  "key": "could",
+  "prefix": "",
+  "contains": "The match could not start: "
+ },
+ {
+  "regex": "^(.+?) goes over to the attack at (.+?)(, objective .+|)\\.$",
+  "replace": "$t1 pasa al ataque en $t2$t3.",
+  "key": "attack",
+  "prefix": "",
+  "contains": " goes over to the attack at "
+ },
+ {
+  "regex": "^(.+?) is ours, with what was in it\\.$",
+  "replace": "$t1 es nuestro, con todo lo que había dentro.",
+  "key": "what",
+  "prefix": "",
+  "contains": " is ours, with what was in it."
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) of ours freed when (.+?) gave up\\.$",
+  "replace": "$1 de los nuestros liberados al rendirse $t2.",
+  "key": "gave",
+  "prefix": "",
+  "contains": " of ours freed when "
+ },
+ {
+  "regex": "^(.+?): the raid on (.+?) was beaten off\\.$",
+  "replace": "$t1: la incursión en $t2 fue rechazada.",
+  "key": "beaten",
+  "prefix": "",
+  "contains": " was beaten off."
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) of our men were taken from (.+?)\\.$",
+  "replace": "$1 de nuestros hombres capturados en $t2.",
+  "key": "were",
+  "prefix": "",
+  "contains": " of our men were taken from "
+ },
+ {
+  "regex": "^(.+?): the attack was beaten off\\.$",
+  "replace": "$t1: el ataque ha sido rechazado.",
+  "key": "beaten",
+  "prefix": "",
+  "contains": ": the attack was beaten off."
+ },
+ {
+  "regex": "^YOUR ARMY   ·   (\\d[\\d.,]*) of (\\d[\\d.,]*) men   ·   (.+?) of (.+?) supply(.+?)$",
+  "replace": "TU EJÉRCITO   ·   $1 de $2 hombres   ·   $t3 de $t4 suministros$t5",
+  "key": "ARMY",
+  "prefix": "",
+  "contains": "YOUR ARMY   ·   "
+ },
+ {
+  "regex": "^RE-ARM WAITING FOR (\\d[\\d.,]*) SUPPLY$",
+  "replace": "REARME A LA ESPERA DE $1 SUMINISTROS",
+  "key": "ARM",
+  "prefix": "",
+  "contains": "RE-ARM WAITING FOR "
+ },
+ {
+  "regex": "^(.+?): attacking at (.+?) with (\\d[\\d.,]*) units\\.$",
+  "replace": "$t1: ataca en $t2 con $3 unidades.",
+  "key": "attacking",
+  "prefix": "",
+  "contains": ": attacking at "
+ },
+ {
+  "regex": "^They are laying a bridge (.+?)$",
+  "replace": "Están tendiendo un puente $t1",
+  "key": "laying",
+  "prefix": "",
+  "contains": "They are laying a bridge "
+ },
+ {
+  "regex": "^They are laying a bridge (.+?)\\.$",
+  "replace": "Están tendiendo un puente $t1.",
+  "key": "laying",
+  "prefix": "",
+  "contains": "They are laying a bridge "
+ },
+ {
+  "regex": "^(.+?) CUT LOOSE FROM THEIR PEN$",
+  "replace": "$t1 LIBERADOS DE SU RECINTO",
+  "key": "LOOSE",
+  "prefix": "",
+  "contains": " CUT LOOSE FROM THEIR PEN"
+ },
+ {
+  "regex": "^(.+?) of (.+?) far men's surfaces cut$",
+  "replace": "$t1 de $t2 superficies de hombres lejanos recortadas",
+  "key": "surfaces",
+  "prefix": "",
+  "contains": " far men's surfaces cut"
+ },
+ {
+  "regex": "^We have the (.+?) at (.+?): (.+?) brought in\\.$",
+  "replace": "Tenemos $t1 en $t2: obtenemos $t3.",
+  "key": "brought",
+  "prefix": "",
+  "contains": "We have the "
+ },
+ {
+  "regex": "^The ammo dump at (.+?) is empty\\.$",
+  "replace": "El depósito de munición de $t1 está vacío.",
+  "key": "dump",
+  "prefix": "",
+  "contains": "The ammo dump at "
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) of our wounded home free$",
+  "replace": "$1 de nuestros heridos en casa, sin nada a cambio",
+  "key": "free",
+  "prefix": "",
+  "contains": " of our wounded home free"
+ },
+ {
+  "regex": "^(.+?): (.+?) is ours\\. Objective taken\\.$",
+  "replace": "$t1: $t2 es nuestro. Objetivo tomado.",
+  "key": "Objective",
+  "prefix": "",
+  "contains": " is ours. Objective taken."
+ },
+ {
+  "regex": "^The road to (.+?) is open again\\.$",
+  "replace": "La carretera a $t1 vuelve a estar abierta.",
+  "key": "again",
+  "prefix": "",
+  "contains": " is open again."
+ },
+ {
+  "regex": "^Enemy (.+?) gave up to us, (\\d[\\d.,]*) taken\\.$",
+  "replace": "La unidad enemiga $t1 se nos ha rendido, $2 prisioneros.",
+  "key": "Enemy",
+  "prefix": "",
+  "contains": " gave up to us, "
+ },
+ {
+  "regex": "^(.+?) raided (.+?) -- (\\d[\\d.,]*) of ours cut loose\\.$",
+  "replace": "$t1 asaltó $t2: $3 de los nuestros liberados.",
+  "key": "raided",
+  "prefix": "",
+  "contains": " of ours cut loose."
+ },
+ {
+  "regex": "^(.+?) is broken and will not go$",
+  "replace": "$t1 está roto y no irá",
+  "key": "will",
+  "prefix": "",
+  "contains": " is broken and will not go"
+ },
+ {
+  "regex": "^TOO FAR FROM THE (.+?)  (\\d[\\d.,]*) M, (\\d[\\d.,]*) AT MOST$",
+  "replace": "DEMASIADO LEJOS DE $t1  $2 M, MÁXIMO $3",
+  "key": "TOO",
+  "prefix": "",
+  "contains": "TOO FAR FROM THE "
+ },
+ {
+  "regex": "^THAT FOB FEEDS (\\d[\\d.,]*) OUTPOSTS$",
+  "replace": "ESA FOB YA ABASTECE $1 PUESTOS",
+  "key": "OUTPOSTS",
+  "prefix": "",
+  "contains": "THAT FOB FEEDS "
+ },
+ {
+  "regex": "^squad (\\d[\\d.,]*) needs at least (\\d[\\d.,]*) men$",
+  "replace": "el pelotón $1 necesita al menos $2 hombres",
+  "key": "least",
+  "prefix": "",
+  "contains": " needs at least "
+ },
+ {
+  "regex": "^(.+?) is in the match with you\\.$",
+  "replace": "$t1 está en la partida contigo.",
+  "key": "you",
+  "prefix": "",
+  "contains": " is in the match with you."
+ },
+ {
+  "regex": "^The war begins; (\\d[\\d.,]*) of (\\d[\\d.,]*) are in\\.$",
+  "replace": "Comienza la guerra; han entrado $1 de $2.",
+  "key": "begins",
+  "prefix": "",
+  "contains": "The war begins; "
+ },
+ {
+  "regex": "^Waiting for (.+?) to be ready\\.$",
+  "replace": "Esperando a que $t1 esté listo.",
+  "key": "Waiting",
+  "prefix": "",
+  "contains": " to be ready."
+ },
+ {
+  "regex": "^(.+?) keeps a steady front at (.+?)\\.$",
+  "replace": "$t1 mantiene un frente estable en $t2.",
+  "key": "steady",
+  "prefix": "",
+  "contains": " keeps a steady front at "
+ },
+ {
+  "regex": "^(.+?): lifting off, going in at (.+?)\\.$",
+  "replace": "$t1: despega y entra en $t2.",
+  "key": "lifting",
+  "prefix": "",
+  "contains": ": lifting off, going in at "
+ },
+ {
+  "regex": "^A raid on (.+?) was beaten off\\.$",
+  "replace": "Se ha rechazado una incursión en $t1.",
+  "key": "beaten",
+  "prefix": "",
+  "contains": " was beaten off."
+ },
+ {
+  "regex": "^none of ours are held at (.+?)$",
+  "replace": "no hay ninguno de los nuestros retenido en $t1",
+  "key": "none",
+  "prefix": "",
+  "contains": "none of ours are held at "
+ },
+ {
+  "regex": "^Units trained now go to (.+?)\\.$",
+  "replace": "Las unidades entrenadas van ahora a $t1.",
+  "key": "trained",
+  "prefix": "",
+  "contains": "Units trained now go to "
+ },
+ {
+  "regex": "^(.+?) has fallen to the enemy\\.$",
+  "replace": "$t1 ha caído en manos del enemigo.",
+  "key": "fallen",
+  "prefix": "",
+  "contains": " has fallen to the enemy."
+ },
+ {
+  "regex": "^What the (.+?) costs to build\\.$",
+  "replace": "Lo que cuesta construir: $t1.",
+  "key": "costs",
+  "prefix": "",
+  "contains": " costs to build."
+ },
+ {
+  "regex": "^(.+?) beside the first, round (.+?)\\.$",
+  "replace": "$t1 junto al primero, ronda $t2.",
+  "key": "beside",
+  "prefix": "",
+  "contains": " beside the first, round "
+ },
+ {
+  "regex": "^cpu  process (\\d[\\d.,]*)  physics (\\d[\\d.,]*) ms$",
+  "replace": "cpu  proceso $1  física $2 ms",
+  "key": "physics",
+  "prefix": "",
+  "contains": "cpu  process "
+ },
+ {
+  "regex": "^NO BRIDGE, ANOTHER IS (\\d[\\d.,]*) AT (.+?)$",
+  "replace": "SIN PUENTE, OTRO CUESTA $1 EN $t2",
+  "key": "BRIDGE",
+  "prefix": "",
+  "contains": "NO BRIDGE, ANOTHER IS "
+ },
+ {
+  "regex": "^(.+?) FREED WITH THEIR BASE$",
+  "replace": "$t1 LIBERADOS CON SU BASE",
+  "key": "FREED",
+  "prefix": "",
+  "contains": " FREED WITH THEIR BASE"
+ },
+ {
+  "regex": "^(.+?) LET GO  ·  NOBODY ON GUARD$",
+  "replace": "$t1 SUELTOS  ·  NADIE VIGILABA",
+  "key": "GUARD",
+  "prefix": "",
+  "contains": " LET GO  ·  NOBODY ON GUARD"
+ },
+ {
+  "regex": "^(.+?) TAKEN IN AT THEIR BASE$",
+  "replace": "$t1 INTERNADOS EN SU BASE",
+  "key": "TAKEN",
+  "prefix": "",
+  "contains": " TAKEN IN AT THEIR BASE"
+ },
+ {
+  "regex": "^CO-OP\\. Hosting, (\\d[\\d.,]*) with you\\.$",
+  "replace": "COOPERATIVO. Eres el anfitrión, $1 contigo.",
+  "key": "Hosting",
+  "prefix": "",
+  "contains": "CO-OP. Hosting, "
+ },
+ {
+  "regex": "^Looking for a (.+?) on Steam \\.\\.\\.$",
+  "replace": "Buscando una partida $t1 en Steam ...",
+  "key": "Looking",
+  "prefix": "",
+  "contains": "Looking for a "
+ },
+ {
+  "regex": "^(.+?) is to hold at (.+?) and dig in\\.$",
+  "replace": "$t1 debe resistir en $t2 y atrincherarse.",
+  "key": "dig",
+  "prefix": "",
+  "contains": " is to hold at "
+ },
+ {
+  "regex": "^(.+?): stores on their way up\\.$",
+  "replace": "$t1: suministros en camino.",
+  "key": "stores",
+  "prefix": "",
+  "contains": ": stores on their way up."
+ },
+ {
+  "regex": "^(.+?): overrun, falling back\\.$",
+  "replace": "$t1: desbordado, se repliega.",
+  "key": "overrun",
+  "prefix": "",
+  "contains": ": overrun, falling back."
+ },
+ {
+  "regex": "^The weather: (.+?) coming in\\.$",
+  "replace": "El tiempo: se acerca $t1.",
+  "key": "weather",
+  "prefix": "",
+  "contains": "The weather: "
+ },
+ {
+  "regex": "^(.+?) is in reserve at the HQ\\.$",
+  "replace": "$t1 está en reserva en el CG.",
+  "key": "reserve",
+  "prefix": "",
+  "contains": " is in reserve at the HQ."
+ },
+ {
+  "regex": "^OUR PEN RAIDED  ·  (.+?) FREED$",
+  "replace": "ASALTAN NUESTRO RECINTO  ·  $t1 LIBERADOS",
+  "key": "RAIDED",
+  "prefix": "",
+  "contains": "OUR PEN RAIDED  ·  "
+ },
+ {
+  "regex": "^The clip wall said no \\((\\d[\\d.,]*)\\)\\.$",
+  "replace": "El muro de clips lo ha rechazado ($1).",
+  "key": "said",
+  "prefix": "",
+  "contains": "The clip wall said no ("
+ },
+ {
+  "regex": "^(.+?) forfeited the match$",
+  "replace": "$t1 ha abandonado la partida",
+  "key": "forfeited",
+  "prefix": "",
+  "contains": " forfeited the match"
+ },
+ {
+  "regex": "^Could not connect to (.+?)$",
+  "replace": "No se pudo conectar con $t1",
+  "key": "connect",
+  "prefix": "",
+  "contains": "Could not connect to "
+ },
+ {
+  "regex": "^(.+?) is starting it again$",
+  "replace": "$t1 la reanuda",
+  "key": "starting",
+  "prefix": "",
+  "contains": " is starting it again"
+ },
+ {
+  "regex": "^, (\\d[\\d.,]*) of theirs under them$",
+  "replace": ", $1 enemigos debajo",
+  "key": "under",
+  "prefix": "",
+  "contains": " of theirs under them"
+ },
+ {
+  "regex": "^the army is at its cap: (\\d[\\d.,]*)$",
+  "replace": "el ejército está al límite: $1",
+  "key": "army",
+  "prefix": "",
+  "contains": "the army is at its cap: "
+ },
+ {
+  "regex": "^The bridge at (.+?) is down\\.$",
+  "replace": "El puente de $t1 ha caído.",
+  "key": "bridge",
+  "prefix": "",
+  "contains": "The bridge at "
+ },
+ {
+  "regex": "^(.+?) is at the supply road: (.+?)\\.$",
+  "replace": "$t1 está en la carretera de suministros: $t2.",
+  "key": "supply",
+  "prefix": "",
+  "contains": " is at the supply road: "
+ },
+ {
+  "regex": "^An assault on (.+?): (\\d[\\d.,]*) units, (.+?)\\.$",
+  "replace": "Un asalto a $t1: $2 unidades, $t3.",
+  "key": "assault",
+  "prefix": "",
+  "contains": "An assault on "
+ },
+ {
+  "regex": "^-(\\d[\\d.,]*) SUPPLY  ·  (.+?) IN THEIR PEN$",
+  "replace": "-$1 SUMINISTROS  ·  $t2 EN SU RECINTO",
+  "key": "PEN",
+  "prefix": "",
+  "contains": " IN THEIR PEN"
+ },
+ {
+  "regex": "^No answer from (.+?) yet \\((\\d[\\d.,]*) s\\)\\.$",
+  "replace": "Aún no hay respuesta de $t1 ($2 s).",
+  "key": "No",
+  "prefix": "",
+  "contains": "No answer from "
+ },
+ {
+  "regex": "^(.+?) left\\. Still hosting\\. (.+?)$",
+  "replace": "$t1 ha salido. La partida sigue abierta. $t2",
+  "key": "Still",
+  "prefix": "",
+  "contains": " left. Still hosting. "
+ },
+ {
+  "regex": "^a replay of version (\\d[\\d.,]*)$",
+  "replace": "una repetición de la versión $1",
+  "key": "replay",
+  "prefix": "",
+  "contains": "a replay of version "
+ },
+ {
+  "regex": "^We have taken their (.+?)\\.$",
+  "replace": "Hemos tomado su $t1.",
+  "key": "We",
+  "prefix": "",
+  "contains": "We have taken their "
+ },
+ {
+  "regex": "^(.+?): target out of range\\.$",
+  "replace": "$t1: objetivo fuera de alcance.",
+  "key": "range",
+  "prefix": "",
+  "contains": ": target out of range."
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) of theirs sent back$",
+  "replace": "$1 de los suyos devueltos",
+  "key": "sent",
+  "prefix": "",
+  "contains": " of theirs sent back"
+ },
+ {
+  "regex": "^Freed on the road by (.+?)$",
+  "replace": "Liberado en la carretera por $t1",
+  "key": "Freed",
+  "prefix": "",
+  "contains": "Freed on the road by "
+ },
+ {
+  "regex": "^Freed in a raid on (.+?) by (.+?)$",
+  "replace": "Liberado en una incursión en $t1 por $t2",
+  "key": "Freed",
+  "prefix": "",
+  "contains": "Freed in a raid on "
+ },
+ {
+  "regex": "^(.+?) has come up to the HQ\\.$",
+  "replace": "$t1 ha llegado al CG.",
+  "key": "come",
+  "prefix": "",
+  "contains": " has come up to the HQ."
+ },
+ {
+  "regex": "^\\+(\\d[\\d.,]*) SUPPLY  ·  A MAN TURNED$",
+  "replace": "+$1 SUMINISTROS  ·  UN HOMBRE CAMBIA DE BANDO",
+  "key": "TURNED",
+  "prefix": "",
+  "contains": " SUPPLY  ·  A MAN TURNED"
+ },
+ {
+  "regex": "^(.+?): cannot go forward, $",
+  "replace": "$t1: no puede avanzar, ",
+  "key": "forward",
+  "prefix": "",
+  "contains": ": cannot go forward, "
+ },
+ {
+  "regex": "^The (.+?) line at (.+?) is lost\\.$",
+  "replace": "Se ha perdido la línea $t1 en $t2.",
+  "key": "lost",
+  "prefix": "",
+  "contains": " line at "
+ },
+ {
+  "regex": "^(.+?) is loading the map \\.\\.\\.$",
+  "replace": "$t1 está cargando el mapa ...",
+  "key": "loading",
+  "prefix": "",
+  "contains": " is loading the map ..."
+ },
+ {
+  "regex": "^not enough supply \\((\\d[\\d.,]*)\\)$",
+  "replace": "suministros insuficientes ($1)",
+  "key": "enough",
+  "prefix": "",
+  "contains": "not enough supply ("
+ },
+ {
+  "regex": "^We have lost the (.+?) at (.+?)\\.$",
+  "replace": "Hemos perdido $t1 en $t2.",
+  "key": "We",
+  "prefix": "",
+  "contains": "We have lost the "
+ },
+ {
+  "regex": "^(.+?) has run out of fuel\\.$",
+  "replace": "$t1 se ha quedado sin combustible.",
+  "key": "fuel",
+  "prefix": "",
+  "contains": " has run out of fuel."
+ },
+ {
+  "regex": "^(.+?): the way back is cut\\.$",
+  "replace": "$t1: el camino de vuelta está cortado.",
+  "key": "way",
+  "prefix": "",
+  "contains": ": the way back is cut."
+ },
+ {
+  "regex": "^Freed when (.+?) gave up$",
+  "replace": "Liberado al rendirse $t1",
+  "key": "gave",
+  "prefix": "",
+  "contains": "Freed when "
+ },
+ {
+  "regex": "^(.+?): the pen at (.+?) is empty\\.$",
+  "replace": "$t1: el recinto de $t2 está vacío.",
+  "key": "pen",
+  "prefix": "",
+  "contains": ": the pen at "
+ },
+ {
+  "regex": "^no one carries out '(.+?)'$",
+  "replace": "nadie ejecuta '$t1'",
+  "key": "carries",
+  "prefix": "",
+  "contains": "no one carries out '"
+ },
+ {
+  "regex": "^A FOB is going up in (.+?)\\.$",
+  "replace": "Se construye una FOB en $t1.",
+  "key": "FOB",
+  "prefix": "",
+  "contains": "A FOB is going up in "
+ },
+ {
+  "regex": "^(.+?) WAS TURNED BY THEM$",
+  "replace": "SE HAN LLEVADO A $t1 A SU BANDO",
+  "key": "TURNED",
+  "prefix": "",
+  "contains": " WAS TURNED BY THEM"
+ },
+ {
+  "regex": "^(.+?) ended the battle$",
+  "replace": "$t1 ha terminado la batalla",
+  "key": "ended",
+  "prefix": "",
+  "contains": " ended the battle"
+ },
+ {
+  "regex": "^(.+?) paused the match$",
+  "replace": "$t1 ha pausado la partida",
+  "key": "paused",
+  "prefix": "",
+  "contains": " paused the match"
+ },
+ {
+  "regex": "^Timed in (\\d[\\d.,]*) s at zoom (\\d[\\d.,]*)\\.$",
+  "replace": "Medido en $1 s con zoom $2.",
+  "key": "Timed",
+  "prefix": "",
+  "contains": " s at zoom "
+ },
+ {
+  "regex": "^The (.+?) at (.+?) has gone up\\.$",
+  "replace": "$t1 en $t2 ha volado por los aires.",
+  "key": "gone",
+  "prefix": "",
+  "contains": " has gone up."
+ },
+ {
+  "regex": "^(.+?) has been overrun\\.$",
+  "replace": "$t1 ha sido invadido.",
+  "key": "overrun",
+  "prefix": "",
+  "contains": " has been overrun."
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) freed on the road$",
+  "replace": "$1 liberados en la carretera",
+  "key": "freed",
+  "prefix": "",
+  "contains": " freed on the road"
+ },
+ {
+  "regex": "^The season turns: (.+?)\\.$",
+  "replace": "Cambia la estación: $t1.",
+  "key": "season",
+  "prefix": "",
+  "contains": "The season turns: "
+ },
+ {
+  "regex": "^their guns, (\\d[\\d.,]*) crews$",
+  "replace": "sus cañones, $1 dotaciones",
+  "key": "crews",
+  "prefix": "",
+  "contains": "their guns, "
+ },
+ {
+  "regex": "^(.+?) IS YOURS  ·  (.+?) OPENS IN (.+?)$",
+  "replace": "$t1 ES TUYO  ·  $t2 SE ABRE EN $t3",
+  "key": "OPENS",
+  "prefix": "",
+  "contains": " IS YOURS  ·  "
+ },
+ {
+  "regex": "^(.+?) sends (.+?) across to (.+?)\\.$",
+  "replace": "$t1 envía a $t2 a $t3.",
+  "key": "sends",
+  "prefix": "",
+  "contains": " across to "
+ },
+ {
+  "regex": "^(.+?): sending (.+?) to take (.+?)\\.$",
+  "replace": "$t1: envía a $t2 a tomar $t3.",
+  "key": "sending",
+  "prefix": "",
+  "contains": ": sending "
+ },
+ {
+  "regex": "^(.+?): sending (.+?) to flag (.+?)\\.$",
+  "replace": "$t1: envía a $t2 a la bandera $t3.",
+  "key": "sending",
+  "prefix": "",
+  "contains": ": sending "
+ },
+ {
+  "regex": "^\\+(\\d[\\d.,]*) SUPPLY  ·  (.+?) TAKEN IN$",
+  "replace": "+$1 SUMINISTROS  ·  $t2 INTERNADOS",
+  "key": "TAKEN",
+  "prefix": "",
+  "contains": " SUPPLY  ·  "
+ },
+ {
+  "regex": "^Could not reach (.+?)\\.$",
+  "replace": "No se pudo conectar con $t1.",
+  "key": "reach",
+  "prefix": "",
+  "contains": "Could not reach "
+ },
+ {
+  "regex": "^Could not reach (.+?) \\((.+?)\\)$",
+  "replace": "No se pudo conectar con $t1 ($t2)",
+  "key": "reach",
+  "prefix": "",
+  "contains": "Could not reach "
+ },
+ {
+  "regex": "^could not write (.+?)$",
+  "replace": "no se pudo escribir $t1",
+  "key": "write",
+  "prefix": "",
+  "contains": "could not write "
+ },
+ {
+  "regex": "^grounded by the (.+?)$",
+  "replace": "en tierra por $t1",
+  "key": "grounded",
+  "prefix": "",
+  "contains": "grounded by the "
+ },
+ {
+  "regex": "^(.+?): lost the target\\.$",
+  "replace": "$t1: objetivo perdido.",
+  "key": "target",
+  "prefix": "",
+  "contains": ": lost the target."
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) of ours freed at (.+?)\\.$",
+  "replace": "$1 de los nuestros liberados en $t2.",
+  "key": "freed",
+  "prefix": "",
+  "contains": " of ours freed at "
+ },
+ {
+  "regex": "^, (\\d[\\d.,]*) of them wounded$",
+  "replace": ", $1 de ellos heridos",
+  "key": "wounded",
+  "prefix": "",
+  "contains": " of them wounded"
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) of ours freed by (.+?)\\.$",
+  "replace": "$1 de los nuestros liberados por $t2.",
+  "key": "freed",
+  "prefix": "",
+  "contains": " of ours freed by "
+ },
+ {
+  "regex": "^men killed  (\\d[\\d.,]*)   lost  (\\d[\\d.,]*)$",
+  "replace": "enemigos abatidos  $1   perdidos  $2",
+  "key": "killed",
+  "prefix": "",
+  "contains": "men killed  "
+ },
+ {
+  "regex": "^(.+?)   ·   (.+?), (.+?) and (.+?), three sides(.+?)(.*?)$",
+  "replace": "$t1   ·   $t2, $t3 y $t4, tres bandos$t5$t6",
+  "key": "three",
+  "prefix": "",
+  "contains": ", three sides"
+ },
+ {
+  "regex": "^zoom (\\d[\\d.,]*)   men (\\d[\\d.,]*) px tall$",
+  "replace": "zoom $1   hombres $2 px de alto",
+  "key": "tall",
+  "prefix": "",
+  "contains": " px tall"
+ },
+ {
+  "regex": "^Connecting to (.+?) \\.\\.\\.$",
+  "replace": "Conectando con $t1 ...",
+  "key": "Connecting",
+  "prefix": "",
+  "contains": "Connecting to "
+ },
+ {
+  "regex": "^(.+?) left the match$",
+  "replace": "$t1 ha salido de la partida",
+  "key": "left",
+  "prefix": "",
+  "contains": " left the match"
+ },
+ {
+  "regex": "^VERSUS\\. You are (.+?)\\.$",
+  "replace": "VERSUS. Eres $t1.",
+  "key": "VERSUS",
+  "prefix": "",
+  "contains": "VERSUS. You are "
+ },
+ {
+  "regex": "^(.+?) is coming soon\\.$",
+  "replace": "$t1 llegará pronto.",
+  "key": "soon",
+  "prefix": "",
+  "contains": " is coming soon."
+ },
+ {
+  "regex": "^(.+?) was (.+?) on the road\\.$",
+  "replace": "$t1: $t2 en la carretera.",
+  "key": "road",
+  "prefix": "",
+  "contains": " on the road."
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) litres of fuel$",
+  "replace": "$1 litros de combustible",
+  "key": "litres",
+  "prefix": "",
+  "contains": " litres of fuel"
+ },
+ {
+  "regex": "^(.+?) has been taken\\.$",
+  "replace": "$t1 ha sido tomado.",
+  "key": "been",
+  "prefix": "",
+  "contains": " has been taken."
+ },
+ {
+  "regex": "^(.+?) has rallied at (.+?)\\.$",
+  "replace": "$t1 se ha reagrupado en $t2.",
+  "key": "rallied",
+  "prefix": "",
+  "contains": " has rallied at "
+ },
+ {
+  "regex": "^The war is lost: (.+?)\\.$",
+  "replace": "Guerra perdida: $t1.",
+  "key": "war",
+  "prefix": "",
+  "contains": "The war is lost: "
+ },
+ {
+  "regex": "^no FOBs left \\((\\d[\\d.,]*) of (\\d[\\d.,]*)\\)$",
+  "replace": "no quedan FOB ($1 de $2)",
+  "key": "FOBs",
+  "prefix": "",
+  "contains": "no FOBs left ("
+ },
+ {
+  "regex": "^points held  (\\d[\\d.,]*) of (\\d[\\d.,]*)$",
+  "replace": "puntos controlados  $1 de $2",
+  "key": "points",
+  "prefix": "",
+  "contains": "points held  "
+ },
+ {
+  "regex": "^(.+?) WAS PUT DOWN BY (.+?)$",
+  "replace": "$t1: ABATIDO POR $t2",
+  "key": "WAS",
+  "prefix": "",
+  "contains": " WAS PUT DOWN BY "
+ },
+ {
+  "regex": "^\\+(\\d[\\d.,]*) SUPPLY  ·  A CRATE$",
+  "replace": "+$1 SUMINISTROS  ·  UNA CAJA",
+  "key": "CRATE",
+  "prefix": "",
+  "contains": " SUPPLY  ·  A CRATE"
+ },
+ {
+  "regex": "^render  cpu (\\d[\\d.,]*)  gpu (.+?)$",
+  "replace": "render  cpu $1  gpu $t2",
+  "key": "render",
+  "prefix": "",
+  "contains": "render  cpu "
+ },
+ {
+  "regex": "^CLIP NOT SENT  ·  (.+?)$",
+  "replace": "CLIP NO ENVIADO  ·  $t1",
+  "key": "SENT",
+  "prefix": "",
+  "contains": "CLIP NOT SENT  ·  "
+ },
+ {
+  "regex": "^Loading (.+?)'s map \\.\\.\\.$",
+  "replace": "Cargando el mapa de $t1 ...",
+  "key": "Loading",
+  "prefix": "",
+  "contains": "'s map ..."
+ },
+ {
+  "regex": "^The (.+?) at (.+?) is ours\\.$",
+  "replace": "$t1 en $t2 ya es nuestro.",
+  "key": "ours",
+  "prefix": "",
+  "contains": " is ours."
+ },
+ {
+  "regex": "^The war is won: (.+?)\\.$",
+  "replace": "Guerra ganada: $t1.",
+  "key": "won",
+  "prefix": "",
+  "contains": "The war is won: "
+ },
+ {
+  "regex": "^MEN/MIN  POINT (.+?)$",
+  "replace": "HOMBRES/MIN  PUNTO $t1",
+  "key": "MIN",
+  "prefix": "",
+  "contains": "MEN/MIN  POINT "
+ },
+ {
+  "regex": "^base limit (\\d[\\d.,]*) of (\\d[\\d.,]*)$",
+  "replace": "límite de bases: $1 de $2",
+  "key": "limit",
+  "prefix": "",
+  "contains": "base limit "
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) fps   frame (\\d[\\d.,]*) ms  \\(p95 (\\d[\\d.,]*)\\)$",
+  "replace": "$1 fps   fotograma $2 ms  (p95 $3)",
+  "key": "p",
+  "prefix": "",
+  "contains": " fps   frame "
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) of ours home$",
+  "replace": "$1 de los nuestros en casa",
+  "key": "home",
+  "prefix": "",
+  "contains": " of ours home"
+ },
+ {
+  "regex": "^(.+?), (.+?), is promoted (.+?)( for the breakthrough| for the attacks carried|)\\.$",
+  "replace": "$t1, $t2, asciende a $t3$t4.",
+  "key": "promoted",
+  "prefix": "",
+  "contains": ", is promoted "
+ },
+ {
+  "regex": "^(.+?) cannot raid$",
+  "replace": "$t1 no puede hacer incursiones",
+  "key": "cannot",
+  "prefix": "",
+  "contains": " cannot raid"
+ },
+ {
+  "regex": "^one of (\\d[\\d.,]*) built$",
+  "replace": "uno de $1 construidos",
+  "key": "built",
+  "prefix": "",
+  "contains": "one of "
+ },
+ {
+  "regex": "^YOUR (.+?) IS DOWN$",
+  "replace": "TU $t1 HA ATERRIZADO",
+  "key": "YOUR",
+  "prefix": "",
+  "contains": " IS DOWN"
+ },
+ {
+  "regex": "^EMPTY SEATS   ·   (.+?)$",
+  "replace": "PUESTOS LIBRES   ·   $t1",
+  "key": "EMPTY",
+  "prefix": "",
+  "contains": "EMPTY SEATS   ·   "
+ },
+ {
+  "regex": "^draws (\\d[\\d.,]*)   3D (\\d[\\d.,]*)x(\\d[\\d.,]*) of (\\d[\\d.,]*)x(\\d[\\d.,]*)$",
+  "replace": "dibujos $1   3D $2x$3 de $4x$5",
+  "key": "draws",
+  "prefix": "",
+  "contains": "draws "
+ },
+ {
+  "regex": "^MOVES BACK (\\d[\\d.,]*) M$",
+  "replace": "RETROCEDE $1 M",
+  "key": "MOVES",
+  "prefix": "",
+  "contains": "MOVES BACK "
+ },
+ {
+  "regex": "^ · SETTING UP (\\d[\\d.,]*)s$",
+  "replace": " · DESPLEGANDO $1s",
+  "key": "SETTING",
+  "prefix": "",
+  "contains": " · SETTING UP "
+ },
+ {
+  "regex": "^The (.+?) line at (.+?): (.+?) (.+?)\\.$",
+  "replace": "La línea $t1 en $t2: $t3 $t4.",
+  "key": "line",
+  "prefix": "",
+  "contains": " line at "
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) PRISONERS$",
+  "replace": "$1 PRISIONEROS",
+  "key": "PRISONERS",
+  "prefix": "",
+  "contains": " PRISONERS"
+ },
+ {
+  "regex": "^(.+?) in (.+?) batches$",
+  "replace": "$t1 en $t2 lotes",
+  "key": "batches",
+  "prefix": "",
+  "contains": " batches"
+ },
+ {
+  "regex": "^not enough (.+?)$",
+  "replace": "no hay suficientes $t1",
+  "key": "enough",
+  "prefix": "",
+  "contains": "not enough "
+ },
+ {
+  "regex": "^(.+?) taken down\\.$",
+  "replace": "$t1 desmontado.",
+  "key": "taken",
+  "prefix": "",
+  "contains": " taken down."
+ },
+ {
+  "regex": "^DEFENDED · (\\d[\\d.,]*) S$",
+  "replace": "DEFENDIDA · $1 S",
+  "key": "DEFENDED",
+  "prefix": "",
+  "contains": "DEFENDED · "
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) / SIDE · (\\d[\\d.,]*) TOTAL$",
+  "replace": "$1 / BANDO · $2 EN TOTAL",
+  "key": "TOTAL",
+  "prefix": "",
+  "contains": " / SIDE · "
+ },
+ {
+  "regex": "^(.+?) has failed$",
+  "replace": "$t1 ha fallado",
+  "key": "failed",
+  "prefix": "",
+  "contains": " has failed"
+ },
+ {
+  "regex": "^TO THE HQ IN (.+?)$",
+  "replace": "AL CG EN $t1",
+  "key": "HQ",
+  "prefix": "",
+  "contains": "TO THE HQ IN "
+ },
+ {
+  "regex": "^     (\\d[\\d.,]*) searching$",
+  "replace": "     $1 buscando",
+  "key": "searching",
+  "prefix": "",
+  "contains": " searching"
+ },
+ {
+  "regex": "^ · LAUNCH IN (\\d[\\d.,]*)s$",
+  "replace": " · LANZAMIENTO EN $1s",
+  "key": "LAUNCH",
+  "prefix": "",
+  "contains": " · LAUNCH IN "
+ },
+ {
+  "regex": "^behind us, (.+?)$",
+  "replace": "detrás de nosotros, $t1",
+  "key": "us",
+  "prefix": "",
+  "contains": "behind us, "
+ },
+ {
+  "regex": "^adding (.+?) of (.+?) (.+?)$",
+  "replace": "añadiendo $t1 de $t2 $t3",
+  "key": "adding",
+  "prefix": "",
+  "contains": "adding "
+ },
+ {
+  "regex": "^no file at (.+?)$",
+  "replace": "no hay ningún archivo en $t1",
+  "key": "file",
+  "prefix": "",
+  "contains": "no file at "
+ },
+ {
+  "regex": "^ARMY FULL (\\d[\\d.,]*)/(\\d[\\d.,]*)$",
+  "replace": "EJÉRCITO LLENO $1/$2",
+  "key": "ARMY",
+  "prefix": "",
+  "contains": "ARMY FULL "
+ },
+ {
+  "regex": "^(.+?) split off (.+?)\\.$",
+  "replace": "$t1 se separa de $t2.",
+  "key": "split",
+  "prefix": "",
+  "contains": " split off "
+ },
+ {
+  "regex": "^(.+?) is cut off\\.$",
+  "replace": "$t1 está aislado.",
+  "key": "cut",
+  "prefix": "",
+  "contains": " is cut off."
+ },
+ {
+  "regex": "^BUILDING  (\\d[\\d.,]*)%$",
+  "replace": "CONSTRUYENDO  $1%",
+  "key": "BUILDING",
+  "prefix": "",
+  "contains": "BUILDING  "
+ },
+ {
+  "regex": "^HELD FROM (\\d[\\d.,]*): (.+?)$",
+  "replace": "RETENIDO DESDE $1: $t2",
+  "key": "HELD",
+  "prefix": "",
+  "contains": "HELD FROM "
+ },
+ {
+  "regex": "^INCOMING   0:(\\d[\\d.,]*)$",
+  "replace": "EN CAMINO   0:$1",
+  "key": "INCOMING",
+  "prefix": "",
+  "contains": "INCOMING   0:"
+ },
+ {
+  "regex": "^Your game: (.+?)$",
+  "replace": "Tu partida: $t1",
+  "key": "Your",
+  "prefix": "",
+  "contains": "Your game: "
+ },
+ {
+  "regex": "^MOVES UP (\\d[\\d.,]*) M$",
+  "replace": "AVANZA $1 M",
+  "key": "MOVES",
+  "prefix": "",
+  "contains": "MOVES UP "
+ },
+ {
+  "regex": "^ · LOADING (\\d[\\d.,]*)s$",
+  "replace": " · CARGANDO $1s",
+  "key": "LOADING",
+  "prefix": "",
+  "contains": " · LOADING "
+ },
+ {
+  "regex": "^(.+?) and (\\d[\\d.,]*) more$",
+  "replace": "$t1 y $2 más",
+  "key": "more",
+  "prefix": "",
+  "contains": " and "
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) IN · (\\d[\\d.,]*) ON TOP$",
+  "replace": "$1 DENTRO · $2 ENCIMA",
+  "key": "TOP",
+  "prefix": "",
+  "contains": " ON TOP"
+ },
+ {
+  "regex": "^(.+?) TAKEN IN$",
+  "replace": "$t1 INTERNADOS",
+  "key": "TAKEN",
+  "prefix": "",
+  "contains": " TAKEN IN"
+ },
+ {
+  "regex": "^WITH THE (.+?)$",
+  "replace": "CON $t1",
+  "key": "WITH",
+  "prefix": "",
+  "contains": "WITH THE "
+ },
+ {
+  "regex": "^LOADING   (\\d[\\d.,]*):(\\d[\\d.,]*)$",
+  "replace": "CARGANDO   $1:$2",
+  "key": "LOADING",
+  "prefix": "",
+  "contains": "LOADING   "
+ },
+ {
+  "regex": "^, playing (.+?)$",
+  "replace": ", jugando con $t1",
+  "key": "playing",
+  "prefix": "",
+  "contains": ", playing "
+ },
+ {
+  "regex": "^KEYPAD (\\d[\\d.,]*)$",
+  "replace": "NUM $1",
+  "key": "KEYPAD",
+  "prefix": "",
+  "contains": "KEYPAD "
+ },
+ {
+  "regex": "^(.+?) gave up$",
+  "replace": "$t1 se ha rendido",
+  "key": "gave",
+  "prefix": "",
+  "contains": " gave up"
+ },
+ {
+  "regex": "^(.+?) TURNED (.+?)$",
+  "replace": "$t1 HA PASADO A SU BANDO A $t2",
+  "key": "TURNED",
+  "prefix": "",
+  "contains": " TURNED "
+ },
+ {
+  "regex": "^MOUSE (\\d[\\d.,]*)$",
+  "replace": "RATÓN $1",
+  "key": "MOUSE",
+  "prefix": "",
+  "contains": "MOUSE "
+ },
+ {
+  "regex": "^(.+?) broke$",
+  "replace": "$t1 se ha roto",
+  "key": "broke",
+  "prefix": "",
+  "contains": " broke"
+ },
+ {
+  "regex": "^ · LOAD (\\d[\\d.,]*)s$",
+  "replace": " · CARGA $1s",
+  "key": "LOAD",
+  "prefix": "",
+  "contains": " · LOAD "
+ },
+ {
+  "regex": "^TANK (\\d[\\d.,]*)$",
+  "replace": "TANQUE $1",
+  "key": "TANK",
+  "prefix": "",
+  "contains": "TANK "
+ },
+ {
+  "regex": "^  ·  TOWN \\+(\\d[\\d.,]*)%$",
+  "replace": "  ·  PUEBLO +$1%",
+  "key": "TOWN",
+  "prefix": "",
+  "contains": "  ·  TOWN +"
+ },
+ {
+  "regex": "^DOWN (.+?)$",
+  "replace": "POR $t1",
+  "key": "DOWN",
+  "prefix": "",
+  "contains": "DOWN "
+ },
+ {
+  "regex": "^(.+?) AND (.+?)$",
+  "replace": "$t1 Y $t2",
+  "key": "AND",
+  "prefix": "",
+  "contains": " AND "
+ },
+ {
+  "regex": "^(\\d[\\d.,]*) x (\\d[\\d.,]*) KM$",
+  "replace": "$1 x $2 KM",
+  "key": "KM",
+  "prefix": "",
+  "contains": " x "
+ },
+ {
+  "regex": "^OLDER (v?\\d.*)$",
+  "replace": "MÁS ANTIGUA $1",
+  "key": "OLDER",
+  "prefix": "",
+  "contains": "OLDER "
+ },
+ {
+  "regex": "^NEWER (v?\\d.*)$",
+  "replace": "MÁS NUEVA $1",
+  "key": "NEWER",
+  "prefix": "",
+  "contains": "NEWER "
+ },
+ {
+  "regex": "^ · ([\\d.,]+) planks$",
+  "replace": " · $1 tablones",
+  "key": "planks",
+  "prefix": "",
+  "contains": " planks"
+ },
+ {
+  "regex": "^MARKED  ·  (.+)$",
+  "replace": "MARCADO  ·  $t1",
+  "key": "MARKED",
+  "prefix": "",
+  "contains": "MARKED  ·  "
+ },
+ {
+  "regex": "^(.+?): out of (.+)\\.$",
+  "replace": "$t1: sin $t2.",
+  "key": "out",
+  "prefix": "",
+  "contains": ": out of "
+ },
+ {
+  "regex": "^(.+?) is up\\.$",
+  "replace": "$t1 está listo.",
+  "key": "up",
+  "prefix": "",
+  "contains": " is up."
+ },
+ {
+  "regex": "^ \\(was (.+)\\)$",
+  "replace": " (era $t1)",
+  "key": "was",
+  "prefix": "",
+  "contains": " (was "
+ },
+ {
+  "regex": "^ from (.+)$",
+  "replace": " desde $t1",
+  "key": "from",
+  "prefix": "",
+  "contains": " from "
+ },
+ {
+  "regex": "^(.+?): done\\.$",
+  "replace": "$t1: cumplido.",
+  "key": "done",
+  "prefix": "",
+  "contains": ": done."
+ },
+ {
+  "regex": "^(.+?): failed\\.$",
+  "replace": "$t1: fallido.",
+  "key": "failed",
+  "prefix": "",
+  "contains": ": failed."
+ },
+ {
+  "regex": "^(.+?) goes in\\.$",
+  "replace": "$t1 entra en acción.",
+  "key": "goes",
+  "prefix": "",
+  "contains": " goes in."
+ },
+ {
+  "regex": "^ of (\\d+)$",
+  "replace": " de $1",
+  "key": "of",
+  "prefix": "",
+  "contains": " of "
+ },
+ {
+  "regex": "^wave (\\d+) of (\\d+)$",
+  "replace": "oleada $1 de $2",
+  "key": "wave",
+  "prefix": "",
+  "contains": "wave "
+ },
+ {
+  "regex": "^wave (\\d+)$",
+  "replace": "oleada $1",
+  "key": "wave",
+  "prefix": "",
+  "contains": "wave "
+ },
+ {
+  "regex": "^, objective (.+)$",
+  "replace": ", objetivo $t1",
+  "key": "objective",
+  "prefix": "",
+  "contains": ", objective "
+ },
+ {
+  "regex": "^Air strike on (.+?): bombs on target\\.$",
+  "replace": "Ataque aéreo sobre $t1: bombas en el objetivo.",
+  "key": "bombs",
+  "prefix": "",
+  "contains": "bombs on target"
+ },
+ {
+  "regex": "^~(\\d+) SUPPLY  ·  ([\\d.]+) MEN A MINUTE HERE  ·  (\\d+)% FORWARD$",
+  "replace": "~$1 SUMINISTROS  ·  $2 HOMBRES POR MINUTO AQUÍ  ·  $3% AVANCE",
+  "key": "FORWARD",
+  "prefix": "",
+  "contains": "MEN A MINUTE HERE"
+ },
+ {
+  "regex": "^AIRFIELD  AIR (\\d+)%$",
+  "replace": "AERÓDROMO  AIRE $1%",
+  "key": "AIRFIELD",
+  "prefix": "",
+  "contains": "  AIR "
+ },
+ {
+  "regex": "^STRIP  AIR (\\d+)%$",
+  "replace": "PISTA  AIRE $1%",
+  "key": "STRIP",
+  "prefix": "",
+  "contains": "  AIR "
  }
 ]
