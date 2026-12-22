@@ -15,6 +15,8 @@ Los dos primeros son automáticos; el tercero lo hace una persona en el juego.
 `check-scripts.js` necesita Godot 4.7.1 en `.tools/godot/` (fuera de git).
 Se descarga de https://github.com/godotengine/godot/releases/tag/4.7.1-stable (`Godot_v4.7.1-stable_win64.exe.zip`) y se verifica con su `SHA512-SUMS.txt`.
 
+`node tools/compare-translator.js` se ejecuta a mano cuando cambia `translator.gd`: compara sus traducciones con las de la versión guardada en git.
+
 ## 2. Instalación de prueba
 
 ```
@@ -34,12 +36,12 @@ Con F2 activado, se recorren estas pantallas y se manda una captura de cada una:
 | # | Dónde | Qué debe pasar |
 |---|---|---|
 | 1 | Menú principal | Textos en español y la versión del mod abajo. |
-| 2 | Partida, F2 sin señalar nada | El aviso sale a la izquierda, sin coste y sin tapar la barra de arriba. |
-| 3 | Mover el ratón por el mapa | No aparece ninguna ficha de tarjeta. |
-| 4 | Construcción: base avanzada | Solo se ve la ayuda del juego; el panel no sale. |
-| 5 | Construcción: minas | Solo se ve la ayuda del juego; el panel no sale. |
+| 2 | Partida, F2 sin señalar nada | La chuleta "Qué gana a qué" sale a la izquierda, sin tapar la barra de arriba. |
+| 3 | Mover el ratón por el mapa | Sigue la chuleta; no aparece ninguna ficha de unidad. |
+| 4 | Construcción: I+D | Solo se ve la ayuda del juego; el panel no sale vacío. |
+| 5 | Construcción: tanque | Panel compacto a la izquierda de la pantalla, sin tocar la ayuda del juego. |
 | 6 | Ejército: tanque | Panel completo a la izquierda de la columna de tarjetas, sin taparlas. |
-| 7 | Una unidad del mapa | Panel completo con sus datos. |
+| 7 | Menú de pausa con F2 activado | El panel desaparece mientras el ratón está sobre el menú. |
 | 8 | Fin de partida | El informe de batalla en español. |
 
 Al cerrar el juego se revisan dos registros:

@@ -54,6 +54,9 @@ Si una ficha no se reconoce o ves un texto en inglés, abre un aviso en [Issues]
 
 | Orden | Qué hace |
 |---|---|
+| `node tools/patch-status.js` | Tras un parche del juego, dice qué ha cambiado, si hay cargador nuevo y qué textos faltan |
+| `node tools/set-game-version.js X.Y.Z BUILD` | Anota la versión del juego compatible en todos los documentos |
+| `node tools/compare-translator.js` | Comprueba que un cambio en el traductor no estropea textos |
 | `node tools/build-unit-info.js` | Pasa los textos del manual al panel F2 |
 | `node tools/check.js` | Comprueba los datos del mod |
 | `node tools/check-scripts.js` | Comprueba los scripts con Godot 4.7.1 |
