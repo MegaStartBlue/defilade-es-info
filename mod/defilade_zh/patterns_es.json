@@ -1618,14 +1618,14 @@
  },
  {
   "regex": "^MULTI\\-CORE\\:\\ with\\ it\\ off\\ the\\ battle\\ took\\ ([-+]?\\d+\\.\\d{1})\\ ms\\ a\\ frame\\ longer\\.\\ That\\ is\\ what\\ your\\ other\\ cores\\ give\\ here\\.$",
-  "replace": "MULTI-CORE: con él fuera de la batalla tomó $1 Es un marco más largo, eso es lo que tus otros núcleos dan aquí.",
+  "replace": "MULTI-CORE: con él desactivado, la batalla tardó $1 ms más por fotograma. Eso es lo que tus otros núcleos dan aquí.",
   "key": "battle",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^MULTI\\-CORE\\:\\ WITH\\ IT\\ OFF\\ THE\\ BATTLE\\ TOOK\\ ([-+]?\\d+\\.\\d{1})\\ MS\\ A\\ FRAME\\ LONGER\\.\\ THAT\\ IS\\ WHAT\\ YOUR\\ OTHER\\ CORES\\ GIVE\\ HERE\\.$",
-  "replace": "MULTI-CORE: CON ÉL FUERA DE LA BATALLA TOMÓ $1 ES UN MARCO MÁS LARGO, ESO ES LO QUE TUS OTROS NÚCLEOS DAN AQUÍ.",
+  "replace": "MULTI-CORE: CON ÉL DESACTIVADO, LA BATALLA TARDÓ $1 MS MÁS POR FOTOGRAMA. ESO ES LO QUE TUS OTROS NÚCLEOS DAN AQUÍ.",
   "key": "BATTLE",
   "prefix": "",
   "contains": ""
@@ -1786,14 +1786,14 @@
  },
  {
   "regex": "^Every\\ cut\\ at\\ once\\:\\ ([-+]?\\d+)\\ →\\ ([-+]?\\d+)\\ fps\\ \\(([-+]?\\d+\\.\\d{1})\\ →\\ ([-+]?\\d+\\.\\d{1})\\ ms\\ a\\ frame\\)\\.\\ (.*?)\\ Each\\ reading\\ is\\ in\\ the\\ match\\ report\\.$",
-  "replace": "Cada corte a la vez: $1 → $2 fps (fp)$3 → $4 ms un marco). $t5 Cada lectura está en el informe del partido.",
+  "replace": "Todos los recortes a la vez: $1 → $2 fps ($3 → $4 ms por fotograma). $t5 Cada lectura está en el informe de la partida.",
   "key": "reading",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^EVERY\\ CUT\\ AT\\ ONCE\\:\\ ([-+]?\\d+)\\ →\\ ([-+]?\\d+)\\ FPS\\ \\(([-+]?\\d+\\.\\d{1})\\ →\\ ([-+]?\\d+\\.\\d{1})\\ MS\\ A\\ FRAME\\)\\.\\ (.*?)\\ EACH\\ READING\\ IS\\ IN\\ THE\\ MATCH\\ REPORT\\.$",
-  "replace": "CADA CORTE A LA VEZ: $1 → $2 FPS (FP)$3 → $4 MS UN MARCO). $t5 CADA LECTURA ESTÁ EN EL INFORME DEL PARTIDO.",
+  "replace": "TODOS LOS RECORTES A LA VEZ: $1 → $2 FPS ($3 → $4 MS POR FOTOGRAMA). $t5 CADA LECTURA ESTÁ EN EL INFORME DE LA PARTIDA.",
   "key": "READING",
   "prefix": "",
   "contains": ""
@@ -2234,7 +2234,7 @@
  },
  {
   "regex": "^\\ Timed\\ at\\ (.*?)\\:\\ ([-+]?\\d+\\.\\d{1})\\ →\\ ([-+]?\\d+\\.\\d{1})\\ ms\\ a\\ frame\\,\\ the\\ battle\\ ([-+]?\\d+\\.\\d{1})\\ →\\ ([-+]?\\d+\\.\\d{1})\\,\\ drawing\\ ([-+]?\\d+\\.\\d{1})\\ →\\ ([-+]?\\d+\\.\\d{1})\\.$",
-  "replace": " Horas de $t1: $2 → $3 ms un marco, la batalla $4 → $5, dibujo $6 → $7.",
+  "replace": " Medido en $t1: $2 → $3 ms por fotograma, la batalla $4 → $5, dibujo $6 → $7.",
   "key": "drawing",
   "prefix": "",
   "contains": ""
@@ -2276,7 +2276,7 @@
  },
  {
   "regex": "^\\ TIMED\\ AT\\ (.*?)\\:\\ ([-+]?\\d+\\.\\d{1})\\ →\\ ([-+]?\\d+\\.\\d{1})\\ MS\\ A\\ FRAME\\,\\ THE\\ BATTLE\\ ([-+]?\\d+\\.\\d{1})\\ →\\ ([-+]?\\d+\\.\\d{1})\\,\\ DRAWING\\ ([-+]?\\d+\\.\\d{1})\\ →\\ ([-+]?\\d+\\.\\d{1})\\.$",
-  "replace": " HORAS DE $t1: $2 → $3 MS UN MARCO, LA BATALLA $4 → $5, DIBUJO $6 → $7.",
+  "replace": " MEDIDO EN $t1: $2 → $3 MS POR FOTOGRAMA, LA BATALLA $4 → $5, DIBUJO $6 → $7.",
   "key": "DRAWING",
   "prefix": "",
   "contains": ""
@@ -2759,7 +2759,7 @@
  },
  {
   "regex": "^\\ ·\\ the\\ battle\\'s\\ process\\ ([-+]?\\d+\\.\\d{1})\\ ms\\ a\\ frame\\,\\ ([-+]?\\d+)\\ a\\ second$",
-  "replace": " · el proceso de batalla $1 ms un marco, $2 segundo",
+  "replace": " · el proceso de batalla $1 ms por fotograma, $2 por segundo",
   "key": "battle's",
   "prefix": "",
   "contains": ""
@@ -2773,7 +2773,7 @@
  },
  {
   "regex": "^\\ ·\\ THE\\ BATTLE\\'S\\ PROCESS\\ ([-+]?\\d+\\.\\d{1})\\ MS\\ A\\ FRAME\\,\\ ([-+]?\\d+)\\ A\\ SECOND$",
-  "replace": " · EL PROCESO DE BATALLA $1 MS UN MARCO, $2 SEGUNDO",
+  "replace": " · EL PROCESO DE BATALLA $1 MS POR FOTOGRAMA, $2 POR SEGUNDO",
   "key": "BATTLE'S",
   "prefix": "",
   "contains": ""
@@ -2815,7 +2815,7 @@
  },
  {
   "regex": "^The\\ battle\\'s\\ process\\:\\ ([-+]?\\d+\\.\\d{1})\\ ms\\ a\\ frame\\ ·\\ ([-+]?\\d+)\\ a\\ second$",
-  "replace": "El proceso de la batalla: $1 ms un marco · $2 segundo",
+  "replace": "El proceso de la batalla: $1 ms por fotograma · $2 por segundo",
   "key": "battle's",
   "prefix": "",
   "contains": ""
@@ -2836,7 +2836,7 @@
  },
  {
   "regex": "^THE\\ BATTLE\\'S\\ PROCESS\\:\\ ([-+]?\\d+\\.\\d{1})\\ MS\\ A\\ FRAME\\ ·\\ ([-+]?\\d+)\\ A\\ SECOND$",
-  "replace": "EL PROCESO DE LA BATALLA: $1 MS UN MARCO · $2 SEGUNDO",
+  "replace": "EL PROCESO DE LA BATALLA: $1 MS POR FOTOGRAMA · $2 POR SEGUNDO",
   "key": "BATTLE'S",
   "prefix": "",
   "contains": ""
@@ -3277,7 +3277,7 @@
  },
  {
   "regex": "^(.*?)\\ draws\\ ·\\ ([-+]?\\d+\\.\\d{1})\\ M\\ triangles\\ ·\\ ([-+]?\\d+)\\ MB\\ video\\ memory$",
-  "replace": "$t1 sorteos · $2 M triángulos · $3 Memoria de vídeo MB",
+  "replace": "$t1 dibujos · $2 M triángulos · $3 MB de vídeo",
   "key": "triangles",
   "prefix": "",
   "contains": ""
@@ -3375,7 +3375,7 @@
  },
  {
   "regex": "^(.*?)\\ DRAWS\\ ·\\ ([-+]?\\d+\\.\\d{1})\\ M\\ TRIANGLES\\ ·\\ ([-+]?\\d+)\\ MB\\ VIDEO\\ MEMORY$",
-  "replace": "$t1 SORTEOS · $2 M TRIÁNGULOS · $3 MEMORIA DE VÍDEO MB",
+  "replace": "$t1 DIBUJOS · $2 M TRIÁNGULOS · $3 MB DE VÍDEO",
   "key": "TRIANGLES",
   "prefix": "",
   "contains": ""
@@ -4285,7 +4285,7 @@
  },
  {
   "regex": "^([-+]?\\d+)\\ fps\\ ·\\ ([-+]?\\d+\\.\\d{1})\\ ms\\ a\\ frame\\ ·\\ (.*?)\\ ([-+]?\\d+\\.\\d{1})\\ ·\\ drawing\\ ([-+]?\\d+\\.\\d{1})(.*?)(.*?)$",
-  "replace": "$1 fps · $2 ms un marco · $t3 $4 · dibujo $5$t6$t7",
+  "replace": "$1 fps · $2 ms por fotograma · $t3 $4 · dibujo $5$t6$t7",
   "key": "drawing",
   "prefix": "",
   "contains": ""
@@ -4341,7 +4341,7 @@
  },
  {
   "regex": "^([-+]?\\d+)\\ FPS\\ ·\\ ([-+]?\\d+\\.\\d{1})\\ MS\\ A\\ FRAME\\ ·\\ (.*?)\\ ([-+]?\\d+\\.\\d{1})\\ ·\\ DRAWING\\ ([-+]?\\d+\\.\\d{1})(.*?)(.*?)$",
-  "replace": "$1 FPS · $2 MS UN MARCO · $t3 $4 · DIBUJO $5$t6$t7",
+  "replace": "$1 FPS · $2 MS POR FOTOGRAMA · $t3 $4 · DIBUJO $5$t6$t7",
   "key": "DRAWING",
   "prefix": "",
   "contains": ""
@@ -5923,7 +5923,7 @@
  },
  {
   "regex": "^([-+]?\\d+\\.\\d{1})\\ ms\\ a\\ frame\\ ·\\ worst\\ ([-+]?\\d+)\\ ms$",
-  "replace": "$1 ms un marco · peor $2 ms",
+  "replace": "$1 ms por fotograma · peor $2 ms",
   "key": "frame",
   "prefix": "",
   "contains": ""
@@ -6021,7 +6021,7 @@
  },
  {
   "regex": "^([-+]?\\d+\\.\\d{1})\\ MS\\ A\\ FRAME\\ ·\\ WORST\\ ([-+]?\\d+)\\ MS$",
-  "replace": "$1 MS UN MARCO · PEOR $2 MS",
+  "replace": "$1 MS POR FOTOGRAMA · PEOR $2 MS",
   "key": "FRAME",
   "prefix": "",
   "contains": ""
@@ -9269,7 +9269,7 @@
  },
  {
   "regex": "^Held\\ up\\ by\\ (.*?)$",
-  "replace": "Retenido por $t1",
+  "replace": "Limitado por $t1",
   "key": "Held",
   "prefix": "",
   "contains": ""
@@ -9416,7 +9416,7 @@
  },
  {
   "regex": "^HELD\\ UP\\ BY\\ (.*?)$",
-  "replace": "RETENIDO POR $t1",
+  "replace": "LIMITADO POR $t1",
   "key": "HELD",
   "prefix": "",
   "contains": ""

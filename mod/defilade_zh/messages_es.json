@@ -2133,7 +2133,7 @@
   "script\u0004fill the squad card by card, then click the map": "llena el pelotón ficha a ficha y luego haz clic en el mapa",
   "script\u0004pick a card, then click the map": "elige una ficha y luego haz clic en el mapa",
   "script\u0004EVERYTHING LEFT": "EL RESTO",
-  "script\u0004%d MEN  %d VEH": "%d HOMBRES  %d VEH",
+  "script\u0004%d MEN  %d VEH": "%d HOMB.  %d VEH.",
   "script\u0004DONE": "HECHO",
   "script\u0004MAKE A SQUAD": "FORMAR PELOTÓN",
   "script\u0004THE SQUAD   %d MEN": "EL PELOTÓN   %d HOMBRES",
@@ -6614,7 +6614,7 @@
   "script\u0004%D M OFF": "A %d M",
   "script\u0004FILL THE SQUAD CARD BY CARD, THEN CLICK THE MAP": "llena el pelotón ficha a ficha y luego haz clic en el mapa",
   "script\u0004PICK A CARD, THEN CLICK THE MAP": "elige una ficha y luego haz clic en el mapa",
-  "script\u0004%D MEN  %D VEH": "%d HOMBRES  %d VEH",
+  "script\u0004%D MEN  %D VEH": "%d HOMB.  %d VEH.",
   "script\u0004THE SQUAD   %D MEN": "EL PELOTÓN   %d HOMBRES",
   "script\u0004SIGHT %D M": "VISTA %d M",
   "script\u0004IN DAYLIGHT %D M": "CON LUZ DE DÍA %d M",
@@ -8898,7 +8898,7 @@
   " · %d BLOCKS": " · %d BLOQUEOS",
   " · SECOND LAYER": " · SEGUNDA CAPA",
   " · sent": " · enviado",
-  " · the battle's process %.1f ms a frame, %d a second": " · el proceso de batalla %.1f ms un marco, %d segundo",
+  " · the battle's process %.1f ms a frame, %d a second": " · el proceso de batalla %.1f ms por fotograma, %d por segundo",
   "%.1f bare": "%.1f Bare",
   "%.1f km": "%.1f km",
   "%.1f ms": "%.1f ms",
@@ -12139,7 +12139,7 @@
   "script\u0004 ONE BOT. AN OPEN SEAT STAYS EMPTY: ADD BOTS TO A SIDE, AND CLICK A BOT TO TAKE IT OUT.": " UN BOT. LAS PLAZAS LIBRES QUEDAN VACÍAS. AÑADE BOTS Y HAZ CLIC EN ELLOS PARA QUITARLOS.",
   "script\u0004 OUT %s; THE CARRIERS THEN %s.": " FUERA %s; ENTONCES LOS PORTADORES %s.",
   "script\u0004 · SENT": " · ENVIADO",
-  "script\u0004 · THE BATTLE'S PROCESS %.1f MS A FRAME, %d A SECOND": " · EL PROCESO DE BATALLA %.1f MS UN MARCO, %d SEGUNDO",
+  "script\u0004 · THE BATTLE'S PROCESS %.1f MS A FRAME, %d A SECOND": " · EL PROCESO DE BATALLA %.1f MS POR FOTOGRAMA, %d POR SEGUNDO",
   "script\u0004%.1f MS A FRAME · WORST %.0f MS": "%.1f ms/fotograma · máx. %.0f ms",
   "script\u0004%d CITIES": "%d CIUDADES",
   "script\u0004%d CITY": "%d CIUDAD",
@@ -19241,7 +19241,10 @@
   "script\u0004FOR RED II": "PARA ROJO II",
   "script\u0004FOR REBELS": "PARA REBELDES",
   "script\u0004Air defence vehicle lost": "Antiaéreo perdido",
-  "script\u0004Air defence vehicle destroyed": "Antiaéreo destruido"
+  "script\u0004Air defence vehicle destroyed": "Antiaéreo destruido",
+  "script\u0004CLEAR.": "DESPEJADO.",
+  "script\u0004ENEMY IN FRONT!": "¡ENEMIGO AL FRENTE!",
+  "scripts/ui/after_action.gdc\u0004SANDBOX": "MODO LIBRE"
  },
  "sinks": {
   "calls": {
