@@ -46,4 +46,12 @@ SI ALGO FALLA
 - El menú sale en inglés: instala el mod otra vez. Puede pasar tras una actualización del juego.
 - F2 no reconoce una ficha: avísanos con una captura.
 
+AVISAR DE UN FALLO DEL JUEGO
+----------------------------
+El juego permite enviar notas a RBGames con la tecla L. Con el mod es probable que no les lleguen,
+porque desactiva el envío de errores del juego para no mandarles fallos que no son suyos.
+- Con el mod: cuenta el fallo con una captura en el Discord de RBGames, canal #defilade-bug-reports,
+  y di que juegas con un mod de traducción.
+- Con la tecla L: quita antes el mod con DESINSTALAR.bat, repite el fallo y envía la nota.
+
 Créditos y licencias: CREDITOS-Y-LICENCIAS.txt

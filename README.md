@@ -37,6 +37,16 @@ Si no quieres que se conecte a internet, pon `check_update = false` en `defilade
 En Steam, haz clic derecho en Defilade > **Administrar > Ver archivos locales**.
 Copia ahí `hid.dll` y la carpeta `defilade_zh`, junto a `Defilade.exe`.
 
+## Avisar de un fallo del juego
+
+El juego permite enviar notas a RBGames con la tecla **L**.
+Con el mod instalado es probable que no les lleguen, porque el mod desactiva el envío de errores del juego para no mandarles fallos que no son suyos.
+
+- **Con el mod**: haz una captura y cuenta el fallo en el Discord de RBGames, en `#defilade-bug-reports`. Di que juegas con un mod de traducción.
+- **Con la tecla L**: quita antes el mod con **DESINSTALAR.bat**, repite el fallo y envía la nota. Así también sabrás si el fallo es del juego.
+
+Los fallos de la traducción o del panel F2 van en [Issues](https://github.com/MegaStartBlue/defilade-es-info/issues), no a RBGames.
+
 ## Estado
 
 Hecho para la versión 0.1.261 del juego completo de Steam.
