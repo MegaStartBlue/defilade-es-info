@@ -81,7 +81,7 @@ footer{background:var(--g4);color:#fff7e6}footer p{font-size:15px}footer p+p{mar
 <div><dt><kbd>X</kbd></dt><dd>Lanzar humo. Úsalo antes de cruzar campo abierto o si tus hombres están inmovilizados por el fuego.</dd></div>
 <div><dt><kbd>C</kbd></dt><dd>Lanzar una granada donde hagas clic.</dd></div>
 <div><dt><kbd>G</kbd></dt><dd>Disparar un cohete al punto exacto donde hagas clic.</dd></div>
-<div><dt>Clic derecho</dt><dd>Con un camión de munición, sobre un soldado: sigue a ese pelotón. Con zapadores, sobre un tanque dañado: lo reparan.</dd></div></dl></div></section>
+<div><dt>Clic derecho</dt><dd>Con un camión de munición, sobre un soldado: sigue a ese pelotón. Con zapadores, mantenlo pulsado sobre un vehículo dañado y elige REPARAR.</dd></div></dl></div></section>
 
 <footer class="band"><div class="in"><p>Desarrollado por EL LOBO SOFTWARE.</p><p>Hecho con las descripciones y la wiki del propio juego, versión 0.1.261. Los consejos de colocación y compra son míos. El juego se actualiza a menudo y puede cambiar.</p>
 <p>La composición de cada equipo es la del modo FRONTLINES con el bando azul. En otros modos puede cambiar.</p></div></footer>
@@ -110,7 +110,7 @@ const T=[
 ['Infantería en trincheras','Morteros','Es fuego que cae desde arriba, así que pasa por encima del parapeto. El napalm también vacía trincheras y casas.','Disparar de frente a una trinchera apenas sirve.'],
 ['Un tanque cerca','Anticarro','Dispárale por el lado o por detrás: de frente aguanta mucho más. Con el equipo seleccionado, pulsa G y haz clic en el tanque.','Saca a tus hombres de las casas: el tanque las derriba.'],
 ['Un tanque lejos','ATGM','Colócalo con clic derecho en un sitio con buena vista. Destruye tanques a mucha distancia.','Tarda en montarse: ponlo antes de que llegue el tanque.'],
-['Un helicóptero','MANPADS o el vehículo antiaéreo','Un solo misil suele derribar un helicóptero de ataque.','El antiaéreo no hace nada contra lo que va por el suelo.'],
+['Un helicóptero','MANPADS o el vehículo antiaéreo','Un solo misil suele derribar un helicóptero de ataque.','El Kub rojo no hace nada contra lo que va por el suelo.'],
 ['Drones','Red de camuflaje y ametralladoras','La red protege lo que tapa. Las ametralladoras pueden derribar los drones kamikaze.','No dejes vehículos parados al descubierto.'],
 ['Cohetes o artillería','Búnker o trinchera cubierta','Los morteros no entran en una trinchera con techo. Reparte a tus hombres.','No los agrupes junto a camiones de munición: explotan con todo.'],
 ['Fuego que no te deja mover','Humo','Pulsa X y haz clic entre el enemigo y tú. Los morteros pueden hacer una cortina más ancha.','No cruces sin humo.']];
@@ -124,7 +124,7 @@ $('inf').innerHTML=[
 ['Ametralladora','225 · 3 hombres','Inmoviliza al enemigo para que los demás se muevan.','Ponla cubriendo una calle o un campo abierto, ya colocada antes del ataque.','Se mueve más despacio que un fusilero.'],
 ['Anticarro','300 · 3 hombres','Destruye vehículos a corta distancia.','Escóndelo y dispara al lado o a la parte de atrás del vehículo.','Lleva pocos cohetes: guárdalos para blindados.'],
 ['Reconocimiento','350 · 4 hombres','Descubre al enemigo antes que nadie.','Lleva un tirador y un operador de drones. Que vaya por delante, no en el centro del combate.','Mientras maneja el dron, el operador no dispara.'],
-['Zapadores','250 · 3 hombres','Reparan edificios y vehículos, y cavan.','Clic derecho sobre un tanque dañado y lo arreglan. También desguazan restos y recuperas parte del precio.','No los mandes a primera línea.'],
+['Zapadores','422 · 6 hombres','Reparan edificios y vehículos, y cavan.','Mantén el clic derecho sobre un vehículo dañado y elige REPARAR. Son los únicos que arreglan las orugas. También desguazan restos y recuperas parte del precio.','No los mandes a primera línea.'],
 ['Apoyo','150 · 3 hombres','Mano de obra barata: construyen defensas.','Uno de los tres es ingeniero y arregla orugas de vehículos. Levantan defensas un 10% más rápido.','Poca munición, sin lanzacohetes y se asustan pronto.'],
 ['MANPADS','600 · 4 hombres','Dos lanzadores de misiles contra helicópteros.','Colócalos cerca de lo que quieras proteger desde el aire.','Si el enemigo no tiene aviación, no los compres.'],
 ['Equipo MANPADS','320 · 2 hombres','Un solo lanzador de misiles contra helicópteros.','Suele bastar con uno para empezar.'],
@@ -135,7 +135,7 @@ $('inf').innerHTML=[
 
 $('veh').innerHTML=[
 ['IFV + fusileros','1.450 · 12 hombres','Un blindado con cañón que trae dentro un pelotón de fusileros.','Acércalos con el blindado, bájalos a cubierto y deja el vehículo detrás apoyando con el cañón. El M2A3 azul lleva también un misil contra tanques.','Baja a los hombres antes de que le disparen: dentro caen todos juntos.'],
-['APC + fusileros','1.150 · 12 hombres','Un transporte blindado con su pelotón de fusileros.','Más barato que el IFV. Sirve para llegar rápido y cubrir con la ametralladora.','Sin cañón: no lo enfrentes a un tanque.'],
+['APC + fusileros','1.150 · 12 hombres','Un transporte blindado con su pelotón de fusileros.','Más barato que el IFV. Sirve para llegar rápido y cubrir con la ametralladora.','No daña blindados.'],
 ['2 MRAP + fusileros','1.950 · 13 hombres','Dos camiones protegidos con ametralladora y sus fusileros.','Reparte la tropa en dos vehículos, así un solo cohete no acaba con todos. Van bien por carretera.','No tienen nada contra blindados.'],
 ['2 transportes','1.300 · 4 hombres','Dos transportes blindados vacíos, con 16 plazas entre los dos.','Sirven para mover deprisa a la infantería que ya tienes. Déjala bajar antes de llegar al enemigo.','No traen soldados: los 4 hombres son los conductores.'],
 ['Artillería','3.000 · 8 hombres','Dos cañones que machacan al enemigo desde muy atrás.','Colócala con clic derecho, lejos del frente, y marca la zona a la que debe disparar. Necesita que alguien vea el objetivo.','Indefensa si el enemigo llega hasta ella.'],
@@ -143,10 +143,10 @@ $('veh').innerHTML=[
 ['Operador de dron','','Pilota drones que estallan contra el objetivo.','Clic derecho y marca la zona que quieres atacar. Lleva cuatro drones y vuela uno cada vez. También puedes pilotarlo tú con su botón.','Mientras vuela el dron no combate: escóndelo.'],
 ['Tanque','','El más fuerte contra casi todo en tierra.','Que avance con infantería detrás: les hace de escudo. Si lo dañan, échalo atrás con humo.','Solo y en una ciudad cae por los lados.'],
 ['M2A3 y BMP-3','','Cañón, misil y sitio para un pelotón.','Transportan soldados y además pelean. El misil sirve contra tanques, pero tarda en recargar.','Aguantan menos que un tanque.'],
-['M1130 y BTR-80','','Transporte blindado: diez hombres dentro y seis encima.','Llévalos cerca, bájalos y que la ametralladora cubra.','No están hechos para pelear con tanques.'],
+['M1130 y BTR-80','','Transporte blindado: diez hombres dentro y seis encima.','Llévalos cerca, bájalos y que la ametralladora cubra.','No dañan blindados, ni siquiera otro transporte.'],
 ['MRAP','','Camión protegido con ametralladora pesada.','Lleva siete u ocho hombres y cuatro cajas de munición. Aguanta más de un cohete.','Sin armas contra blindados.'],
 ['Technical','','Camioneta con ametralladora pesada, muy rápida.','Para golpear e irse.','Casi sin blindaje.'],
-['Antiaéreo','','Derriba helicópteros y bombarderos con su radar.','Déjalo cerca de la base o detrás de la línea.','No dispara a nada en tierra.'],
+['Antiaéreo','','Derriba helicópteros y bombarderos con su radar.','Déjalo cerca de la base o detrás de la línea. Sin aeronaves a la vista, el Gepard azul también dispara a tierra.','El Kub rojo solo tiene misiles contra aeronaves.'],
 ['M119 y Grad','','Artillería que pega desde muy atrás.','El obús M119 se coloca con clic derecho. El Grad lanza 30 cohetes sobre un círculo: asusta más que acierta.','Van sin blindaje: no los acerques.'],
 ['TOS-1A','','24 cohetes de enorme explosión a corta distancia.','Haz clic en cada punto y pulsa el botón de disparar.','Si lo destruyen cargado, se lleva por delante todo lo de alrededor.'],
 ['Helicóptero de ataque','','Llega a cualquier punto en segundos.','AH-64, Ka-52 o Hind, según el bando. Vuelve a su helipuerto a recargar.','Un solo misil lo derriba: mira antes si hay antiaéreos.'],

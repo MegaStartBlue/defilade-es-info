@@ -50,7 +50,7 @@ const STATS = {
   'Fuerzas especiales': [['Equipo', 'Ametralladora, francotirador, RPG y dron'], ['Despliegue', 'Hasta 400 m de tus bases'], ['Moral', 'Nunca se rinden']],
   'IFV + fusileros': [['Cañón', '115 m, 30 disparos'], ['Recarga', '9 s'], ['Misiles', '4, 18-216 m, solo parado'], ['BMP-3', 'Y cañón de 100 mm a 150 m'], ['En Frentes', 'Cañón 184 m, misil 345 m']],
   'M2A3 y BMP-3': [['Cañón', '115 m, 30 disparos'], ['Recarga', '9 s'], ['Misiles', '4, 18-216 m, solo parado'], ['BMP-3', 'Y cañón de 100 mm a 150 m'], ['Pasajeros', '10 dentro']],
-  'APC + fusileros': [['M1130', 'Ametralladora 12,7 mm, 92 m'], ['BTR-80', 'Cañón 14,5 mm, 98 m'], ['Daña', 'Vehículos ligeros']],
+  'APC + fusileros': [['M1130', 'Ametralladora 12,7 mm, 92 m'], ['BTR-80', 'Cañón 14,5 mm, 98 m'], ['Contra blindados', 'No sirve']],
   'M1130 y BTR-80': [['M1130', 'Ametralladora 12,7 mm, 92 m'], ['BTR-80', 'Cañón 14,5 mm, 98 m'], ['Pasajeros', '10 dentro y 6 encima']],
   '2 MRAP + fusileros': [['Arma', 'Ametralladora pesada, 84 m'], ['Antiaéreo', 'También dispara a aeronaves'], ['Munición', '4 cajas por camión'], ['Aguanta', 'Más de 1 cohete']],
   'MRAP': [['Arma', 'Ametralladora pesada, 84 m'], ['Antiaéreo', 'También dispara a aeronaves'], ['Pasajeros', '7 u 8'], ['Aguanta', 'Más de 1 cohete']],

@@ -74,7 +74,7 @@
  "ENGINEERS": {
   "name": "Zapadores",
   "use": "Reparan edificios y vehículos, y cavan.",
-  "how": "Clic derecho sobre un tanque dañado y lo arreglan. También desguazan restos y recuperas parte del precio.",
+  "how": "Mantén el clic derecho sobre un vehículo dañado y elige REPARAR. Son los únicos que arreglan las orugas. También desguazan restos y recuperas parte del precio.",
   "avoid": "No los mandes a primera línea.",
   "stats": [
    [
@@ -301,7 +301,7 @@
   "name": "APC + fusileros",
   "use": "Un transporte blindado con su pelotón de fusileros.",
   "how": "Más barato que el IFV. Sirve para llegar rápido y cubrir con la ametralladora.",
-  "avoid": "Sin cañón: no lo enfrentes a un tanque.",
+  "avoid": "No daña blindados.",
   "stats": [
    [
     "M1130",
@@ -312,8 +312,8 @@
     "Cañón 14,5 mm, 98 m"
    ],
    [
-    "Daña",
-    "Vehículos ligeros"
+    "Contra blindados",
+    "No sirve"
    ]
   ]
  },
@@ -781,7 +781,7 @@
   "name": "M1130 y BTR-80",
   "use": "Transporte blindado: diez hombres dentro y seis encima.",
   "how": "Llévalos cerca, bájalos y que la ametralladora cubra.",
-  "avoid": "No están hechos para pelear con tanques.",
+  "avoid": "No dañan blindados, ni siquiera otro transporte.",
   "stats": [
    [
     "M1130",
@@ -801,7 +801,7 @@
   "name": "M1130 y BTR-80",
   "use": "Transporte blindado: diez hombres dentro y seis encima.",
   "how": "Llévalos cerca, bájalos y que la ametralladora cubra.",
-  "avoid": "No están hechos para pelear con tanques.",
+  "avoid": "No dañan blindados, ni siquiera otro transporte.",
   "stats": [
    [
     "M1130",
@@ -850,8 +850,8 @@
  "AIR DEFENCE": {
   "name": "Antiaéreo",
   "use": "Derriba helicópteros y bombarderos con su radar.",
-  "how": "Déjalo cerca de la base o detrás de la línea.",
-  "avoid": "No dispara a nada en tierra.",
+  "how": "Déjalo cerca de la base o detrás de la línea. Sin aeronaves a la vista, el Gepard azul también dispara a tierra.",
+  "avoid": "El Kub rojo solo tiene misiles contra aeronaves.",
   "stats": [
    [
     "Gepard",
@@ -874,8 +874,8 @@
  "FLAKPANZER": {
   "name": "Antiaéreo",
   "use": "Derriba helicópteros y bombarderos con su radar.",
-  "how": "Déjalo cerca de la base o detrás de la línea.",
-  "avoid": "No dispara a nada en tierra.",
+  "how": "Déjalo cerca de la base o detrás de la línea. Sin aeronaves a la vista, el Gepard azul también dispara a tierra.",
+  "avoid": "El Kub rojo solo tiene misiles contra aeronaves.",
   "stats": [
    [
     "Gepard",
@@ -1648,7 +1648,7 @@
  "ZAPADORES": {
   "name": "Zapadores",
   "use": "Reparan edificios y vehículos, y cavan.",
-  "how": "Clic derecho sobre un tanque dañado y lo arreglan. También desguazan restos y recuperas parte del precio.",
+  "how": "Mantén el clic derecho sobre un vehículo dañado y elige REPARAR. Son los únicos que arreglan las orugas. También desguazan restos y recuperas parte del precio.",
   "avoid": "No los mandes a primera línea.",
   "stats": [
    [
@@ -1825,7 +1825,7 @@
   "name": "APC + fusileros",
   "use": "Un transporte blindado con su pelotón de fusileros.",
   "how": "Más barato que el IFV. Sirve para llegar rápido y cubrir con la ametralladora.",
-  "avoid": "Sin cañón: no lo enfrentes a un tanque.",
+  "avoid": "No daña blindados.",
   "stats": [
    [
     "M1130",
@@ -1836,8 +1836,8 @@
     "Cañón 14,5 mm, 98 m"
    ],
    [
-    "Daña",
-    "Vehículos ligeros"
+    "Contra blindados",
+    "No sirve"
    ]
   ]
  },
@@ -2084,8 +2084,8 @@
  "ANTIAÉREO": {
   "name": "Antiaéreo",
   "use": "Derriba helicópteros y bombarderos con su radar.",
-  "how": "Déjalo cerca de la base o detrás de la línea.",
-  "avoid": "No dispara a nada en tierra.",
+  "how": "Déjalo cerca de la base o detrás de la línea. Sin aeronaves a la vista, el Gepard azul también dispara a tierra.",
+  "avoid": "El Kub rojo solo tiene misiles contra aeronaves.",
   "stats": [
    [
     "Gepard",
