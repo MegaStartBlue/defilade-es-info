@@ -1,5 +1,110 @@
 [
  {
+  "regex": "^LTC\\ (\\S+)$",
+  "replace": "TCOL $1",
+  "key": "LTC",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^MAJ\\ (\\S+)$",
+  "replace": "CTE $1",
+  "key": "MAJ",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^CPT\\ (\\S+)$",
+  "replace": "CAP $1",
+  "key": "CPT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^1\\ MEN\\ \\ (\\d+)\\ VEH$",
+  "replace": "1 HOMBRE  $1 VEH",
+  "key": "VEH",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(\\d+)\\ LOST$",
+  "replace": "$1 DERROTAS",
+  "key": "LOST",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(\\d+)\\ lost$",
+  "replace": "$1 derrotas",
+  "key": "lost",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^1\\ MAN\\ \\ \\ 1\\ VEHICLE\\ \\ \\ ([-+]?\\d+)\\ left$",
+  "replace": "1 HOMBRE   1 VEHÍCULO   quedan $1",
+  "key": "left",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^1\\ MAN\\ \\ \\ 1\\ VEHICLE\\ \\ \\ ([-+]?\\d+)\\ LEFT$",
+  "replace": "1 HOMBRE   1 VEHÍCULO   QUEDAN $1",
+  "key": "LEFT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^1\\ MAN\\ \\ \\ ([-+]?\\d+)\\ VEHICLES\\ \\ \\ ([-+]?\\d+)\\ left$",
+  "replace": "1 HOMBRE   $1 VEHÍCULOS   quedan $2",
+  "key": "left",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^1\\ MAN\\ \\ \\ ([-+]?\\d+)\\ VEHICLES\\ \\ \\ ([-+]?\\d+)\\ LEFT$",
+  "replace": "1 HOMBRE   $1 VEHÍCULOS   QUEDAN $2",
+  "key": "LEFT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^([-+]?\\d+)\\ MEN\\ \\ \\ 1\\ VEHICLE\\ \\ \\ ([-+]?\\d+)\\ left$",
+  "replace": "$1 HOMBRES   1 VEHÍCULO   quedan $2",
+  "key": "left",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^([-+]?\\d+)\\ MEN\\ \\ \\ 1\\ VEHICLE\\ \\ \\ ([-+]?\\d+)\\ LEFT$",
+  "replace": "$1 HOMBRES   1 VEHÍCULO   QUEDAN $2",
+  "key": "LEFT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^([-+]?\\d+)\\ MEN\\ \\ \\ ([-+]?\\d+)\\ VEHICLES\\ \\ \\ ([-+]?\\d+)\\ left$",
+  "replace": "$1 HOMBRES   $2 VEHÍCULOS   quedan $3",
+  "key": "left",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^([-+]?\\d+)\\ MEN\\ \\ \\ ([-+]?\\d+)\\ VEHICLES\\ \\ \\ ([-+]?\\d+)\\ LEFT$",
+  "replace": "$1 HOMBRES   $2 VEHÍCULOS   QUEDAN $3",
+  "key": "LEFT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^([-+]?\\d+)\\ MEN\\ ·\\ (.+)$",
+  "replace": "$1 HOMBRES · $2",
+  "key": "MEN",
+  "prefix": "",
+  "contains": ""
+ },
+ {
   "regex": "^Air strike on (.+?): bombs on target, (\\d+) of theirs under them\\.$",
   "replace": "Ataque aéreo sobre $t1: bombas en el objetivo, $2 enemigos debajo.",
   "key": "bombs",
@@ -1541,14 +1646,14 @@
  },
  {
   "regex": "^PLACING\\ (.*?)\\ (.*?)\\ \\ \\ ·\\ \\ \\ click\\ the\\ map\\ to\\ put\\ them\\ down\\ \\ \\ ·\\ \\ \\ hold\\ SHIFT\\ to\\ put\\ down\\ more\\ \\ \\ ·\\ \\ \\ ESC\\ to\\ stop$",
-  "replace": "COLOCACIÓN $t1 $t2   ·   haga clic en el mapa para bajarlos   ·   DEFENSA MAYÚS para bajar más   ·   ESC parar",
+  "replace": "COLOCANDO $t1 $t2   ·   clic en el mapa para colocarlos   ·   mantén MAYÚS para colocar más   ·   ESC para parar",
   "key": "PLACING",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^PLACING\\ (.*?)\\ (.*?)\\ \\ \\ ·\\ \\ \\ CLICK\\ THE\\ MAP\\ TO\\ PUT\\ THEM\\ DOWN\\ \\ \\ ·\\ \\ \\ HOLD\\ SHIFT\\ TO\\ PUT\\ DOWN\\ MORE\\ \\ \\ ·\\ \\ \\ ESC\\ TO\\ STOP$",
-  "replace": "COLOCACIÓN $t1 $t2   ·   HAGA CLIC EN EL MAPA PARA BAJARLOS   ·   DEFENSA MAYÚS PARA BAJAR MÁS   ·   ESC PARAR",
+  "replace": "COLOCANDO $t1 $t2   ·   CLIC EN EL MAPA PARA COLOCARLOS   ·   MANTÉN MAYÚS PARA COLOCAR MÁS   ·   ESC PARA PARAR",
   "key": "PLACING",
   "prefix": "",
   "contains": ""
@@ -1583,14 +1688,14 @@
  },
  {
   "regex": "^Click\\ to\\ put\\ down\\ (.*?)\\ (.*?)\\,\\ shift\\ five\\,\\ ctrl\\ 25\\.\\ Drag\\ a\\ circle\\ to\\ scatter\\ (.*?)\\.\\ Right\\-click\\ puts\\ it\\ away\\.$",
-  "replace": "Haga clic para bajar $t1 $t2, turno cinco, ctrl 25. Arrastre un círculo para dispersar $t3El clic derecho lo aleja.",
+  "replace": "Clic para colocar $t2: uno, Mayús cinco, Ctrl 25. Arrastra un círculo para dispersar $t3. El clic derecho lo retira.",
   "key": "scatter",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^CLICK\\ TO\\ PUT\\ DOWN\\ (.*?)\\ (.*?)\\,\\ SHIFT\\ FIVE\\,\\ CTRL\\ 25\\.\\ DRAG\\ A\\ CIRCLE\\ TO\\ SCATTER\\ (.*?)\\.\\ RIGHT\\-CLICK\\ PUTS\\ IT\\ AWAY\\.$",
-  "replace": "HAGA CLIC PARA BAJAR $t1 $t2, TURNO CINCO, CTRL 25. ARRASTRE UN CÍRCULO PARA DISPERSAR $t3EL CLIC DERECHO LO ALEJA.",
+  "replace": "CLIC PARA COLOCAR $t2: UNO, MAYÚS CINCO, CTRL 25. ARRASTRA UN CÍRCULO PARA DISPERSAR $t3. EL CLIC DERECHO LO RETIRA.",
   "key": "SCATTER",
   "prefix": "",
   "contains": ""
@@ -1961,14 +2066,14 @@
  },
  {
   "regex": "^(.*?)\\ put\\ down\\.\\ Click\\ it\\ to\\ edit\\ it\\;\\ right\\-click\\ it\\ for\\ its\\ orders\\.$",
-  "replace": "$t1 . Haga clic en él para editarlo; haga clic con el botón derecho para sus pedidos.",
+  "replace": "$t1: colocado. Haz clic para editarlo; clic derecho para darle órdenes.",
   "key": "orders",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.*?)\\ PUT\\ DOWN\\.\\ CLICK\\ IT\\ TO\\ EDIT\\ IT\\;\\ RIGHT\\-CLICK\\ IT\\ FOR\\ ITS\\ ORDERS\\.$",
-  "replace": "$t1 . HAGA CLIC EN ÉL PARA EDITARLO; HAGA CLIC CON EL BOTÓN DERECHO PARA SUS PEDIDOS.",
+  "replace": "$t1: COLOCADO. HAZ CLIC PARA EDITARLO; CLIC DERECHO PARA DARLE ÓRDENES.",
   "key": "ORDERS",
   "prefix": "",
   "contains": ""
@@ -2227,7 +2332,7 @@
  },
  {
   "regex": "^Click\\ to\\ put\\ down\\ a\\ (.*?)\\ for\\ (.*?):\\ (.*?)\\.\\ (.*?)\\ Right\\-click\\ puts\\ it\\ away\\.$",
-  "replace": "Haz clic para colocar un $t1 para $t2: $t3. $t4 El clic derecho lo retira.",
+  "replace": "Clic para colocar $t1 para $t2: $t3. $t4 El clic derecho lo retira.",
   "key": "away",
   "prefix": "",
   "contains": ""
@@ -2388,7 +2493,7 @@
  },
  {
   "regex": "^MOVING\\ (.*?)\\ \\ \\ ·\\ \\ \\ click\\ where\\ it\\ goes\\ \\ \\ ·\\ \\ \\ ESC\\ to\\ stop$",
-  "replace": "EN MOVIMIENTO $t1   ·   haga clic en donde va   ·   ESC parar",
+  "replace": "MOVIENDO $t1   ·   haz clic donde deba ir   ·   ESC para parar",
   "key": "MOVING",
   "prefix": "",
   "contains": ""
@@ -2402,7 +2507,7 @@
  },
  {
   "regex": "^MOVING\\ (.*?)\\ \\ \\ ·\\ \\ \\ CLICK\\ WHERE\\ IT\\ GOES\\ \\ \\ ·\\ \\ \\ ESC\\ TO\\ STOP$",
-  "replace": "EN MOVIMIENTO $t1   ·   HAGA CLIC EN DONDE VA   ·   ESC PARAR",
+  "replace": "MOVIENDO $t1   ·   HAZ CLIC DONDE DEBA IR   ·   ESC PARA PARAR",
   "key": "MOVING",
   "prefix": "",
   "contains": ""
@@ -2486,7 +2591,7 @@
  },
  {
   "regex": "^NAPALM\\ \\ ([-+]?\\d+)\\ BY\\ ([-+]?\\d+)\\ M\\ \\ NOW\\ CLICK\\ WHICH\\ WAY\\ THE\\ JET\\ FLIES$",
-  "replace": "NAPALM  $1 POR $2 M  AHORA HAGA CLIC EN LA FORMA EN QUE EL JET VUELA",
+  "replace": "NAPALM  $1 POR $2 M  HAZ CLIC HACIA DONDE VUELA EL CAZA",
   "key": "NAPALM",
   "prefix": "",
   "contains": ""
@@ -2528,14 +2633,14 @@
  },
  {
   "regex": "^(.*?)\\ put\\ down\\ (.*?)\\ from\\ ([-+]?\\d+)\\ m([A-Za-z]{0,3})\\.\\ The\\ longest\\ shot\\ of\\ the\\ day\\.$",
-  "replace": "$t1 Bájate $t2 desde $3 mEl tiro más largo del día.",
+  "replace": "$t1 abatió a $t2 desde $3 m. El disparo más lejano del día.",
   "key": "longest",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.*?)\\ put\\ down\\ (.*?)\\ from\\ ([-+]?\\d+)\\ m(\\W.*?)\\.\\ The\\ longest\\ shot\\ of\\ the\\ day\\.$",
-  "replace": "$t1 Bájate $t2 desde $3 m$t4El tiro más largo del día.",
+  "replace": "$t1 abatió a $t2 desde $3 m$t4. El disparo más lejano del día.",
   "key": "longest",
   "prefix": "",
   "contains": ""
@@ -2556,14 +2661,14 @@
  },
  {
   "regex": "^(.*?)\\ PUT\\ DOWN\\ (.*?)\\ FROM\\ ([-+]?\\d+)\\ M([A-Za-z]{0,3})\\.\\ THE\\ LONGEST\\ SHOT\\ OF\\ THE\\ DAY\\.$",
-  "replace": "$t1 BÁJATE $t2 DESDE $3 MEL TIRO MÁS LARGO DEL DÍA.",
+  "replace": "$t1 ABATIÓ A $t2 DESDE $3 M. EL DISPARO MÁS LEJANO DEL DÍA.",
   "key": "LONGEST",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.*?)\\ PUT\\ DOWN\\ (.*?)\\ FROM\\ ([-+]?\\d+)\\ M(\\W.*?)\\.\\ THE\\ LONGEST\\ SHOT\\ OF\\ THE\\ DAY\\.$",
-  "replace": "$t1 BÁJATE $t2 DESDE $3 M$t4EL TIRO MÁS LARGO DEL DÍA.",
+  "replace": "$t1 ABATIÓ A $t2 DESDE $3 M$t4. EL DISPARO MÁS LEJANO DEL DÍA.",
   "key": "LONGEST",
   "prefix": "",
   "contains": ""
@@ -2626,7 +2731,7 @@
  },
  {
   "regex": "^MINE\\ DROP\\ \\ ([-+]?\\d+)\\ BY\\ ([-+]?\\d+)\\ M\\ \\ NOW\\ CLICK\\ WHICH\\ WAY\\ IT\\ FLIES$",
-  "replace": "LANZAMIENTO DE MINAS  $1 POR $2 M  AHORA HAGA CLIC EN LA FORMA EN QUE VUELA",
+  "replace": "LANZAMIENTO DE MINAS  $1 POR $2 M  HAZ CLIC HACIA DONDE VUELA",
   "key": "CLICK",
   "prefix": "",
   "contains": ""
@@ -2801,21 +2906,21 @@
  },
  {
   "regex": "^(.*?)\\ is\\ (.*?)\\.\\ Click\\ another\\ command\\ to\\ put\\ it\\ there\\.$",
-  "replace": "$t1 es $t2Haga clic en otro comando para ponerlo allí.",
+  "replace": "$t1 es $t2. Haz clic en otra orden para ponerla ahí.",
   "key": "another",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.*?)(.*?)\\ brought\\ ([-+]?\\d+)\\ men\\ back\\ on\\ their\\ feet\\,\\ the\\ first([A-Za-z]{0,3})\\.$",
-  "replace": "$t1$t2 Traducido $3 los hombres de vuelta en sus pies, los primeros.",
+  "replace": "$t1$t2 reanimó a $3 hombres, el primero.",
   "key": "brought",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.*?)(.*?)\\ brought\\ ([-+]?\\d+)\\ men\\ back\\ on\\ their\\ feet\\,\\ the\\ first(\\W.*?)\\.$",
-  "replace": "$t1$t2 Traducido $3 los hombres de vuelta en sus pies, los primeros$t4.",
+  "replace": "$t1$t2 reanimó a $3 hombres, el primero$t4.",
   "key": "brought",
   "prefix": "",
   "contains": ""
@@ -2836,21 +2941,21 @@
  },
  {
   "regex": "^(.*?)(.*?)\\ BROUGHT\\ ([-+]?\\d+)\\ MEN\\ BACK\\ ON\\ THEIR\\ FEET\\,\\ THE\\ FIRST([A-Za-z]{0,3})\\.$",
-  "replace": "$t1$t2 TRADUCIDO $3 LOS HOMBRES DE VUELTA EN SUS PIES, LOS PRIMEROS.",
+  "replace": "$t1$t2 REANIMÓ A $3 HOMBRES, EL PRIMERO.",
   "key": "BROUGHT",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.*?)(.*?)\\ BROUGHT\\ ([-+]?\\d+)\\ MEN\\ BACK\\ ON\\ THEIR\\ FEET\\,\\ THE\\ FIRST(\\W.*?)\\.$",
-  "replace": "$t1$t2 TRADUCIDO $3 LOS HOMBRES DE VUELTA EN SUS PIES, LOS PRIMEROS$t4.",
+  "replace": "$t1$t2 REANIMÓ A $3 HOMBRES, EL PRIMERO$t4.",
   "key": "BROUGHT",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.*?)\\ IS\\ (.*?)\\.\\ CLICK\\ ANOTHER\\ COMMAND\\ TO\\ PUT\\ IT\\ THERE\\.$",
-  "replace": "$t1 ES $t2HAGA CLIC EN OTRO COMANDO PARA PONERLO ALLÍ.",
+  "replace": "$t1 ES $t2. HAZ CLIC EN OTRA ORDEN PARA PONERLA AHÍ.",
   "key": "ANOTHER",
   "prefix": "",
   "contains": ""
@@ -2962,7 +3067,7 @@
  },
  {
   "regex": "^of\\ a\\ ([-+]?\\d+\\.\\d{1})\\ ms\\ frame\\ ·\\ ([-+]?\\d+)\\ fps\\ ·\\ ([-+]?\\d+)\\ men\\ on\\ their\\ feet$",
-  "replace": "of a $1 marco de ms · $2 fps · $3 hombres en sus pies",
+  "replace": "de un fotograma de $1 ms · $2 FPS · $3 hombres en pie",
   "key": "frame",
   "prefix": "",
   "contains": ""
@@ -2976,7 +3081,7 @@
  },
  {
   "regex": "^OF\\ A\\ ([-+]?\\d+\\.\\d{1})\\ MS\\ FRAME\\ ·\\ ([-+]?\\d+)\\ FPS\\ ·\\ ([-+]?\\d+)\\ MEN\\ ON\\ THEIR\\ FEET$",
-  "replace": "OF A $1 MARCO DE MS · $2 FPS · $3 HOMBRES EN SUS PIES",
+  "replace": "DE UN FOTOGRAMA DE $1 MS · $2 FPS · $3 HOMBRES EN PIE",
   "key": "FRAME",
   "prefix": "",
   "contains": ""
@@ -3053,7 +3158,7 @@
  },
  {
   "regex": "^Keep\\ the\\ enemy\\ out\\ of\\ (.+?)\\ until\\ (.+?)\\ has\\ passed\\.$",
-  "replace": "Mantener al enemigo fuera de $t1 hasta $t2 ha pasado.",
+  "replace": "Mantén al enemigo fuera de $t1 durante $t2.",
   "key": "passed",
   "prefix": "",
   "contains": ""
@@ -3088,7 +3193,7 @@
  },
  {
   "regex": "^KEEP\\ THE\\ ENEMY\\ OUT\\ OF\\ (.+?)\\ UNTIL\\ (.+?)\\ HAS\\ PASSED\\.$",
-  "replace": "MANTENER AL ENEMIGO FUERA DE $t1 HASTA $t2 HA PASADO.",
+  "replace": "MANTÉN AL ENEMIGO FUERA DE $t1 DURANTE $t2.",
   "key": "PASSED",
   "prefix": "",
   "contains": ""
@@ -3396,14 +3501,14 @@
  },
  {
   "regex": "^(.*?)\\ put\\ down\\ (.*?)\\ from\\ ([-+]?\\d+)\\ m([A-Za-z]{0,3})\\.\\ The\\ first\\ man\\ down\\.$",
-  "replace": "$t1 Bájate $t2 desde $3 mEl primer hombre caído.",
+  "replace": "$t1 abatió a $t2 desde $3 m. La primera baja.",
   "key": "first",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.*?)\\ put\\ down\\ (.*?)\\ from\\ ([-+]?\\d+)\\ m(\\W.*?)\\.\\ The\\ first\\ man\\ down\\.$",
-  "replace": "$t1 Bájate $t2 desde $3 m$t4El primer hombre caído.",
+  "replace": "$t1 abatió a $t2 desde $3 m$t4. La primera baja.",
   "key": "first",
   "prefix": "",
   "contains": ""
@@ -3438,14 +3543,14 @@
  },
  {
   "regex": "^(.*?)\\ PUT\\ DOWN\\ (.*?)\\ FROM\\ ([-+]?\\d+)\\ M([A-Za-z]{0,3})\\.\\ THE\\ FIRST\\ MAN\\ DOWN\\.$",
-  "replace": "$t1 BÁJATE $t2 DESDE $3 MEL PRIMER HOMBRE CAÍDO.",
+  "replace": "$t1 ABATIÓ A $t2 DESDE $3 M. LA PRIMERA BAJA.",
   "key": "FIRST",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.*?)\\ PUT\\ DOWN\\ (.*?)\\ FROM\\ ([-+]?\\d+)\\ M(\\W.*?)\\.\\ THE\\ FIRST\\ MAN\\ DOWN\\.$",
-  "replace": "$t1 BÁJATE $t2 DESDE $3 M$t4EL PRIMER HOMBRE CAÍDO.",
+  "replace": "$t1 ABATIÓ A $t2 DESDE $3 M$t4. LA PRIMERA BAJA.",
   "key": "FIRST",
   "prefix": "",
   "contains": ""
@@ -3718,7 +3823,7 @@
  },
  {
   "regex": "^(.*?)\\:\\ now\\ click\\ the\\ command\\ to\\ put\\ on\\ it\\.$",
-  "replace": "$t1: ahora haga clic en el comando para poner en él.",
+  "replace": "$t1: ahora haz clic en la orden que quieras asignarle.",
   "key": "command",
   "prefix": "",
   "contains": ""
@@ -3802,7 +3907,7 @@
  },
  {
   "regex": "^(.*?)\\:\\ NOW\\ CLICK\\ THE\\ COMMAND\\ TO\\ PUT\\ ON\\ IT\\.$",
-  "replace": "$t1: AHORA HAGA CLIC EN EL COMANDO PARA PONER EN ÉL.",
+  "replace": "$t1: AHORA HAZ CLIC EN LA ORDEN QUE QUIERAS ASIGNARLE.",
   "key": "COMMAND",
   "prefix": "",
   "contains": ""
@@ -3837,7 +3942,7 @@
  },
  {
   "regex": "^(.+?)\\ holds\\ (.+?)\\ until\\ (.+?)\\,\\ then\\ pulls\\ back\\ to\\ (.+?)\\.$",
-  "replace": "$t1 ostenciones $t2 hasta $t3, y luego retrocede $t4.",
+  "replace": "$t1 defiende $t2 durante $t3 y luego se repliega a $t4.",
   "key": "holds",
   "prefix": "",
   "contains": ""
@@ -3851,7 +3956,7 @@
  },
  {
   "regex": "^(.+?)\\ HOLDS\\ (.+?)\\ UNTIL\\ (.+?)\\,\\ THEN\\ PULLS\\ BACK\\ TO\\ (.+?)\\.$",
-  "replace": "$t1 OSTENCIONES $t2 HASTA $t3, Y LUEGO RETROCEDE $t4.",
+  "replace": "$t1 DEFIENDE $t2 DURANTE $t3 Y LUEGO SE REPLIEGA A $t4.",
   "key": "HOLDS",
   "prefix": "",
   "contains": ""
@@ -4117,7 +4222,7 @@
  },
  {
   "regex": "^Raid\\ (.+?)\\:\\ destroy\\ (.+?)\\,\\ then\\ get\\ out\\ to\\ (.+?)\\.$",
-  "replace": "INCURSIÓN $t1¡Destruye $t2, entonces salir a $t3.",
+  "replace": "Incursión en $t1: destruye $t2 y luego sal hacia $t3.",
   "key": "destroy",
   "prefix": "",
   "contains": ""
@@ -4131,7 +4236,7 @@
  },
  {
   "regex": "^RAID\\ (.+?)\\:\\ DESTROY\\ (.+?)\\,\\ THEN\\ GET\\ OUT\\ TO\\ (.+?)\\.$",
-  "replace": "INCURSIÓN $t1¡DESTRUYE $t2, ENTONCES SALIR A $t3.",
+  "replace": "INCURSIÓN EN $t1: DESTRUYE $t2 Y LUEGO SAL HACIA $t3.",
   "key": "DESTROY",
   "prefix": "",
   "contains": ""
@@ -4306,14 +4411,14 @@
  },
  {
   "regex": "^([-+]?\\d+)\\ of\\ theirs\\ fell\\ inside\\ ([-+]?\\d+)\\ seconds([A-Za-z]{0,3})\\.$",
-  "replace": "$1 de ellos cayeron dentro $2 segundos.",
+  "replace": "$1 de ellos cayeron en $2 segundos.",
   "key": "theirs",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^([-+]?\\d+)\\ of\\ theirs\\ fell\\ inside\\ ([-+]?\\d+)\\ seconds(\\W.*?)\\.$",
-  "replace": "$1 de ellos cayeron dentro $2 segundos$t3.",
+  "replace": "$1 de ellos cayeron en $2 segundos$t3.",
   "key": "theirs",
   "prefix": "",
   "contains": ""
@@ -4334,14 +4439,14 @@
  },
  {
   "regex": "^([-+]?\\d+)\\ OF\\ THEIRS\\ FELL\\ INSIDE\\ ([-+]?\\d+)\\ SECONDS([A-Za-z]{0,3})\\.$",
-  "replace": "$1 DE ELLOS CAYERON DENTRO $2 SEGUNDOS.",
+  "replace": "$1 DE ELLOS CAYERON EN $2 SEGUNDOS.",
   "key": "THEIRS",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^([-+]?\\d+)\\ OF\\ THEIRS\\ FELL\\ INSIDE\\ ([-+]?\\d+)\\ SECONDS(\\W.*?)\\.$",
-  "replace": "$1 DE ELLOS CAYERON DENTRO $2 SEGUNDOS$t3.",
+  "replace": "$1 DE ELLOS CAYERON EN $2 SEGUNDOS$t3.",
   "key": "THEIRS",
   "prefix": "",
   "contains": ""
@@ -4558,14 +4663,14 @@
  },
  {
   "regex": "^([-+]?\\d+)\\ of\\ ours\\ fell\\ inside\\ ([-+]?\\d+)\\ seconds([A-Za-z]{0,3})\\.$",
-  "replace": "$1 nuestro cayó dentro $2 segundos.",
+  "replace": "$1 de los nuestros cayeron en $2 segundos.",
   "key": "inside",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^([-+]?\\d+)\\ of\\ ours\\ fell\\ inside\\ ([-+]?\\d+)\\ seconds(\\W.*?)\\.$",
-  "replace": "$1 nuestro cayó dentro $2 segundos$t3.",
+  "replace": "$1 de los nuestros cayeron en $2 segundos$t3.",
   "key": "inside",
   "prefix": "",
   "contains": ""
@@ -4586,28 +4691,28 @@
  },
  {
   "regex": "^When\\ the\\ work\\ at\\ (.+?)\\ is\\ destroyed$",
-  "replace": "Cuando el trabajo en $t1 es destruida",
+  "replace": "Cuando se destruya la obra de $t1",
   "key": "destroyed",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^([-+]?\\d+)\\ OF\\ OURS\\ FELL\\ INSIDE\\ ([-+]?\\d+)\\ SECONDS([A-Za-z]{0,3})\\.$",
-  "replace": "$1 NUESTRO CAYÓ DENTRO $2 SEGUNDOS.",
+  "replace": "$1 DE LOS NUESTROS CAYERON EN $2 SEGUNDOS.",
   "key": "INSIDE",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^([-+]?\\d+)\\ OF\\ OURS\\ FELL\\ INSIDE\\ ([-+]?\\d+)\\ SECONDS(\\W.*?)\\.$",
-  "replace": "$1 NUESTRO CAYÓ DENTRO $2 SEGUNDOS$t3.",
+  "replace": "$1 DE LOS NUESTROS CAYERON EN $2 SEGUNDOS$t3.",
   "key": "INSIDE",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^WHEN\\ THE\\ WORK\\ AT\\ (.+?)\\ IS\\ DESTROYED$",
-  "replace": "CUANDO EL TRABAJO EN $t1 ES DESTRUIDA",
+  "replace": "CUANDO SE DESTRUYA LA OBRA DE $t1",
   "key": "DESTROYED",
   "prefix": "",
   "contains": ""
@@ -4747,7 +4852,7 @@
  },
  {
   "regex": "^(.*?)\\,\\ (.*?)\\ of\\ theirs\\,\\ was\\ killed([A-Za-z]{0,3})\\ at\\ (.*?)\\.(.*?)$",
-  "replace": "$t1, $t2 de los suyos, fue asesinado AC $t4.$t5",
+  "replace": "$t1, $t2 de los suyos, murió a las $t4.$t5",
   "key": "theirs",
   "prefix": "",
   "contains": ""
@@ -4768,7 +4873,7 @@
  },
  {
   "regex": "^When\\ (.+?)\\ wounded\\ are\\ brought\\ out$",
-  "replace": "Cuándo $t1 heridos son sacados",
+  "replace": "Cuando se haya sacado a $t1 heridos",
   "key": "wounded",
   "prefix": "",
   "contains": ""
@@ -4803,7 +4908,7 @@
  },
  {
   "regex": "^(.*?)\\,\\ (.*?)\\ OF\\ THEIRS\\,\\ WAS\\ KILLED([A-Za-z]{0,3})\\ AT\\ (.*?)\\.(.*?)$",
-  "replace": "$t1, $t2 DE LOS SUYOS, FUE ASESINADO AC $t4.$t5",
+  "replace": "$t1, $t2 DE LOS SUYOS, MURIÓ A LAS $t4.$t5",
   "key": "THEIRS",
   "prefix": "",
   "contains": ""
@@ -4817,7 +4922,7 @@
  },
  {
   "regex": "^WHEN\\ (.+?)\\ WOUNDED\\ ARE\\ BROUGHT\\ OUT$",
-  "replace": "CUÁNDO $t1 HERIDOS SON SACADOS",
+  "replace": "CUANDO SE HAYA SACADO A $t1 HERIDOS",
   "key": "WOUNDED",
   "prefix": "",
   "contains": ""
@@ -4922,7 +5027,7 @@
  },
  {
   "regex": "^(.*?)\\ is\\ up\\,\\ built\\ in\\ the\\ battle\\.$",
-  "replace": "$t1 está levantado, construido en la batalla.",
+  "replace": "$t1 en pie, construido en la batalla.",
   "key": "battle",
   "prefix": "",
   "contains": ""
@@ -4985,7 +5090,7 @@
  },
  {
   "regex": "^(.*?)\\ IS\\ UP\\,\\ BUILT\\ IN\\ THE\\ BATTLE\\.$",
-  "replace": "$t1 ESTÁ LEVANTADO, CONSTRUIDO EN LA BATALLA.",
+  "replace": "$t1 EN PIE, CONSTRUIDO EN LA BATALLA.",
   "key": "BATTLE",
   "prefix": "",
   "contains": ""
@@ -5139,42 +5244,42 @@
  },
  {
   "regex": "^(.*?)\\ LEFT\\,\\ THE\\ AI\\ HAS\\ HIS\\ SQUAD$",
-  "replace": "$t1 IZQUIERDA, IA TIENE SU PELOTÓN",
+  "replace": "$t1 SE HA IDO; LA IA LLEVA SU PELOTÓN",
   "key": "SQUAD",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.*?)\\ is\\ the\\ last\\ squad\\ standing$",
-  "replace": "$t1 es el último equipo de pie",
+  "replace": "$t1 es el último pelotón en pie",
   "key": "standing",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.*?)\\ put\\ down\\ ([-+]?\\d+)\\ men\\ in\\ ([-+]?\\d+)\\ seconds([A-Za-z]{0,3})\\.$",
-  "replace": "$t1 Bájate $2 hombres en $3 segundos.",
+  "replace": "$t1 abatió a $2 hombres en $3 segundos.",
   "key": "down",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.*?)\\ put\\ down\\ ([-+]?\\d+)\\ men\\ in\\ ([-+]?\\d+)\\ seconds(\\W.*?)\\.$",
-  "replace": "$t1 Bájate $2 hombres en $3 segundos$t4.",
+  "replace": "$t1 abatió a $2 hombres en $3 segundos$t4.",
   "key": "down",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.*?)(.*?)\\ brought\\ (.*?)\\ back\\ on\\ his\\ feet([A-Za-z]{0,3})\\.$",
-  "replace": "$t1$t2 Traducido $t3 en sus pies.",
+  "replace": "$t1$t2 reanimó a $t3.",
   "key": "brought",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.*?)(.*?)\\ brought\\ (.*?)\\ back\\ on\\ his\\ feet(\\W.*?)\\.$",
-  "replace": "$t1$t2 Traducido $t3 en sus pies$t4.",
+  "replace": "$t1$t2 reanimó a $t3$t4.",
   "key": "brought",
   "prefix": "",
   "contains": ""
@@ -5202,7 +5307,7 @@
  },
  {
   "regex": "^ROOM\\ FOR\\ ([-+]?\\d+)\\ MEN\\ OF\\ YOUR\\ SHARE$",
-  "replace": "13 HORAS REUNIÓN PRIVADA SALA 5 $1 HOMBRES DE TU PARTE",
+  "replace": "QUEDA SITIO PARA $1 HOMBRES DE TU PARTE",
   "key": "SHARE",
   "prefix": "",
   "contains": ""
@@ -5251,35 +5356,35 @@
  },
  {
   "regex": "^(.*?)\\ IS\\ THE\\ LAST\\ SQUAD\\ STANDING$",
-  "replace": "$t1 ES EL ÚLTIMO EQUIPO DE PIE",
+  "replace": "$t1 ES EL ÚLTIMO PELOTÓN EN PIE",
   "key": "STANDING",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.*?)\\ PUT\\ DOWN\\ ([-+]?\\d+)\\ MEN\\ IN\\ ([-+]?\\d+)\\ SECONDS([A-Za-z]{0,3})\\.$",
-  "replace": "$t1 BÁJATE $2 HOMBRES EN $3 SEGUNDOS.",
+  "replace": "$t1 ABATIÓ A $2 HOMBRES EN $3 SEGUNDOS.",
   "key": "DOWN",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.*?)\\ PUT\\ DOWN\\ ([-+]?\\d+)\\ MEN\\ IN\\ ([-+]?\\d+)\\ SECONDS(\\W.*?)\\.$",
-  "replace": "$t1 BÁJATE $2 HOMBRES EN $3 SEGUNDOS$t4.",
+  "replace": "$t1 ABATIÓ A $2 HOMBRES EN $3 SEGUNDOS$t4.",
   "key": "DOWN",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.*?)(.*?)\\ BROUGHT\\ (.*?)\\ BACK\\ ON\\ HIS\\ FEET([A-Za-z]{0,3})\\.$",
-  "replace": "$t1$t2 TRADUCIDO $t3 EN SUS PIES.",
+  "replace": "$t1$t2 REANIMÓ A $t3.",
   "key": "BROUGHT",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.*?)(.*?)\\ BROUGHT\\ (.*?)\\ BACK\\ ON\\ HIS\\ FEET(\\W.*?)\\.$",
-  "replace": "$t1$t2 TRADUCIDO $t3 EN SUS PIES$t4.",
+  "replace": "$t1$t2 REANIMÓ A $t3$t4.",
   "key": "BROUGHT",
   "prefix": "",
   "contains": ""
@@ -5419,14 +5524,14 @@
  },
  {
   "regex": "^(.*?)\\ IS\\ LOST\\ \\ ·\\ \\ FALL\\ BACK\\ TO\\ (.*?)$",
-  "replace": "$t1 SE HA PERDIDO  ·  REGRESA A $t2",
+  "replace": "$t1: PERDIDO  ·  REPLIÉGATE A $t2",
   "key": "LOST",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^(.*?)\\ LEFT\\,\\ THE\\ AI\\ HAS\\ HIS\\ ARMY$",
-  "replace": "$t1 IZQUIERDA, IA TIENE SU EJÉRCITO",
+  "replace": "$t1 SE HA IDO; LA IA LLEVA SU EJÉRCITO",
   "key": "LEFT",
   "prefix": "",
   "contains": ""
@@ -5496,14 +5601,14 @@
  },
  {
   "regex": "^When\\ shots\\ are\\ fired\\ near\\ (.+?)$",
-  "replace": "Cuando se disparan disparos cerca $t1",
+  "replace": "Cuando se dispare cerca de $t1",
   "key": "shots",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^When\\ (.+?)\\ has\\ taken\\ (.+?)\\ prisoners$",
-  "replace": "Cuándo $t1 has taken $t2 PRISIONEROS",
+  "replace": "Cuando $t1 haya hecho $t2 prisioneros",
   "key": "prisoners",
   "prefix": "",
   "contains": ""
@@ -5538,14 +5643,14 @@
  },
  {
   "regex": "^WHEN\\ SHOTS\\ ARE\\ FIRED\\ NEAR\\ (.+?)$",
-  "replace": "CUANDO SE DISPARAN DISPAROS CERCA $t1",
+  "replace": "CUANDO SE DISPARE CERCA DE $t1",
   "key": "SHOTS",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^WHEN\\ (.+?)\\ HAS\\ TAKEN\\ (.+?)\\ PRISONERS$",
-  "replace": "CUÁNDO $t1 HAS TAKEN $t2 PRISIONEROS",
+  "replace": "CUANDO $t1 HAYA HECHO $t2 PRISIONEROS",
   "key": "PRISONERS",
   "prefix": "",
   "contains": ""
@@ -5832,7 +5937,7 @@
  },
  {
   "regex": "^(.*?)\\ \\ ·\\ \\ NEEDS\\ TWO\\ RIFLEMEN$",
-  "replace": "$t1  ·  NECESITA DOS HOMBRES DE FUSIL",
+  "replace": "$t1  ·  NECESITA DOS FUSILEROS",
   "key": "RIFLEMEN",
   "prefix": "",
   "contains": ""
@@ -6112,7 +6217,7 @@
  },
  {
   "regex": "^(.*?)\\ TOOK\\ THE\\ SUPPLY\\ DROP$",
-  "replace": "$t1 TOMÓ LA GOTA DE SUMINISTRO",
+  "replace": "$t1 SE HA HECHO CON LOS SUMINISTROS",
   "key": "SUPPLY",
   "prefix": "",
   "contains": ""
@@ -6175,7 +6280,7 @@
  },
  {
   "regex": "^We\\ lost\\ our\\ hold\\ on\\ (.*?)\\.$",
-  "replace": "Perdimos nuestro control $t1.",
+  "replace": "Perdimos el control de $t1.",
   "key": "lost",
   "prefix": "",
   "contains": ""
@@ -6189,7 +6294,7 @@
  },
  {
   "regex": "^When\\ (.+?)\\ is\\ down\\ to\\ half$",
-  "replace": "Cuándo $t1 Está a la mitad",
+  "replace": "Cuando $t1 esté a la mitad",
   "key": "When",
   "prefix": "",
   "contains": ""
@@ -6266,7 +6371,7 @@
  },
  {
   "regex": "^WHEN\\ (.+?)\\ IS\\ DOWN\\ TO\\ HALF$",
-  "replace": "CUÁNDO $t1 ESTÁ A LA MITAD",
+  "replace": "CUANDO $t1 ESTÉ A LA MITAD",
   "key": "WHEN",
   "prefix": "",
   "contains": ""
@@ -6301,7 +6406,7 @@
  },
  {
   "regex": "^WE\\ LOST\\ OUR\\ HOLD\\ ON\\ (.*?)\\.$",
-  "replace": "PERDIMOS NUESTRO CONTROL $t1.",
+  "replace": "PERDIMOS EL CONTROL DE $t1.",
   "key": "LOST",
   "prefix": "",
   "contains": ""
@@ -6413,7 +6518,7 @@
  },
  {
   "regex": "^When\\ (.+?)\\ sees\\ the\\ enemy$",
-  "replace": "Cuándo $t1 ve al enemigo",
+  "replace": "Cuando $t1 vea al enemigo",
   "key": "enemy",
   "prefix": "",
   "contains": ""
@@ -6455,7 +6560,7 @@
  },
  {
   "regex": "^WHEN\\ (.+?)\\ SEES\\ THE\\ ENEMY$",
-  "replace": "CUÁNDO $t1 VE AL ENEMIGO",
+  "replace": "CUANDO $t1 VEA AL ENEMIGO",
   "key": "ENEMY",
   "prefix": "",
   "contains": ""
@@ -7148,7 +7253,7 @@
  },
  {
   "regex": "^(.*?)\\,\\ (.*?)(.*?)\\,\\ was\\ killed([A-Za-z]{0,3})\\ at\\ (.*?)\\.(.*?)$",
-  "replace": "$t1, $t2$t3, fue asesinado AC $t5.$t6",
+  "replace": "$t1, $t2$t3, murió a las $t5.$t6",
   "key": "was",
   "prefix": "",
   "contains": ""
@@ -7218,7 +7323,7 @@
  },
  {
   "regex": "^(.*?)\\,\\ (.*?)(.*?)\\,\\ WAS\\ KILLED([A-Za-z]{0,3})\\ AT\\ (.*?)\\.(.*?)$",
-  "replace": "$t1, $t2$t3, FUE ASESINADO AC $t5.$t6",
+  "replace": "$t1, $t2$t3, MURIÓ A LAS $t5.$t6",
   "key": "WAS",
   "prefix": "",
   "contains": ""
@@ -7582,7 +7687,7 @@
  },
  {
   "regex": "^Get\\ your\\ men\\ to\\ (.+?)\\.$",
-  "replace": "Consigue a tus hombres $t1.",
+  "replace": "Lleva a tus hombres a $t1.",
   "key": "your",
   "prefix": "",
   "contains": ""
@@ -7680,7 +7785,7 @@
  },
  {
   "regex": "^GET\\ YOUR\\ MEN\\ TO\\ (.+?)\\.$",
-  "replace": "CONSIGUE A TUS HOMBRES $t1.",
+  "replace": "LLEVA A TUS HOMBRES A $t1.",
   "key": "YOUR",
   "prefix": "",
   "contains": ""
@@ -7883,7 +7988,7 @@
  },
  {
   "regex": "^When\\ (.+?)\\ men\\ enter\\ (.+?)$",
-  "replace": "Cuándo $t1 Hombres entren $t2",
+  "replace": "Cuando hombres de $t1 entren en $t2",
   "key": "enter",
   "prefix": "",
   "contains": ""
@@ -7967,7 +8072,7 @@
  },
  {
   "regex": "^WHEN\\ (.+?)\\ MEN\\ ENTER\\ (.+?)$",
-  "replace": "CUÁNDO $t1 HOMBRES ENTREN $t2",
+  "replace": "CUANDO HOMBRES DE $t1 ENTREN EN $t2",
   "key": "ENTER",
   "prefix": "",
   "contains": ""
@@ -8023,7 +8128,7 @@
  },
  {
   "regex": "^(.*?)\\ IS\\ ON\\ (.*?)\\ ALREADY\\.$",
-  "replace": "$t1 ESTÁ ENCENDIDA $t2 YA.",
+  "replace": "$t1 YA ESTÁ ASIGNADA A $t2.",
   "key": "ALREADY",
   "prefix": "",
   "contains": ""
@@ -8289,7 +8394,7 @@
  },
  {
   "regex": "^Brought\\ ([-+]?\\d+)\\ (.*?)\\ back$",
-  "replace": "Traje $1 $t2 ATRÁS",
+  "replace": "reanimó a $1 $t2",
   "key": "Brought",
   "prefix": "",
   "contains": ""
@@ -8380,14 +8485,14 @@
  },
  {
   "regex": "^When\\ (.+?)\\ reaches\\ (.+?)$",
-  "replace": "Cuándo $t1 ALCANZA A $t2",
+  "replace": "Cuando $t1 llegue a $t2",
   "key": "reaches",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^brought\\ ([-+]?\\d+)\\ (.*?)\\ back$",
-  "replace": "Traducido $1 $t2 ATRÁS",
+  "replace": "reanimó a $1 $t2",
   "key": "brought",
   "prefix": "",
   "contains": ""
@@ -8408,7 +8513,7 @@
  },
  {
   "regex": "^(.+?)\\ shells\\ (.+?)\\ for\\ (.+?)\\.$",
-  "replace": "$t1 MUNIC $t2 para $t3.",
+  "replace": "$t1 bombardea $t2 durante $t3.",
   "key": "shells",
   "prefix": "",
   "contains": ""
@@ -8485,7 +8590,7 @@
  },
  {
   "regex": "^WHEN\\ (.+?)\\ REACHES\\ (.+?)$",
-  "replace": "CUÁNDO $t1 ALCANZA A $t2",
+  "replace": "CUANDO $t1 LLEGUE A $t2",
   "key": "REACHES",
   "prefix": "",
   "contains": ""
@@ -8499,7 +8604,7 @@
  },
  {
   "regex": "^(.+?)\\ SHELLS\\ (.+?)\\ FOR\\ (.+?)\\.$",
-  "replace": "$t1 MUNIC $t2 PARA $t3.",
+  "replace": "$t1 BOMBARDEA $t2 DURANTE $t3.",
   "key": "SHELLS",
   "prefix": "",
   "contains": ""
@@ -8520,7 +8625,7 @@
  },
  {
   "regex": "^BROUGHT\\ ([-+]?\\d+)\\ (.*?)\\ BACK$",
-  "replace": "TRAJE $1 $t2 ATRÁS",
+  "replace": "REANIMÓ A $1 $t2",
   "key": "BROUGHT",
   "prefix": "",
   "contains": ""
@@ -8618,14 +8723,14 @@
  },
  {
   "regex": "^When\\ (.+?)\\ is\\ done$",
-  "replace": "Cuándo $t1 se hace",
+  "replace": "Cuando se cumpla $t1",
   "key": "When",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^When\\ (.+?)\\ is\\ gone$",
-  "replace": "Cuándo $t1 Se ha ido",
+  "replace": "Cuando ya no quede $t1",
   "key": "When",
   "prefix": "",
   "contains": ""
@@ -8681,14 +8786,14 @@
  },
  {
   "regex": "^WHEN\\ (.+?)\\ IS\\ DONE$",
-  "replace": "CUÁNDO $t1 SE HACE",
+  "replace": "CUANDO SE CUMPLA $t1",
   "key": "WHEN",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^WHEN\\ (.+?)\\ IS\\ GONE$",
-  "replace": "CUÁNDO $t1 SE HA IDO",
+  "replace": "CUANDO YA NO QUEDE $t1",
   "key": "WHEN",
   "prefix": "",
   "contains": ""
@@ -8737,7 +8842,7 @@
  },
  {
   "regex": "^(.*?)\\ IS\\ BACK\\ ON\\ (.*?)\\.$",
-  "replace": "$t1 ESTÁ DE VUELTA $t2.",
+  "replace": "$t1 VUELVE A ESTAR EN $t2.",
   "key": "BACK",
   "prefix": "",
   "contains": ""
@@ -8926,28 +9031,28 @@
  },
  {
   "regex": "^When\\ (.+?)\\ breaks$",
-  "replace": "Cuándo $t1 descansos",
+  "replace": "Cuando $t1 se desmoralice",
   "key": "breaks",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^When\\ (.+?)\\ holds\\ (.+?)$",
-  "replace": "Cuándo $t1 ostenciones $t2",
+  "replace": "Cuando $t1 controle $t2",
   "key": "holds",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^When\\ (.+?)\\ loses\\ (.+?)$",
-  "replace": "Cuándo $t1 pérdida $t2",
+  "replace": "Cuando $t1 pierda $t2",
   "key": "loses",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^When\\ (.+?)\\ begins$",
-  "replace": "Cuándo $t1 Comienza",
+  "replace": "Cuando empiece $t1",
   "key": "begins",
   "prefix": "",
   "contains": ""
@@ -9003,28 +9108,28 @@
  },
  {
   "regex": "^WHEN\\ (.+?)\\ BREAKS$",
-  "replace": "CUÁNDO $t1 DESCANSOS",
+  "replace": "CUANDO $t1 SE DESMORALICE",
   "key": "BREAKS",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^WHEN\\ (.+?)\\ HOLDS\\ (.+?)$",
-  "replace": "CUÁNDO $t1 OSTENCIONES $t2",
+  "replace": "CUANDO $t1 CONTROLE $t2",
   "key": "HOLDS",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^WHEN\\ (.+?)\\ LOSES\\ (.+?)$",
-  "replace": "CUÁNDO $t1 PÉRDIDA $t2",
+  "replace": "CUANDO $t1 PIERDA $t2",
   "key": "LOSES",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^WHEN\\ (.+?)\\ BEGINS$",
-  "replace": "CUÁNDO $t1 COMIENZA",
+  "replace": "CUANDO EMPIECE $t1",
   "key": "BEGINS",
   "prefix": "",
   "contains": ""
@@ -9115,7 +9220,7 @@
  },
  {
   "regex": "^(.*?)\\ has\\ left\\ (.*?)\\.$",
-  "replace": "$t1 se ha ido $t2.",
+  "replace": "$t1 ha salido de $t2.",
   "key": "left",
   "prefix": "",
   "contains": ""
@@ -9248,14 +9353,14 @@
  },
  {
   "regex": "^When\\ (.+?)\\ fails$",
-  "replace": "Cuándo $t1 fallas",
+  "replace": "Cuando fracase $t1",
   "key": "fails",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^When\\ (.+?)\\ is\\ on$",
-  "replace": "Cuándo $t1 está encendida",
+  "replace": "Cuando $t1 esté activo",
   "key": "When",
   "prefix": "",
   "contains": ""
@@ -9297,7 +9402,7 @@
  },
  {
   "regex": "^(.*?)\\ HAS\\ LEFT\\ (.*?)\\.$",
-  "replace": "$t1 SE HA IDO $t2.",
+  "replace": "$t1 HA SALIDO DE $t2.",
   "key": "LEFT",
   "prefix": "",
   "contains": ""
@@ -9339,14 +9444,14 @@
  },
  {
   "regex": "^WHEN\\ (.+?)\\ FAILS$",
-  "replace": "CUÁNDO $t1 FALLAS",
+  "replace": "CUANDO FRACASE $t1",
   "key": "FAILS",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^WHEN\\ (.+?)\\ IS\\ ON$",
-  "replace": "CUÁNDO $t1 ESTÁ ENCENDIDA",
+  "replace": "CUANDO $t1 ESTÉ ACTIVO",
   "key": "WHEN",
   "prefix": "",
   "contains": ""
@@ -9584,14 +9689,14 @@
  },
  {
   "regex": "^JR\\ SGT\\ (.*?)\\ \\ \\ (.*?)$",
-  "replace": "SARGENTO $t1   $t2",
+  "replace": "CBO 1.º $t1   $t2",
   "key": "SGT",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^SR\\ SGT\\ (.*?)\\ \\ \\ (.*?)$",
-  "replace": "SARGENTO 1.º $t1   $t2",
+  "replace": "SGTO 1.º $t1   $t2",
   "key": "SGT",
   "prefix": "",
   "contains": ""
@@ -9913,7 +10018,7 @@
  },
  {
   "regex": "^(.*?)\\ is\\ gone\\.$",
-  "replace": "$t1 Se ha ido.",
+  "replace": "$t1 ya no está.",
   "key": "gone",
   "prefix": "",
   "contains": ""
@@ -9990,7 +10095,7 @@
  },
  {
   "regex": "^Put\\ down\\ ([-+]?\\d+)$",
-  "replace": "¡Baja $1",
+  "replace": "$1 bajas",
   "key": "down",
   "prefix": "",
   "contains": ""
@@ -10039,7 +10144,7 @@
  },
  {
   "regex": "^put\\ down\\ ([-+]?\\d+)$",
-  "replace": "Bájate $1",
+  "replace": "$1 bajas",
   "key": "down",
   "prefix": "",
   "contains": ""
@@ -10102,7 +10207,7 @@
  },
  {
   "regex": "^(.*?)\\ IS\\ GONE\\.$",
-  "replace": "$t1 SE HA IDO.",
+  "replace": "$t1 YA NO ESTÁ.",
   "key": "GONE",
   "prefix": "",
   "contains": ""
@@ -10200,7 +10305,7 @@
  },
  {
   "regex": "^PUT\\ DOWN\\ ([-+]?\\d+)$",
-  "replace": "¡BAJA $1",
+  "replace": "$1 BAJAS",
   "key": "DOWN",
   "prefix": "",
   "contains": ""
@@ -10396,7 +10501,7 @@
  },
  {
   "regex": "^(.+?)\\ holds\\ (.+?)\\.$",
-  "replace": "$t1 ostenciones $t2.",
+  "replace": "$t1 defiende $t2.",
   "key": "holds",
   "prefix": "",
   "contains": ""
@@ -10452,7 +10557,7 @@
  },
  {
   "regex": "^(.+?)\\ HOLDS\\ (.+?)\\.$",
-  "replace": "$t1 OSTENCIONES $t2.",
+  "replace": "$t1 DEFIENDE $t2.",
   "key": "HOLDS",
   "prefix": "",
   "contains": ""
@@ -10564,14 +10669,14 @@
  },
  {
   "regex": "^1LT\\ (.*?)\\ \\ \\ (.*?)$",
-  "replace": "1TTE $t1   $t2",
+  "replace": "TTE $t1   $t2",
   "key": "LT",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^2LT\\ (.*?)\\ \\ \\ (.*?)$",
-  "replace": "2TTE $t1   $t2",
+  "replace": "ALF $t1   $t2",
   "key": "LT",
   "prefix": "",
   "contains": ""
@@ -10606,7 +10711,7 @@
  },
  {
   "regex": "^JR\\ SGT\\ (.*?)$",
-  "replace": "SARGENTO $t1",
+  "replace": "CBO 1.º $t1",
   "key": "SGT",
   "prefix": "",
   "contains": ""
@@ -10662,7 +10767,7 @@
  },
  {
   "regex": "^SR\\ SGT\\ (.*?)$",
-  "replace": "SARGENTO 1.º $t1",
+  "replace": "SGTO 1.º $t1",
   "key": "SGT",
   "prefix": "",
   "contains": ""
@@ -11285,7 +11390,7 @@
  },
  {
   "regex": "^(.*?)\\ lost$",
-  "replace": "$t1 DERROTAS",
+  "replace": "$t1 perdido",
   "key": "lost",
   "prefix": "",
   "contains": ""
@@ -11404,7 +11509,7 @@
  },
  {
   "regex": "^(.*?)\\ LOST$",
-  "replace": "$t1 DERROTAS",
+  "replace": "$t1 PERDIDO",
   "key": "LOST",
   "prefix": "",
   "contains": ""
@@ -11474,14 +11579,14 @@
  },
  {
   "regex": "^1LT\\ (.*?)$",
-  "replace": "1TTE $t1",
+  "replace": "TTE $t1",
   "key": "LT",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^2LT\\ (.*?)$",
-  "replace": "2TTE $t1",
+  "replace": "ALF $t1",
   "key": "LT",
   "prefix": "",
   "contains": ""
@@ -12141,6 +12246,27 @@
   "regex": "^([-+]?\\d+)\\ \\ \\(([-+]?\\d+)\\ m\\ of\\ trench\\)$",
   "replace": "$1  ($2 m de trinchera)",
   "key": "trench",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^([-+]?\\d+)\\ MEN\\ \\ \\ 1\\ VEHICLE$",
+  "replace": "$1 HOMBRES   1 VEHÍCULO",
+  "key": "VEHICLE",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^1\\ MAN\\ \\ \\ 1\\ VEHICLE$",
+  "replace": "1 HOMBRE   1 VEHÍCULO",
+  "key": "VEHICLE",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^1\\ MAN\\ \\ \\ ([-+]?\\d+)\\ VEHICLES$",
+  "replace": "1 HOMBRE   $1 VEHÍCULOS",
+  "key": "VEHICLES",
   "prefix": "",
   "contains": ""
  },
@@ -14175,8 +14301,15 @@
   "contains": ""
  },
  {
+  "regex": "^([-+]?\\d+)\\ left$",
+  "replace": "quedan $1",
+  "key": "left",
+  "prefix": "",
+  "contains": ""
+ },
+ {
   "regex": "^(.*?)\\ left$",
-  "replace": "$t1 se ha ido",
+  "replace": "quedan $t1",
   "key": "left",
   "prefix": "",
   "contains": ""
@@ -14722,7 +14855,7 @@
  },
  {
   "regex": "^CLICK\\ TO\\ PUT\\ DOWN\\ A\\ (.*?)\\ FOR\\ (.*?):\\ (.*?)\\.\\ (.*?)\\ RIGHT\\-CLICK\\ PUTS\\ IT\\ AWAY\\.$",
-  "replace": "Haz clic para colocar un $t1 para $t2: $t3. $t4 El clic derecho lo retira.",
+  "replace": "CLIC PARA COLOCAR $t1 PARA $t2: $t3. $t4 EL CLIC DERECHO LO RETIRA.",
   "key": "AWAY",
   "prefix": "",
   "contains": ""
@@ -16408,8 +16541,15 @@
   "contains": ""
  },
  {
+  "regex": "^([-+]?\\d+)\\ LEFT$",
+  "replace": "QUEDAN $1",
+  "key": "LEFT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
   "regex": "^(.*?)\\ LEFT$",
-  "replace": "$t1 se ha ido",
+  "replace": "QUEDAN $t1",
   "key": "LEFT",
   "prefix": "",
   "contains": ""
