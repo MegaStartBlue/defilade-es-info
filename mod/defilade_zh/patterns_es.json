@@ -1,5 +1,47 @@
 [
  {
+  "regex": "^(\\d+)\\ of\\ (\\d+)\\ accepted\\.\\ The\\ match\\ starts\\ once\\ everyone\\ has\\.$",
+  "replace": "Han aceptado $1 de $2. La partida empieza cuando acepten todos.",
+  "key": "accepted",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^The\\ match\\ runs\\ on\\ (.+)'s\\ computer,\\ about\\ (\\d+)\\ ms\\ from\\ you\\.$",
+  "replace": "La partida se aloja en el equipo de $1, a unos $2 ms de ti.",
+  "key": "runs",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^The\\ match\\ runs\\ on\\ (.+)'s\\ computer\\.$",
+  "replace": "La partida se aloja en el equipo de $1.",
+  "key": "runs",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^In\\ a\\ room:\\ waiting\\ for\\ (\\d+)\\ more\\ players\\ \\.\\.\\.$",
+  "replace": "En una sala: faltan $1 jugadores ...",
+  "key": "In",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^In\\ a\\ room:\\ waiting\\ for\\ 1\\ more\\ player\\ \\.\\.\\.$",
+  "replace": "En una sala: falta 1 jugador ...",
+  "key": "In",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^FINDING\\ (\\S+)\\ \\ ·\\ \\ (.+?)\\ \\ ·\\ \\ (.+?)\\ \\ ·\\ \\ (\\d+:\\d\\d)$",
+  "replace": "BUSCANDO $1  ·  $t2  ·  $t3  ·  $4",
+  "key": "FINDING",
+  "prefix": "",
+  "contains": ""
+ },
+ {
   "regex": "^LTC\\ (\\S+)$",
   "replace": "TCOL $1",
   "key": "LTC",
@@ -19255,5 +19297,971 @@
   "key": "STRIP",
   "prefix": "",
   "contains": "  AIR "
+ },
+ {
+  "regex": "^([-+]?\\d+\\.\\d+)\\ ms\\ a\\ frame\\ ·\\ worst\\ ([-+]?\\d+\\.\\d+)\\ ms$",
+  "replace": "$1 ms/fotograma · máx. $2 ms",
+  "key": "worst",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.*?)\\ is\\ on\\ (.*?)\\ already\\.$",
+  "replace": "$t1 ya está asignada a $t2.",
+  "key": "already",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^A\\ medic\\ has\\ him\\ up\\ in\\ ([-+]?\\d+\\.\\d+)\\ s,\\ anyone\\ else\\ ([-+]?\\d+\\.\\d+)\\ s$",
+  "replace": "Un médico lo tiene arriba $1 s, cualquier otro $2 s",
+  "key": "medic",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^ON:\\ (.*?)\\ ·\\ BUILT\\ IN\\ ([-+]?\\d+\\.\\d+)\\ S$",
+  "replace": "MAPA · $t1 · $2 S",
+  "key": "BUILT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^([-+]?\\d+\\.\\d+)\\ MS\\ A\\ FRAME\\ ·\\ WORST\\ ([-+]?\\d+\\.\\d+)\\ MS$",
+  "replace": "$1 ms/fotograma · máx. $2 ms",
+  "key": "WORST",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^\\.\\ The\\ last\\ map\\ took\\ ([-+]?\\d+\\.\\d+)\\ s$",
+  "replace": ". El último mapa tardó $1 s",
+  "key": "last",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^\\.\\ THE\\ LAST\\ MAP\\ TOOK\\ ([-+]?\\d+\\.\\d+)\\ S$",
+  "replace": ". EL ÚLTIMO MAPA TARDÓ $1 S",
+  "key": "TOOK",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^poses\\ ([-+]?\\d+\\.\\d+)\\ ·\\ animation\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "posturas $1 · animación $2",
+  "key": "poses",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^poses\\ ([-+]?\\d+\\.\\d+)\\ ·\\ movement\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "posturas $1 · movimiento $2",
+  "key": "poses",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^poses\\ ([-+]?\\d+\\.\\d+)\\ ·\\ their\\ ticks'\\ effects\\ landing\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "posturas $1 · efectos $2",
+  "key": "poses",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^animation\\ ([-+]?\\d+\\.\\d+)\\ ·\\ movement\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "animación $1 · movimiento $2",
+  "key": "animation",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^animation\\ ([-+]?\\d+\\.\\d+)\\ ·\\ their\\ ticks'\\ effects\\ landing\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "animación $1 · efectos $2",
+  "key": "animation",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^movement\\ ([-+]?\\d+\\.\\d+)\\ ·\\ their\\ ticks'\\ effects\\ landing\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "movimiento $1 · efectos $2",
+  "key": "movement",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^poses\\ ([-+]?\\d+\\.\\d+)\\ ·\\ animation\\ ([-+]?\\d+\\.\\d+)\\ ·\\ movement\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "posturas $1 · animación $2 · movimiento $3",
+  "key": "poses",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^poses\\ ([-+]?\\d+\\.\\d+)\\ ·\\ animation\\ ([-+]?\\d+\\.\\d+)\\ ·\\ their\\ ticks'\\ effects\\ landing\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "posturas $1 · animación $2 · efectos $3",
+  "key": "poses",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^poses\\ ([-+]?\\d+\\.\\d+)\\ ·\\ movement\\ ([-+]?\\d+\\.\\d+)\\ ·\\ their\\ ticks'\\ effects\\ landing\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "posturas $1 · movimiento $2 · efectos $3",
+  "key": "poses",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^animation\\ ([-+]?\\d+\\.\\d+)\\ ·\\ movement\\ ([-+]?\\d+\\.\\d+)\\ ·\\ their\\ ticks'\\ effects\\ landing\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "animación $1 · movimiento $2 · efectos $3",
+  "key": "animation",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^poses\\ ([-+]?\\d+\\.\\d+)\\ ·\\ animation\\ ([-+]?\\d+\\.\\d+)\\ ·\\ movement\\ ([-+]?\\d+\\.\\d+)\\ ·\\ their\\ ticks'\\ effects\\ landing\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "posturas $1 · animación $2 · movimiento $3 · efectos $4",
+  "key": "poses",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sight\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · visión $2",
+  "key": "acting",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · decisiones $2",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · rutas $2",
+  "key": "acting",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · riesgo $2",
+  "key": "acting",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · pelotones $2",
+  "key": "acting",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "visión $1 · decisiones $2",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "visión $1 · rutas $2",
+  "key": "sight",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "visión $1 · riesgo $2",
+  "key": "danger",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "visión $1 · pelotones $2",
+  "key": "sight",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "decisiones $1 · rutas $2",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "decisiones $1 · riesgo $2",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "decisiones $1 · pelotones $2",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "rutas $1 · riesgo $2",
+  "key": "danger",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "rutas $1 · pelotones $2",
+  "key": "paths",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^danger\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "riesgo $1 · pelotones $2",
+  "key": "danger",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · visión $2 · decisiones $3",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · visión $2 · rutas $3",
+  "key": "acting",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · visión $2 · riesgo $3",
+  "key": "acting",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · visión $2 · pelotones $3",
+  "key": "acting",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · decisiones $2 · rutas $3",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · decisiones $2 · riesgo $3",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · decisiones $2 · pelotones $3",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · rutas $2 · riesgo $3",
+  "key": "acting",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · rutas $2 · pelotones $3",
+  "key": "acting",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · riesgo $2 · pelotones $3",
+  "key": "acting",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "visión $1 · decisiones $2 · rutas $3",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "visión $1 · decisiones $2 · riesgo $3",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "visión $1 · decisiones $2 · pelotones $3",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "visión $1 · rutas $2 · riesgo $3",
+  "key": "danger",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "visión $1 · rutas $2 · pelotones $3",
+  "key": "sight",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "visión $1 · riesgo $2 · pelotones $3",
+  "key": "danger",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "decisiones $1 · rutas $2 · riesgo $3",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "decisiones $1 · rutas $2 · pelotones $3",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "decisiones $1 · riesgo $2 · pelotones $3",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "rutas $1 · riesgo $2 · pelotones $3",
+  "key": "danger",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · visión $2 · decisiones $3 · rutas $4",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · visión $2 · decisiones $3 · riesgo $4",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · visión $2 · decisiones $3 · pelotones $4",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · visión $2 · rutas $3 · riesgo $4",
+  "key": "acting",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · visión $2 · rutas $3 · pelotones $4",
+  "key": "acting",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · visión $2 · riesgo $3 · pelotones $4",
+  "key": "acting",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · decisiones $2 · rutas $3 · riesgo $4",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · decisiones $2 · rutas $3 · pelotones $4",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · decisiones $2 · riesgo $3 · pelotones $4",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · rutas $2 · riesgo $3 · pelotones $4",
+  "key": "acting",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "visión $1 · decisiones $2 · rutas $3 · riesgo $4",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "visión $1 · decisiones $2 · rutas $3 · pelotones $4",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "visión $1 · decisiones $2 · riesgo $3 · pelotones $4",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "visión $1 · rutas $2 · riesgo $3 · pelotones $4",
+  "key": "danger",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "decisiones $1 · rutas $2 · riesgo $3 · pelotones $4",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · visión $2 · decisiones $3 · rutas $4 · riesgo $5",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · visión $2 · decisiones $3 · rutas $4 · pelotones $5",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · visión $2 · decisiones $3 · riesgo $4 · pelotones $5",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · visión $2 · rutas $3 · riesgo $4 · pelotones $5",
+  "key": "acting",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · decisiones $2 · rutas $3 · riesgo $4 · pelotones $5",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "visión $1 · decisiones $2 · rutas $3 · riesgo $4 · pelotones $5",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^acting\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sight\\ ([-+]?\\d+\\.\\d+)\\ ·\\ decisions\\ ([-+]?\\d+\\.\\d+)\\ ·\\ paths\\ ([-+]?\\d+\\.\\d+)\\ ·\\ danger\\ ([-+]?\\d+\\.\\d+)\\ ·\\ squads\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "acciones $1 · visión $2 · decisiones $3 · rutas $4 · riesgo $5 · pelotones $6",
+  "key": "decisions",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^driving\\ ([-+]?\\d+\\.\\d+)\\ ·\\ plans\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "conducción $1 · planes $2",
+  "key": "plans",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^driving\\ ([-+]?\\d+\\.\\d+)\\ ·\\ guns\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "conducción $1 · armas $2",
+  "key": "driving",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^driving\\ ([-+]?\\d+\\.\\d+)\\ ·\\ helicopters\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "conducción $1 · helicópteros $2",
+  "key": "helicopters",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^plans\\ ([-+]?\\d+\\.\\d+)\\ ·\\ guns\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "planes $1 · armas $2",
+  "key": "plans",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^plans\\ ([-+]?\\d+\\.\\d+)\\ ·\\ helicopters\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "planes $1 · helicópteros $2",
+  "key": "helicopters",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^guns\\ ([-+]?\\d+\\.\\d+)\\ ·\\ helicopters\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "armas $1 · helicópteros $2",
+  "key": "helicopters",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^driving\\ ([-+]?\\d+\\.\\d+)\\ ·\\ plans\\ ([-+]?\\d+\\.\\d+)\\ ·\\ guns\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "conducción $1 · planes $2 · armas $3",
+  "key": "plans",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^driving\\ ([-+]?\\d+\\.\\d+)\\ ·\\ plans\\ ([-+]?\\d+\\.\\d+)\\ ·\\ helicopters\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "conducción $1 · planes $2 · helicópteros $3",
+  "key": "helicopters",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^driving\\ ([-+]?\\d+\\.\\d+)\\ ·\\ guns\\ ([-+]?\\d+\\.\\d+)\\ ·\\ helicopters\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "conducción $1 · armas $2 · helicópteros $3",
+  "key": "helicopters",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^plans\\ ([-+]?\\d+\\.\\d+)\\ ·\\ guns\\ ([-+]?\\d+\\.\\d+)\\ ·\\ helicopters\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "planes $1 · armas $2 · helicópteros $3",
+  "key": "helicopters",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^driving\\ ([-+]?\\d+\\.\\d+)\\ ·\\ plans\\ ([-+]?\\d+\\.\\d+)\\ ·\\ guns\\ ([-+]?\\d+\\.\\d+)\\ ·\\ helicopters\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "conducción $1 · planes $2 · armas $3 · helicópteros $4",
+  "key": "helicopters",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^shells\\ and\\ rockets\\ ([-+]?\\d+\\.\\d+)\\ ·\\ blasts\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "proyectiles $1 · explosiones $2",
+  "key": "blasts",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^shells\\ and\\ rockets\\ ([-+]?\\d+\\.\\d+)\\ ·\\ blood\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "proyectiles $1 · sangre $2",
+  "key": "blood",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^shells\\ and\\ rockets\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sparks\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "proyectiles $1 · chispas $2",
+  "key": "sparks",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^blasts\\ ([-+]?\\d+\\.\\d+)\\ ·\\ blood\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "explosiones $1 · sangre $2",
+  "key": "blasts",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^blasts\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sparks\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "explosiones $1 · chispas $2",
+  "key": "blasts",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^blood\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sparks\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "sangre $1 · chispas $2",
+  "key": "sparks",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^shells\\ and\\ rockets\\ ([-+]?\\d+\\.\\d+)\\ ·\\ blasts\\ ([-+]?\\d+\\.\\d+)\\ ·\\ blood\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "proyectiles $1 · explosiones $2 · sangre $3",
+  "key": "blasts",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^shells\\ and\\ rockets\\ ([-+]?\\d+\\.\\d+)\\ ·\\ blasts\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sparks\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "proyectiles $1 · explosiones $2 · chispas $3",
+  "key": "blasts",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^shells\\ and\\ rockets\\ ([-+]?\\d+\\.\\d+)\\ ·\\ blood\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sparks\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "proyectiles $1 · sangre $2 · chispas $3",
+  "key": "sparks",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^blasts\\ ([-+]?\\d+\\.\\d+)\\ ·\\ blood\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sparks\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "explosiones $1 · sangre $2 · chispas $3",
+  "key": "blasts",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^shells\\ and\\ rockets\\ ([-+]?\\d+\\.\\d+)\\ ·\\ blasts\\ ([-+]?\\d+\\.\\d+)\\ ·\\ blood\\ ([-+]?\\d+\\.\\d+)\\ ·\\ sparks\\ ([-+]?\\d+\\.\\d+)$",
+  "replace": "proyectiles $1 · explosiones $2 · sangre $3 · chispas $4",
+  "key": "blasts",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.*?)\\ ·\\ ([-+]?\\d+\\.\\d+)\\ km\\ ·\\ ([-+]?\\d+)\\ city\\ ·\\ ([-+]?\\d+)\\ town\\ ·\\ ([-+]?\\d+)\\ river\\.\\ Code\\ (.*?)\\.$",
+  "replace": "$t1 · $2 km · $3 ciudad · $4 pueblo · $5 río. Código $t6.",
+  "key": "river",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.*?)\\ ·\\ ([-+]?\\d+\\.\\d+)\\ km\\ ·\\ ([-+]?\\d+)\\ city\\ ·\\ ([-+]?\\d+)\\ town\\ ·\\ ([-+]?\\d+)\\ rivers\\.\\ Code\\ (.*?)\\.$",
+  "replace": "$t1 · $2 km · $3 ciudad · $4 pueblo · $5 ríos. Código $t6.",
+  "key": "rivers",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.*?)\\ ·\\ ([-+]?\\d+\\.\\d+)\\ km\\ ·\\ ([-+]?\\d+)\\ city\\ ·\\ ([-+]?\\d+)\\ towns\\ ·\\ ([-+]?\\d+)\\ river\\.\\ Code\\ (.*?)\\.$",
+  "replace": "$t1 · $2 km · $3 ciudad · $4 pueblos · $5 río. Código $t6.",
+  "key": "river",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.*?)\\ ·\\ ([-+]?\\d+\\.\\d+)\\ km\\ ·\\ ([-+]?\\d+)\\ city\\ ·\\ ([-+]?\\d+)\\ towns\\ ·\\ ([-+]?\\d+)\\ rivers\\.\\ Code\\ (.*?)\\.$",
+  "replace": "$t1 · $2 km · $3 ciudad · $4 pueblos · $5 ríos. Código $t6.",
+  "key": "rivers",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.*?)\\ ·\\ ([-+]?\\d+\\.\\d+)\\ km\\ ·\\ ([-+]?\\d+)\\ cities\\ ·\\ ([-+]?\\d+)\\ town\\ ·\\ ([-+]?\\d+)\\ river\\.\\ Code\\ (.*?)\\.$",
+  "replace": "$t1 · $2 km · $3 ciudades · $4 pueblo · $5 río. Código $t6.",
+  "key": "cities",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.*?)\\ ·\\ ([-+]?\\d+\\.\\d+)\\ km\\ ·\\ ([-+]?\\d+)\\ cities\\ ·\\ ([-+]?\\d+)\\ town\\ ·\\ ([-+]?\\d+)\\ rivers\\.\\ Code\\ (.*?)\\.$",
+  "replace": "$t1 · $2 km · $3 ciudades · $4 pueblo · $5 ríos. Código $t6.",
+  "key": "cities",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.*?)\\ ·\\ ([-+]?\\d+\\.\\d+)\\ km\\ ·\\ ([-+]?\\d+)\\ cities\\ ·\\ ([-+]?\\d+)\\ towns\\ ·\\ ([-+]?\\d+)\\ river\\.\\ Code\\ (.*?)\\.$",
+  "replace": "$t1 · $2 km · $3 ciudades · $4 pueblos · $5 río. Código $t6.",
+  "key": "cities",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.*?)\\ ·\\ ([-+]?\\d+\\.\\d+)\\ km\\ ·\\ ([-+]?\\d+)\\ cities\\ ·\\ ([-+]?\\d+)\\ towns\\ ·\\ ([-+]?\\d+)\\ rivers\\.\\ Code\\ (.*?)\\.$",
+  "replace": "$t1 · $2 km · $3 ciudades · $4 pueblos · $5 ríos. Código $t6.",
+  "key": "cities",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^MULTI\\-CORE:\\ with\\ it\\ off\\ the\\ battle\\ took\\ ([-+]?\\d+\\.\\d+)\\ ms\\ a\\ frame\\ longer\\.\\ That$",
+  "replace": "Sin multinúcleo, cada fotograma tardó $1 ms más.",
+  "key": "That",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^The\\ AI\\ rows\\ count\\ their\\ own\\ time\\.\\ With\\ (.*?)\\ off\\ the\\ whole$",
+  "replace": "La IA se mide por separado. Sin $t1, cada",
+  "key": "With",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^frame\\ was\\ ([-+]?\\d+\\.\\d+)\\ ms\\ (.*?),\\ because\\ the\\ battle\\ itself\\ changed\\.$",
+  "replace": "fotograma tardó $1 ms $t2 porque cambió la batalla.",
+  "key": "changed",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^the\\ whole\\ frame\\ was\\ ([-+]?\\d+\\.\\d+)\\ ms\\ shorter,\\ because\\ the\\ battle\\ itself\\ changed\\.$",
+  "replace": "cada fotograma tardó $1 ms menos al cambiar la batalla.",
+  "key": "shorter",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^the\\ whole\\ frame\\ was\\ ([-+]?\\d+\\.\\d+)\\ ms\\ longer,\\ because\\ the\\ battle\\ itself\\ changed\\.$",
+  "replace": "cada fotograma tardó $1 ms más al cambiar la batalla.",
+  "key": "whole",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^the\\ frame\\ was\\ ([-+]?\\d+\\.\\d+)\\ ms\\ shorter,\\ because\\ the\\ battle\\ itself\\ changed\\.$",
+  "replace": "cada fotograma tardó $1 ms menos al cambiar la batalla.",
+  "key": "shorter",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^the\\ frame\\ was\\ ([-+]?\\d+\\.\\d+)\\ ms\\ longer,\\ because\\ the\\ battle\\ itself\\ changed\\.$",
+  "replace": "cada fotograma tardó $1 ms más al cambiar la batalla.",
+  "key": "longer",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^whole\\ frame\\ was\\ ([-+]?\\d+\\.\\d+)\\ ms\\ shorter,\\ because\\ the\\ battle\\ itself\\ changed\\.$",
+  "replace": "cada fotograma tardó $1 ms menos al cambiar la batalla.",
+  "key": "shorter",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^whole\\ frame\\ was\\ ([-+]?\\d+\\.\\d+)\\ ms\\ longer,\\ because\\ the\\ battle\\ itself\\ changed\\.$",
+  "replace": "cada fotograma tardó $1 ms más al cambiar la batalla.",
+  "key": "whole",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^frame\\ was\\ ([-+]?\\d+\\.\\d+)\\ ms\\ shorter,\\ because\\ the\\ battle\\ itself\\ changed\\.$",
+  "replace": "cada fotograma tardó $1 ms menos al cambiar la batalla.",
+  "key": "shorter",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^frame\\ was\\ ([-+]?\\d+\\.\\d+)\\ ms\\ longer,\\ because\\ the\\ battle\\ itself\\ changed\\.$",
+  "replace": "cada fotograma tardó $1 ms más al cambiar la batalla.",
+  "key": "longer",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^was\\ ([-+]?\\d+\\.\\d+)\\ ms\\ shorter,\\ because\\ the\\ battle\\ itself\\ changed\\.$",
+  "replace": "cada fotograma tardó $1 ms menos al cambiar la batalla.",
+  "key": "shorter",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^was\\ ([-+]?\\d+\\.\\d+)\\ ms\\ longer,\\ because\\ the\\ battle\\ itself\\ changed\\.$",
+  "replace": "cada fotograma tardó $1 ms más al cambiar la batalla.",
+  "key": "longer",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^([-+]?\\d+\\.\\d+)\\ ms\\ shorter,\\ because\\ the\\ battle\\ itself\\ changed\\.$",
+  "replace": "cada fotograma tardó $1 ms menos al cambiar la batalla.",
+  "key": "shorter",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^([-+]?\\d+\\.\\d+)\\ ms\\ longer,\\ because\\ the\\ battle\\ itself\\ changed\\.$",
+  "replace": "cada fotograma tardó $1 ms más al cambiar la batalla.",
+  "key": "longer",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^the\\ whole\\ map\\ ([-+]?\\d+\\.\\d+)\\ ms$",
+  "replace": "mapa completo $1 ms",
+  "key": "whole",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Restarts\\ the\\ game\\ in\\ (.*?)\\.$",
+  "replace": "Reinicia el juego con $t1.",
+  "key": "Restarts",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^LOADING\\ THE\\ MAP\\ \\ (.*?)$",
+  "replace": "CARGANDO MAPA  $t1",
+  "key": "LOADING",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^([-+]?\\d+)\\ of\\ ([-+]?\\d+)\\ in\\ \\ ·\\ \\ the\\ match\\ begins\\ when\\ everyone\\ is\\ in\\ \\ ·\\ \\ waiting\\ (.*?)$",
+  "replace": "$1 de $2 dentro  ·  la partida empezará cuando estén todos  ·  espera de $t3",
+  "key": "everyone",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^A\\ first\\ match\\ after\\ starting\\ the\\ game\\ can\\ take\\ a\\ few\\ minutes\\ to\\ load\\.\\ If\\ a\\ player\\ is\\ not\\ in\\ by\\ (.*?),\\ the\\ match\\ is\\ called\\ off\\ and\\ everyone\\ searches\\ again\\.$",
+  "replace": "La primera partida puede tardar unos minutos en cargar. Si falta alguien al llegar a $t1, se cancelará y se reanudará la búsqueda para todos.",
+  "key": "starting",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^The\\ match\\ begins\\ in\\ (.*?)\\ with\\ whoever\\ is\\ in\\.\\ Anyone\\ still\\ loading\\ joins\\ it\\ after\\.$",
+  "replace": "La partida empezará en $t1 con los jugadores que ya estén dentro. Los demás se incorporarán al terminar de cargar.",
+  "key": "Anyone",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^([-+]?\\d+)\\ of\\ ([-+]?\\d+)\\ accepted\\.\\ Waiting\\ for\\ the\\ others\\ \\.\\.\\.$",
+  "replace": "Han aceptado $1 de $2. Esperando al resto…",
+  "key": "others",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^([-+]?\\d+)\\ of\\ ([-+]?\\d+)\\ accepted\\.\\ The\\ match\\ starts\\ once\\ everyone\\ has\\.$",
+  "replace": "Han aceptado $1 de $2. La partida empieza cuando acepten todos.",
+  "key": "accepted",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^The\\ match\\ runs\\ on\\ (.*?)\\.$",
+  "replace": "La partida se aloja en $t1.",
+  "key": "runs",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^The\\ match\\ runs\\ on\\ (.*?),\\ about\\ ([-+]?\\d+)\\ ms\\ from\\ you\\.$",
+  "replace": "La partida se aloja en $t1, a unos $2 ms.",
+  "key": "runs",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.*?)'s\\ computer$",
+  "replace": "el equipo de $t1",
+  "key": "computer",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^\\ \\ ·\\ \\ ([-+]?\\d+)\\ searching$",
+  "replace": "  ·  $1 buscando",
+  "key": "searching",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.*?)\\ \\ ·\\ \\ standard\\ rules$",
+  "replace": "$t1  ·  reglas normales",
+  "key": "rules",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^the\\ match\\ built\\ is\\ not\\ the\\ one\\ saved\\ \\((.*?),\\ not\\ (.*?)\\)$",
+  "replace": "la partida creada no es la guardada ($t1, no $t2)",
+  "key": "built",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(\\d+:\\d\\d)\\ {5}(.+?)\\ {5}(\\d+)\\ searching$",
+  "replace": "$1     $t2     $3 buscando",
+  "key": "searching",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(\\d+:\\d\\d)\\ {5}(\\D.+)$",
+  "replace": "$1     $t2",
+  "key": "",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^FINDING\\ (\\S+)\\ \\ ·\\ \\ (.+?)\\ \\ ·\\ \\ (.+?)\\ \\ ·\\ \\ (\\d+:\\d\\d)\\ \\ ·\\ \\ (\\d+)\\ searching$",
+  "replace": "BUSCANDO $1  ·  $t2  ·  $t3  ·  $4  ·  $5 buscando",
+  "key": "FINDING",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^JOINING\\ \\ (\\d+:\\d\\d)$",
+  "replace": "ENTRANDO  $1",
+  "key": "JOINING",
+  "prefix": "",
+  "contains": ""
  }
 ]

@@ -9995,7 +9995,7 @@
   "I'M OKAY, PATCHING MYSELF UP!": "¡ESTOY BIEN, PARCHEÁNDOME!",
   "IEDs it keeps at most": "Máximo de IED",
   "IMMENSE. Every man on it is running the same brain as always; ": "IMMENSE. Cada hombre en él está corriendo el mismo cerebro que siempre; ",
-  "IN": "EN",
+  "IN": "DENTRO",
   "IN COVER": "A CUBIERTO",
   "IN OUR REAR": "EN RETAGUARDIA",
   "IN PLACE": "EN SU LUGAR",
@@ -19244,7 +19244,13 @@
   "script\u0004Air defence vehicle destroyed": "Antiaéreo destruido",
   "script\u0004CLEAR.": "DESPEJADO.",
   "script\u0004ENEMY IN FRONT!": "¡ENEMIGO AL FRENTE!",
-  "scripts/ui/after_action.gdc\u0004SANDBOX": "MODO LIBRE"
+  "scripts/ui/after_action.gdc\u0004SANDBOX": "MODO LIBRE",
+  "standard rules": "reglas normales",
+  "AN ENEMY OUTPOST": "UN PUESTO ENEMIGO",
+  "COME ON ON ME!": "¡VAMOS, CONMIGO!",
+  "HOSTING  VERSUS: you": "ANFITRIÓN  VERSUS: tú",
+  "ON THE RIGHT, ON THE RIGHT.": "A LA DERECHA, A LA DERECHA.",
+  "REAR RIGHT! IN THE TRENCH!": "¡ATRÁS A LA DERECHA! ¡EN LA TRINCHERA!"
  },
  "sinks": {
   "calls": {
