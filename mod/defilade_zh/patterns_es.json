@@ -1,5 +1,68 @@
 [
  {
+  "regex": "^([A-Z])  (.+?)  TAKEN BY THE ENEMY$",
+  "replace": "$1  $t2  TOMADO POR EL ENEMIGO",
+  "key": "ENEMY",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(\\dV\\d)  ·  SKIRMISH RTS$",
+  "replace": "$1  ·  ESCARAMUZA RTS",
+  "key": "RTS",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^waiting for (.+) to restart or go back to the menu$",
+  "replace": "esperando a que $1 reinicie o vuelva al menú",
+  "key": "menu",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^PLAY AGAIN  (.+)$",
+  "replace": "JUGAR OTRA VEZ  $t1",
+  "key": "PLAY",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^([A-Z0-9][A-Z0-9/ -]*) ON THE LINE\\.$",
+  "replace": "$1 A LA ESCUCHA.",
+  "key": "LINE",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.+?)!\\ ONE\\ O'CLOCK!$",
+  "replace": "¡$t1! ¡A LA UNA!",
+  "key": "O'CLOCK",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^ONE\\ O'CLOCK!\\ (.+?)!$",
+  "replace": "¡A LA UNA! ¡$t1!",
+  "key": "O'CLOCK",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^NEW\\ CONTACT\\ ONE\\ O'CLOCK!$",
+  "replace": "¡NUEVO CONTACTO A LA UNA!",
+  "key": "NEW",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^CONTACT,\\ ONE\\ O'CLOCK,\\ (.+?)\\ METRES!$",
+  "replace": "¡CONTACTO A LA UNA, A $t1 METROS!",
+  "key": "O'CLOCK",
+  "prefix": "",
+  "contains": ""
+ },
+ {
   "regex": "^(\\d+)\\ of\\ (\\d+)\\ accepted\\.\\ The\\ match\\ starts\\ once\\ everyone\\ has\\.$",
   "replace": "Han aceptado $1 de $2. La partida empieza cuando acepten todos.",
   "key": "accepted",
