@@ -1,5 +1,185 @@
 [
  {
+  "regex": "^The (.*?) took (\\d+) (.*?) back to the rear -- (\\d+) supply for them\\.$",
+  "replace": "$t1 llevó a $2 $t3 a la retaguardia: $4 suministros por ellos.",
+  "key": "rear"
+ },
+ {
+  "regex": "^(.*?)   ·   (\\d+) sides, every one against the rest(.*)$",
+  "replace": "$t1   ·   $2 bandos, todos contra todos$t3",
+  "key": "sides"
+ },
+ {
+  "regex": "^([-+]?\\d+) of ([-+]?\\d+) in  ·  the match begins when everyone is in  ·  waiting (.*?)$",
+  "replace": "$1 de $2 dentro  ·  la partida empezará cuando estén todos  ·  esperando $t3",
+  "key": "everyone"
+ },
+ {
+  "regex": "^(.*?): out of ammunition, and nothing is coming up\\.$",
+  "replace": "$t1: sin munición y no llega nada.",
+  "key": "ammunition"
+ },
+ {
+  "regex": "^Front command: Operation (.*?), a breakthrough at (.*?) toward (.*?), ([-+]?\\d+) units assembling\\. H-hour (.*?)\\.$",
+  "replace": "Mando del frente: operación $t1, ruptura en $t2 hacia $t3, $4 unidades reuniéndose. Hora H: $t5.",
+  "key": "breakthrough"
+ },
+ {
+  "regex": "^Front command: Operation (.*?) -- a breakthrough at (.*?) for (.*?), ([-+]?\\d+) units assembling\\. H-hour (.*?)\\.$",
+  "replace": "Mando del frente: operación $t1. Ruptura en $t2 hacia $t3, $4 unidades reuniéndose. Hora H: $t5.",
+  "key": "breakthrough"
+ },
+ {
+  "regex": "^Front command: Operation (.*?) -- a breakthrough at (.*?), ([-+]?\\d+) units assembling\\. H-hour (.*?)\\.$",
+  "replace": "Mando del frente: operación $t1. Ruptura en $t2, $3 unidades reuniéndose. Hora H: $t4.",
+  "key": "breakthrough"
+ },
+ {
+  "regex": "^Front command: Operation (.*?) -- a pincer, arms at (.*?) and (.*?) to close behind (.*?)\\. ([-+]?\\d+) units assembling\\.$",
+  "replace": "Mando del frente: operación $t1. Pinza desde $t2 y $t3 para cerrarse tras $t4. $5 unidades reuniéndose.",
+  "key": "pincer"
+ },
+ {
+  "regex": "^(.*?): they're (.*?) in front of us, ([-+]?\\d+) of them\\. Say the word and we'll take them\\.$",
+  "replace": "$t1: están $t2 delante de nosotros, son $3. Da la orden y vamos a por ellos.",
+  "key": "they're"
+ },
+ {
+  "regex": "^Their HQ is thinly held\\. (.*?) is going for it\\.$",
+  "replace": "Su CG tiene poca defensa. $t1 va a por él.",
+  "key": "thinly"
+ },
+ {
+  "regex": "^Their railhead is thinly held\\. (.*?) is going for it\\.$",
+  "replace": "Su terminal tiene poca defensa. $t1 va a por ella.",
+  "key": "thinly"
+ },
+ {
+  "regex": "^Their forward base is thinly held\\. (.*?) is rushing it\\.$",
+  "replace": "Su base avanzada tiene poca defensa. $t1 se lanza a por ella.",
+  "key": "rushing"
+ },
+ {
+  "regex": "^They took our forward base\\. (.*?) leads the counter-attack\\.$",
+  "replace": "Han tomado nuestra base avanzada. $t1 dirige el contraataque.",
+  "key": "counter"
+ },
+ {
+  "regex": "^\\+([-+]?\\d+) SUPPLY  ·  (.*?) TAKEN$",
+  "replace": "+$1 SUMIN.  ·  $t2: CAPTURADO",
+  "key": "TAKEN"
+ },
+ {
+  "regex": "^\\+([-+]?\\d+) SUPPLY  ·  A WOUNDED MAN TAKEN$",
+  "replace": "+$1 SUMIN.  ·  HERIDO CAPTURADO",
+  "key": "WOUNDED"
+ },
+ {
+  "regex": "^VERSUS is one against one, and ([-+]?\\d+) players are with you\\.$",
+  "replace": "CONTRA es uno contra uno, y hay $1 jugadores contigo.",
+  "key": "players"
+ },
+ {
+  "regex": "^Air strike on (.*?) called off over the target: our own men are under every run\\. The sortie is back on the field\\.$",
+  "replace": "Ataque aéreo sobre $t1 cancelado: los nuestros están bajo todas las pasadas. La salida vuelve a la base.",
+  "key": "sortie"
+ },
+ {
+  "regex": "^A supply drop is coming down\\. \\+(.*?) supply to whoever holds it\\.$",
+  "replace": "Cae un lanzamiento de suministros. +$t1 para quien lo controle.",
+  "key": "whoever"
+ },
+ {
+  "regex": "^(.*?): out of fuel here, waiting on a fuel truck\\.$",
+  "replace": "$t1: sin combustible, esperando un camión cisterna.",
+  "key": "truck"
+ },
+ {
+  "regex": "^Freed when (.*?) fell$",
+  "replace": "Liberado al caer $t1",
+  "key": "Freed"
+ },
+ {
+  "regex": "^(.*?) took ([-+]?\\d+) (.*?)\\.$",
+  "replace": "$t1 capturó $2 $t3.",
+  "key": "took"
+ },
+ {
+  "regex": "^([-+]?\\d+) taken$",
+  "replace": "$1 capturados",
+  "key": "taken"
+ },
+ {
+  "regex": "^([-+]?\\d+) of ours taken$",
+  "replace": "$1 de los nuestros capturados",
+  "key": "taken"
+ },
+ {
+  "regex": "^enemy (.*?) taken$",
+  "replace": "$t1 enemigo capturado",
+  "key": "enemy"
+ },
+ {
+  "regex": "^The enemy holds the whole of (.*?)\\.$",
+  "replace": "El enemigo controla todo $t1.",
+  "key": "holds"
+ },
+ {
+  "regex": "^The enemy holds every flag\\. Take one back within ([-+]?\\d+) minutes\\.$",
+  "replace": "El enemigo controla todas las banderas. Recupera una antes de $1 minutos.",
+  "key": "within"
+ },
+ {
+  "regex": "^Their men are on our HQ\\. Drive them off in (.*?) or the war is lost\\.$",
+  "replace": "El enemigo está en nuestro CG. Échalo antes de $t1 o la guerra estará perdida.",
+  "key": "Drive"
+ },
+ {
+  "regex": "^Their men are on our railhead\\. Drive them off in (.*?) or the war is lost\\.$",
+  "replace": "El enemigo está en nuestra terminal. Échalo antes de $t1 o la guerra estará perdida.",
+  "key": "Drive"
+ },
+ {
+  "regex": "^Their line is giving way\\. Hold what we have and it breaks in (.*?)\\.$",
+  "replace": "Su línea está cediendo. Mantén lo que tenemos y se romperá en $t1.",
+  "key": "giving"
+ },
+ {
+  "regex": "^The enemy holds (.*?): his FOB stands in it\\.$",
+  "replace": "El enemigo controla $t1: allí tiene su FOB.",
+  "key": "stands"
+ },
+ {
+  "regex": "^(.*?)  ·  ZONE HAS OUR FOB$",
+  "replace": "$t1  ·  YA TIENE NUESTRA FOB",
+  "key": "ZONE"
+ },
+ {
+  "regex": "^(.*?)  ·  \\+([-+]?\\d+) SUPPLY A MINUTE$",
+  "replace": "$t1  ·  +$2 SUMIN. POR MINUTO",
+  "key": "MINUTE"
+ },
+ {
+  "regex": "^TOO CLOSE TO THE (.*?)  ([-+]?\\d+) M, ([-+]?\\d+) AT LEAST$",
+  "replace": "MUY CERCA: $t1  $2 M, MÍNIMO $3",
+  "key": "LEAST"
+ },
+ {
+  "regex": "^(.*?) was lost in the battle at (.*?)\\.$",
+  "replace": "$t1 se perdió en la batalla de $t2.",
+  "key": "lost"
+ },
+ {
+  "regex": "^WAVE ([-+]?\\d+) IS SPENT  ·  THE NEXT IN (.*?)$",
+  "replace": "OLEADA $1 AGOTADA  ·  LA SIGUIENTE EN $t2",
+  "key": "SPENT"
+ },
+ {
+  "regex": "^YOUR (.*?) IS ON THE MAP$",
+  "replace": "TU $t1 ESTÁ EN EL MAPA",
+  "key": "MAP"
+ },
+ {
   "regex": "^PvP(\\s+·\\s+)(\\d+) of (\\d+) in(\\s+·\\s+)password(\\s+·\\s+)host away$",
   "replace": "PvP$1$2 de $3 dentro$4contraseña$5anfitrión ausente",
   "key": "away",
@@ -20625,13 +20805,6 @@
   "regex": "^LOADING\\ THE\\ MAP\\ \\ (.*?)$",
   "replace": "CARGANDO MAPA  $t1",
   "key": "LOADING",
-  "prefix": "",
-  "contains": ""
- },
- {
-  "regex": "^([-+]?\\d+)\\ of\\ ([-+]?\\d+)\\ in\\ \\ ·\\ \\ the\\ match\\ begins\\ when\\ everyone\\ is\\ in\\ \\ ·\\ \\ waiting\\ (.*?)$",
-  "replace": "$1 de $2 dentro  ·  la partida empezará cuando estén todos  ·  espera de $t3",
-  "key": "everyone",
   "prefix": "",
   "contains": ""
  },
