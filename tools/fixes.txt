@@ -527,3 +527,5 @@ SIDES   ·   %s=>BANDOS   ·   %s
    ·   SUPPLY LINES=>   ·   LÍNEAS DE SUMINISTRO
 In a room: waiting for 1 more player ...=>En una sala: falta 1 jugador...
 QUICK MATCH=>PARTIDA RÁPIDA
+GO CODE=>SEÑAL
+the first go code with orders waiting=>la primera señal con órdenes en espera

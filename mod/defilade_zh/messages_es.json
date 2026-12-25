@@ -1832,7 +1832,7 @@
   "script\u0004WRITING": "ESCRIBIENDO",
   "script\u0004RETURN FIRE": "REPLICAR",
   "script\u0004GO": "ADELANTE",
-  "script\u0004GO CODE": "CÓDIGO GO",
+  "script\u0004GO CODE": "SEÑAL",
   "script\u0004TEMPER": "TEMPLE",
   "script\u0004WATCH": "VIGILAR",
   "script\u0004WATCHING": "VIGILANDO",
@@ -2706,7 +2706,7 @@
   "script\u0004hold for the defilade lens: the ground the enemy you have seen can see": "mantén para la lente de defilade: el terreno que puede ver el enemigo que has visto",
   "script\u0004direct control for the men selected, on or off": "control directo de los hombres seleccionados, activado o no",
   "script\u0004the command wheel: hold, flick, let go, or a right-click on a man selected": "la rueda de órdenes: mantén, desliza, suelta, o clic derecho en un hombre seleccionado",
-  "script\u0004the first go code with orders waiting": "el primer código de ejecución con órdenes pendientes",
+  "script\u0004the first go code with orders waiting": "la primera señal con órdenes en espera",
   "script\u0004X   C   V": "X   C   V",
   "script\u0004under it: smoke, a grenade, suppress": "debajo: humo, una granada, supresión",
   "script\u0004hides the right-hand panel": "oculta el panel derecho",
@@ -6999,7 +6999,7 @@
   "script\u0004HOLD FOR THE DEFILADE LENS: THE GROUND THE ENEMY YOU HAVE SEEN CAN SEE": "mantén para la lente de defilade: el terreno que puede ver el enemigo que has visto",
   "script\u0004DIRECT CONTROL FOR THE MEN SELECTED, ON OR OFF": "control directo de los hombres seleccionados, activado o no",
   "script\u0004THE COMMAND WHEEL: HOLD, FLICK, LET GO, OR A RIGHT-CLICK ON A MAN SELECTED": "la rueda de órdenes: mantén, desliza, suelta, o clic derecho en un hombre seleccionado",
-  "script\u0004THE FIRST GO CODE WITH ORDERS WAITING": "el primer código de ejecución con órdenes pendientes",
+  "script\u0004THE FIRST GO CODE WITH ORDERS WAITING": "LA PRIMERA SEÑAL CON ÓRDENES EN ESPERA",
   "script\u0004UNDER IT: SMOKE, A GRENADE, SUPPRESS": "debajo: humo, una granada, supresión",
   "script\u0004HIDES THE RIGHT-HAND PANEL": "oculta el panel derecho",
   "script\u0004HIDES EVERYTHING OVER YOUR UNITS, AND BRINGS IT BACK": "oculta todo lo que hay sobre tus unidades, y lo vuelve a mostrar",
@@ -20110,7 +20110,9 @@
   "   ·   CONQUEST": "   ·   CONQUISTA",
   "   ·   SUPPLY LINES": "   ·   LÍNEAS DE SUMINISTRO",
   "In a room: waiting for 1 more player ...": "En una sala: falta 1 jugador...",
-  "QUICK MATCH": "PARTIDA RÁPIDA"
+  "QUICK MATCH": "PARTIDA RÁPIDA",
+  "GO CODE": "SEÑAL",
+  "the first go code with orders waiting": "la primera señal con órdenes en espera"
  },
  "sinks": {
   "calls": {
