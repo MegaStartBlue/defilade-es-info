@@ -49,7 +49,7 @@ Los fallos de la traducción o del panel F2 van en [Issues](https://github.com/M
 
 ## Estado
 
-Hecho para la versión 0.1.261 del juego completo de Steam.
+Hecho para la versión 0.1.275 del juego completo de Steam.
 El panel F2 se ha probado con el bando azul; faltan por probar el rojo y los rebeldes.
 Si una ficha no se reconoce o ves un texto en inglés, abre un aviso en [Issues](https://github.com/MegaStartBlue/defilade-es-info/issues) con una captura.
 
