@@ -43,6 +43,7 @@ Con F2 activado, se recorren estas pantallas y se manda una captura de cada una:
 | 6 | Ejército: tanque | Panel completo a la izquierda de la columna de tarjetas, sin taparlas. |
 | 7 | Menú de pausa con F2 activado | El panel desaparece mientras el ratón está sobre el menú. |
 | 8 | Fin de partida | El informe de batalla en español. |
+| 9 | Menú principal, pulsar F2 | No sale nada. Si el panel estaba abierto al salir de la partida, se cierra solo. |
 
 Al cerrar el juego se revisan dos registros:
 

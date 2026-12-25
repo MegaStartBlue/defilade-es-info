@@ -2,6 +2,7 @@ extends CanvasLayer
 ## Unit info panel. F2 turns it on or off; while on, it describes the production card under the mouse.
 
 const TOGGLE_KEY := KEY_F2
+const BATTLE_INTERFACE := ^"Main/Command"
 const PANEL_WIDTH := 250.0
 const MARGIN := 14.0
 const MAX_PARENTS := 5
@@ -83,7 +84,14 @@ func _input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key == null or not key.pressed or key.echo or key.keycode != TOGGLE_KEY:
 		return
-	_enabled = not _enabled
+	if not _enabled and not _in_battle():
+		_write_log("F2 ignorado: fuera de la partida")
+		return
+	_set_enabled(not _enabled)
+
+
+func _set_enabled(on: bool) -> void:
+	_enabled = on
 	_write_log("F2 %s" % ("activado" if _enabled else "desactivado"))
 	_shown_label = ""
 	_scanned = null
@@ -95,7 +103,15 @@ func _input(event: InputEvent) -> void:
 		_place_panel()
 
 
+## The menus have neither the battle interface nor a single unit card; every battle has at least one of them.
+func _in_battle() -> bool:
+	return not _cards.is_empty() or get_tree().root.has_node(BATTLE_INTERFACE)
+
+
 func _process(delta: float) -> void:
+	if not _in_battle():
+		_set_enabled(false)
+		return
 	_scan_age += delta
 	var label := ""
 	_card = _card_under_mouse()
