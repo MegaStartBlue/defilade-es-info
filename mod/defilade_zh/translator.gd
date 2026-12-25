@@ -355,17 +355,14 @@ func _translate_text(src: String, ctx: String, depth: int, segment := false) -> 
 		return "CÓDIGO  " + src.substr(6)
 	if src.contains(" km · ") and src.contains(" · "):
 		var campos := src.split(" · ")
-		if campos[0] in ["Winter","Summer","Spring","Autumn","Desert","Snow","Steppe","Forest"]:
+		if campos[0] in ["Winter","Summer","Spring","Autumn","Desert","Snow","Steppe","Forest","Realistic Autumn V2"]:
 			for i in campos.size():
 				if i == 0:
 					campos[i] = str(exact_default.get(campos[i],campos[i]))
 				elif campos[i].ends_with(" km"):
 					campos[i] = campos[i].replace(".",",")
 				else:
-					var num := campos[i].get_slice(" ",0)
-					if num.is_valid_int():
-						var key := "%d" + campos[i].substr(num.length())
-						campos[i] = str(exact_default.get(key,key)).replace("%d",num)
+					campos[i] = _campo_de_mapa(campos[i])
 			return " · ".join(campos)
 	var hit := _exact(src, ctx)
 	# 每層先查原大小寫：有 130 組 msgid 只差大小寫而譯文不同（Winter 冬季、WINTER 寒冬）。
@@ -424,6 +421,17 @@ func _translate_text(src: String, ctx: String, depth: int, segment := false) -> 
 	if depth == 0 and not _upper and src.contains("\n"):
 		return _translate_lines(src, ctx)
 	return ""
+
+
+## Un dato del resumen de un mapa generado ("4 towns", "no river", "3 ridges."), con su punto final si lo lleva.
+func _campo_de_mapa(campo: String) -> String:
+	var punto := "." if campo.ends_with(".") else ""
+	var texto := campo.trim_suffix(".")
+	var num := texto.get_slice(" ",0)
+	if num.is_valid_int():
+		var key := "%d" + texto.substr(num.length())
+		return str(exact_default.get(key,key)).replace("%d",num) + punto
+	return str(exact_default.get(texto,texto)) + punto
 
 
 ## 長段落由幾段各自有譯文的句子拼成（字串串接中間夾三元運算、%s%s 接兩句）：在句尾標點後的空白切開，
