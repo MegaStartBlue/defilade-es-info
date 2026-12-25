@@ -481,7 +481,7 @@ Front command: Operation %s, a breakthrough at %s toward %s, %d units assembling
 Front command: Operation %s -- a breakthrough at %s for %s, %d units assembling. H-hour %s.=>Mando del frente: operación %s. Ruptura en %s hacia %s, %d unidades reuniéndose. Hora H: %s.
 Front command: Operation %s -- a breakthrough at %s, %d units assembling. H-hour %s.=>Mando del frente: operación %s. Ruptura en %s, %d unidades reuniéndose. Hora H: %s.
 Front command: Operation %s -- a pincer, arms at %s and %s to close behind %s. %d units assembling.=>Mando del frente: operación %s. Pinza desde %s y %s para cerrarse tras %s. %d unidades reuniéndose.
-%s: they're %s in front of us, %d of them. Say the word and we'll take them.=>%s: están %s delante de nosotros, son %d. Da la orden y vamos a por ellos.
+%s: they're %s in front of us, %d of them. Say the word and we'll take them.=>%s: enemigo %s delante de nosotros, %d en total. Da la orden y vamos a por ellos.
 Their HQ is thinly held. %s is going for it.=>Su CG tiene poca defensa. %s va a por él.
 Their railhead is thinly held. %s is going for it.=>Su terminal tiene poca defensa. %s va a por ella.
 Their forward base is thinly held. %s is rushing it.=>Su base avanzada tiene poca defensa. %s se lanza a por ella.
@@ -510,3 +510,5 @@ TOO CLOSE TO THE %s  %d M, %d AT LEAST=>MUY CERCA: %s  %d M, MÍNIMO %d
 WAVE %d IS SPENT  ·  THE NEXT IN %s=>OLEADA %d AGOTADA  ·  LA SIGUIENTE EN %s
 YOUR %s IS ON THE MAP=>TU %s ESTÁ EN EL MAPA
 for the ground taken=>por el terreno tomado
+ANOTHER GUN=>OTRO CAÑÓN
+The enemy=>El enemigo

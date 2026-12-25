@@ -1,5 +1,117 @@
 [
  {
+  "regex": "^(?!.*A PLAYER)((?:.+ (?:\\d+%|\\.\\.\\.), )?)YOU ((?:\\d+%|\\.\\.\\.))((?:, .+ (?:\\d+%|\\.\\.\\.))*)$",
+  "replace": "$1TÚ $2$3"
+ },
+ {
+  "regex": "^Rear right! Upstairs!$",
+  "replace": "¡Detrás a la derecha! ¡Arriba!",
+  "key": "Rear"
+ },
+ {
+  "regex": "^Rear left! Upstairs!$",
+  "replace": "¡Detrás a la izquierda! ¡Arriba!",
+  "key": "Rear"
+ },
+ {
+  "regex": "^REAR RIGHT! UPSTAIRS!$",
+  "replace": "¡DETRÁS A LA DERECHA! ¡ARRIBA!",
+  "key": "UPSTAIRS"
+ },
+ {
+  "regex": "^REAR LEFT! UPSTAIRS!$",
+  "replace": "¡DETRÁS A LA IZQUIERDA! ¡ARRIBA!",
+  "key": "UPSTAIRS"
+ },
+ {
+  "regex": "^Rifle squad ([A-Z]?\\d+)$",
+  "replace": "Fusileros $1",
+  "key": "Rifle"
+ },
+ {
+  "regex": "^Engineers ([A-Z]?\\d+)$",
+  "replace": "Zapadores $1",
+  "key": "Engineers"
+ },
+ {
+  "regex": "^Recon team ([A-Z]?\\d+)$",
+  "replace": "Reconocimiento $1",
+  "key": "Recon"
+ },
+ {
+  "regex": "^MG team ([A-Z]?\\d+)$",
+  "replace": "Ametralladora $1",
+  "key": "MG"
+ },
+ {
+  "regex": "^ATGM team ([A-Z]?\\d+)$",
+  "replace": "Equipo ATGM $1",
+  "key": "ATGM"
+ },
+ {
+  "regex": "^Mortar team ([A-Z]?\\d+)$",
+  "replace": "Morteros $1",
+  "key": "Mortar"
+ },
+ {
+  "regex": "^Sniper team ([A-Z]?\\d+)$",
+  "replace": "Francotiradores $1",
+  "key": "Sniper"
+ },
+ {
+  "regex": "^Airfield ([A-Z]?\\d+)$",
+  "replace": "Aeródromo $1",
+  "key": "Airfield"
+ },
+ {
+  "regex": "^YOU (\\d+%|\\.\\.\\.)$",
+  "replace": "TÚ $1",
+  "key": "YOU"
+ },
+ {
+  "regex": "^A PLAYER (\\d+%|\\.\\.\\.)$",
+  "replace": "JUGADOR $1",
+  "key": "PLAYER"
+ },
+ {
+  "regex": "^(\\s*·\\s+)TOWN \\+(\\d+)%(\\s+·\\s+.*)$",
+  "replace": "$1PUEBLO +$2%$3"
+ },
+ {
+  "regex": "^(.*?): his FOB stands in it$",
+  "replace": "$1: allí tiene su FOB",
+  "key": "stands"
+ },
+ {
+  "regex": "^ATGM(\\s+)OUT OF RANGE$",
+  "replace": "ATGM$1FUERA DE ALCANCE",
+  "key": "RANGE"
+ },
+ {
+  "regex": "^(.+?)! Upstairs!$",
+  "replace": "¡$t1! ¡Arriba!",
+  "key": "Upstairs"
+ },
+ {
+  "regex": "^(.+?)! UPSTAIRS!$",
+  "replace": "¡$t1! ¡ARRIBA!",
+  "key": "UPSTAIRS"
+ },
+ {
+  "regex": "^(LOW|MEDIUM|HIGH|ULTRA)(\\s+)(Vulkan|Metal|D3D12)(.*)$",
+  "replace": "$t1$2$3$4"
+ },
+ {
+  "regex": "^day (\\d+)(  ·  \\d+:\\d+\\s+)towns (\\d+ / \\d+)\\nkilled (\\d+ / \\d+)(\\s+)hulls lost (\\d+ / \\d+)(\\s+)prisoners taken (\\d+ / \\d+)$",
+  "replace": "día $1$2pueblos $3\nbajas $4$5vehículos perdidos $6$7prisioneros $8",
+  "key": "day"
+ },
+ {
+  "regex": "^day (\\d+)(  ·  \\d+:\\d+\\s+)towns (\\d+ / \\d+)\\nkilled (\\d+ / \\d+)(\\s+)hulls lost (\\d+ / \\d+)(\\s+)prisoners taken (\\d+ / \\d+)\\nleave the game and your lobby opens again$",
+  "replace": "día $1$2pueblos $3\nbajas $4$5vehículos perdidos $6$7prisioneros $8\nsal de la partida y tu sala se abrirá de nuevo",
+  "key": "opens"
+ },
+ {
   "regex": "^The (.*?) took (\\d+) (.*?) back to the rear -- (\\d+) supply for them\\.$",
   "replace": "$t1 llevó a $2 $t3 a la retaguardia: $4 suministros por ellos.",
   "key": "rear"
@@ -41,7 +153,7 @@
  },
  {
   "regex": "^(.*?): they're (.*?) in front of us, ([-+]?\\d+) of them\\. Say the word and we'll take them\\.$",
-  "replace": "$t1: están $t2 delante de nosotros, son $3. Da la orden y vamos a por ellos.",
+  "replace": "$t1: enemigo $t2 delante de nosotros, $3 en total. Da la orden y vamos a por ellos.",
   "key": "they're"
  },
  {
