@@ -1,5 +1,327 @@
 [
  {
+  "regex": "^Breakthrough · 840 m · Italian village · (.+?)$",
+  "replace": "Ruptura · 840 m · Pueblo italiano · $t1",
+  "key": "Breakthrough",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^BREAKTHROUGH · 840 M · ITALIAN VILLAGE · (.+?)$",
+  "replace": "RUPTURA · 840 M · PUEBLO ITALIANO · $t1",
+  "key": "BREAKTHROUGH",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^First match after the update: getting the graphics ready for your (.+?)\\. This can take a few minutes\\.$",
+  "replace": "Primera partida tras la actualización: preparando los gráficos para tu $t1. Puede tardar unos minutos.",
+  "key": "getting",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^FIRST MATCH AFTER THE UPDATE: GETTING THE GRAPHICS READY FOR YOUR (.+?)\\. THIS CAN TAKE A FEW MINUTES\\.$",
+  "replace": "PRIMERA PARTIDA TRAS LA ACTUALIZACIÓN: PREPARANDO LOS GRÁFICOS PARA TU $t1. PUEDE TARDAR UNOS MINUTOS.",
+  "key": "UPDATE",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Getting the graphics ready for your (.+?) again\\. This can take a few minutes\\.$",
+  "replace": "Preparando de nuevo los gráficos para tu $t1. Puede tardar unos minutos.",
+  "key": "Getting",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^GETTING THE GRAPHICS READY FOR YOUR (.+?) AGAIN\\. THIS CAN TAKE A FEW MINUTES\\.$",
+  "replace": "PREPARANDO DE NUEVO LOS GRÁFICOS PARA TU $t1. PUEDE TARDAR UNOS MINUTOS.",
+  "key": "GETTING",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Italian Valleys · 1\\.40 km · (.+?)$",
+  "replace": "Valles italianos · 1.40 km · $t1",
+  "key": "Valleys",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^ITALIAN VALLEYS · 1\\.40 KM · (.+?)$",
+  "replace": "VALLES ITALIANOS · 1.40 KM · $t1",
+  "key": "VALLEYS",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^LINE SECURED   \\+(-?\\d[\\d.,]*) MIN   \\+(-?\\d[\\d.,]*) RESERVES$",
+  "replace": "LÍNEA ASEGURADA   +$1 MIN   +$2 RESERVAS",
+  "key": "RESERVES",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^LINE SECURED   \\+6 MIN   \\+(-?\\d[\\d.,]*) RESERVES$",
+  "replace": "LÍNEA ASEGURADA   +6 MIN   +$1 RESERVAS",
+  "key": "RESERVES",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Realistic Autumn · 1\\.12 km · Due Fiumi · (.+?)$",
+  "replace": "Otoño realista · 1.12 km · Due Fiumi · $t1",
+  "key": "Fiumi",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^REALISTIC AUTUMN · 1\\.12 KM · DUE FIUMI · (.+?)$",
+  "replace": "OTOÑO REALISTA · 1.12 KM · DUE FIUMI · $t1",
+  "key": "FIUMI",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Realistic Autumn · 1\\.40 km · La Grande Pianura · (.+?)$",
+  "replace": "Otoño realista · 1.40 km · La Grande Pianura · $t1",
+  "key": "Pianura",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^REALISTIC AUTUMN · 1\\.40 KM · LA GRANDE PIANURA · (.+?)$",
+  "replace": "OTOÑO REALISTA · 1.40 KM · LA GRANDE PIANURA · $t1",
+  "key": "PIANURA",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Realistic Autumn · 560 m · Italian village · (.+?)$",
+  "replace": "Otoño realista · 560 m · Pueblo italiano · $t1",
+  "key": "Italian",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^REALISTIC AUTUMN · 560 M · ITALIAN VILLAGE · (.+?)$",
+  "replace": "OTOÑO REALISTA · 560 M · PUEBLO ITALIANO · $t1",
+  "key": "ITALIAN",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Realistic Autumn · 560 m · Poplar Lane · (.+?)$",
+  "replace": "Otoño realista · 560 m · Camino de los Álamos · $t1",
+  "key": "Poplar",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^REALISTIC AUTUMN · 560 M · POPLAR LANE · (.+?)$",
+  "replace": "OTOÑO REALISTA · 560 M · CAMINO DE LOS ÁLAMOS · $t1",
+  "key": "POPLAR",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^This match cannot be joined: (.+?)\\.$",
+  "replace": "No se puede entrar en esta partida: $t1.",
+  "key": "joined",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^THIS MATCH CANNOT BE JOINED: (.+?)\\.$",
+  "replace": "NO SE PUEDE ENTRAR EN ESTA PARTIDA: $t1.",
+  "key": "JOINED",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^still saving · (-?\\d[\\d.,]*) s$",
+  "replace": "guardando todavía · $1 s",
+  "key": "saving",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^STILL SAVING · (-?\\d[\\d.,]*) S$",
+  "replace": "GUARDANDO TODAVÍA · $1 S",
+  "key": "SAVING",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.+?) left the lobby\\.$",
+  "replace": "$1 ha salido de la sala.",
+  "key": "lobby",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.+?) LEFT THE LOBBY\\.$",
+  "replace": "$1 HA SALIDO DE LA SALA.",
+  "key": "LOBBY",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.+?) (.+?) starts the match when everybody is ready\\.$",
+  "replace": "$1 $2 empieza la partida cuando todos estén listos.",
+  "key": "everybody",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.+?) (.+?) STARTS THE MATCH WHEN EVERYBODY IS READY\\.$",
+  "replace": "$1 $2 EMPIEZA LA PARTIDA CUANDO TODOS ESTÉN LISTOS.",
+  "key": "EVERYBODY",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^THE BATTLE IS NOT RESPONDING · (-?\\d[\\d.,]*) S(.+?)$",
+  "replace": "LA BATALLA NO RESPONDE · $1 S$t2",
+  "key": "RESPONDING",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^NOT SAVED, (.+?)$",
+  "replace": "NO GUARDADA, $t1",
+  "key": "SAVED",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^STILL SAVING · (-?\\d[\\d.,]*) S$",
+  "replace": "GUARDANDO TODAVÍA · $1 S",
+  "key": "SAVING",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Could not reach the host over Steam in (-?\\d[\\d.,]*) s\\. Their game may still be loading the battle: JOIN THE MATCH again\\.$",
+  "replace": "No se pudo contactar con el anfitrión por Steam en $1 s. Quizá su juego aún esté cargando la batalla: pulsa UNIRSE A LA PARTIDA otra vez.",
+  "key": "loading",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^COULD NOT REACH THE HOST OVER STEAM IN (-?\\d[\\d.,]*) S\\. THEIR GAME MAY STILL BE LOADING THE BATTLE: JOIN THE MATCH AGAIN\\.$",
+  "replace": "NO SE PUDO CONTACTAR CON EL ANFITRIÓN POR STEAM EN $1 S. QUIZÁ SU JUEGO AÚN ESTÉ CARGANDO LA BATALLA: PULSA UNIRSE A LA PARTIDA OTRA VEZ.",
+  "key": "REACH",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^BREAKTHROUGH   ·   (.+?) ATTACKS$",
+  "replace": "RUPTURA   ·   ATACA $t1",
+  "key": "BREAKTHROUGH",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.+?)   ·   LINE (-?\\d[\\d.,]*) / 3$",
+  "replace": "$t1   ·   LÍNEA $2 / 3",
+  "key": "LINE",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(-?\\d[\\d.,]*) lake$",
+  "replace": "$1 lago",
+  "key": "lake",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(-?\\d[\\d.,]*) LAKE$",
+  "replace": "$1 LAGO",
+  "key": "LAKE",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(-?\\d[\\d.,]*) lakes$",
+  "replace": "$1 lagos",
+  "key": "lakes",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(-?\\d[\\d.,]*) LAKES$",
+  "replace": "$1 LAGOS",
+  "key": "LAKES",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(-?\\d[\\d.,]*) ridges$",
+  "replace": "$1 crestas",
+  "key": "ridges",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(-?\\d[\\d.,]*) RIDGES$",
+  "replace": "$1 CRESTAS",
+  "key": "RIDGES",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(-?\\d[\\d.,]*) ridges\\.$",
+  "replace": "$1 crestas.",
+  "key": "ridges",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(-?\\d[\\d.,]*) RIDGES\\.$",
+  "replace": "$1 CRESTAS.",
+  "key": "RIDGES",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Every single-player match you start is kept here, the newest (-?\\d[\\d.,]*)\\. Online matches and loaded saves are not\\. Press one to watch it\\.$",
+  "replace": "Aquí se guardan todas las partidas de un jugador que empieces, las $1 más recientes. Las partidas en línea y las cargadas, no. Pulsa una para verla.",
+  "key": "Online",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^EVERY SINGLE-PLAYER MATCH YOU START IS KEPT HERE, THE NEWEST (-?\\d[\\d.,]*)\\. ONLINE MATCHES AND LOADED SAVES ARE NOT\\. PRESS ONE TO WATCH IT\\.$",
+  "replace": "AQUÍ SE GUARDAN TODAS LAS PARTIDAS DE UN JUGADOR QUE EMPIECES, LAS $1 MÁS RECIENTES. LAS PARTIDAS EN LÍNEA Y LAS CARGADAS, NO. PULSA UNA PARA VERLA.",
+  "key": "ONLINE",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^SAVING \\.\\.\\. (-?\\d[\\d.,]*) S · (.+?)$",
+  "replace": "GUARDANDO ... $1 S · $t2",
+  "key": "SAVING",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^TOO FAR, (-?\\d[\\d.,]*) M AT MOST$",
+  "replace": "DEMASIADO LEJOS, $1 M COMO MÁXIMO",
+  "key": "TOO",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^CODE  ([0-9A-Z-]+)$",
+  "replace": "CÓDIGO  $1",
+  "key": "CODE",
+  "prefix": "",
+  "contains": ""
+ },
+ {
   "regex": "^([A-Z])  (.+?)  TAKEN BY THE ENEMY$",
   "replace": "$1  $t2  TOMADO POR EL ENEMIGO",
   "key": "ENEMY",
@@ -20324,6 +20646,27 @@
   "regex": "^JOINING\\ \\ (\\d+:\\d\\d)$",
   "replace": "ENTRANDO  $1",
   "key": "JOINING",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^not saved: (.+?)$",
+  "replace": "no guardada: $t1",
+  "key": "saved",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^NOT SAVED: (.+?)$",
+  "replace": "NO GUARDADA: $t1",
+  "key": "SAVED",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^NOT SAVED: (.+?)$",
+  "replace": "NO GUARDADA: $t1",
+  "key": "SAVED",
   "prefix": "",
   "contains": ""
  }
