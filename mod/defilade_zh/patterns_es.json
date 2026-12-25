@@ -1,5 +1,55 @@
 [
  {
+  "regex": "^In a room: waiting for (\\d+) more players \\.\\.\\.$",
+  "replace": "En una sala: faltan $1 jugadores...",
+  "key": "In"
+ },
+ {
+  "regex": "^(\\d+) players? with you\\. Press PLAY and they come too\\.$",
+  "replace": "Jugadores contigo: $1. Pulsa JUGAR y vendrán también.",
+  "key": "PLAY"
+ },
+ {
+  "regex": "^(.*?) FORFEITED THE MATCH$",
+  "replace": "$t1 HA ABANDONADO LA PARTIDA",
+  "key": "FORFEITED"
+ },
+ {
+  "regex": "^(.*?) SURRENDERED: NOTHING LEFT TO FIGHT WITH$",
+  "replace": "$t1 SE HA RENDIDO: NO LE QUEDA CON QUÉ LUCHAR",
+  "key": "SURRENDERED"
+ },
+ {
+  "regex": "^GROUND   ·   (.*?)$",
+  "replace": "TERRENO   ·   $t1",
+  "key": "GROUND"
+ },
+ {
+  "regex": "^WEST   ·   (.*?)$",
+  "replace": "OESTE   ·   $t1",
+  "key": "WEST"
+ },
+ {
+  "regex": "^EAST   ·   (.*?)$",
+  "replace": "ESTE   ·   $t1",
+  "key": "EAST"
+ },
+ {
+  "regex": "^MODE   ·   (.*?)$",
+  "replace": "MODO   ·   $t1",
+  "key": "MODE"
+ },
+ {
+  "regex": "^TICKETS   ·   (.*?)$",
+  "replace": "PUNTOS   ·   $t1",
+  "key": "TICKETS"
+ },
+ {
+  "regex": "^SIDES   ·   (.*?)$",
+  "replace": "BANDOS   ·   $t1",
+  "key": "SIDES"
+ },
+ {
   "regex": "^(?!.*A PLAYER)((?:.+ (?:\\d+%|\\.\\.\\.), )?)YOU ((?:\\d+%|\\.\\.\\.))((?:, .+ (?:\\d+%|\\.\\.\\.))*)$",
   "replace": "$1TÚ $2$3"
  },
