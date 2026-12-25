@@ -1,5 +1,89 @@
 [
  {
+  "regex": "^PvP(\\s+·\\s+)(\\d+) of (\\d+) in(\\s+·\\s+)password(\\s+·\\s+)host away$",
+  "replace": "PvP$1$2 de $3 dentro$4contraseña$5anfitrión ausente",
+  "key": "away",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^PvP(\\s+·\\s+)(\\d+) of (\\d+) in(\\s+·\\s+)host away$",
+  "replace": "PvP$1$2 de $3 dentro$4anfitrión ausente",
+  "key": "away",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^PvP(\\s+·\\s+)(\\d+) in(\\s+·\\s+)password(\\s+·\\s+)host away$",
+  "replace": "PvP$1$2 dentro$3contraseña$4anfitrión ausente",
+  "key": "away",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^PvP(\\s+·\\s+)(\\d+) in(\\s+·\\s+)host away$",
+  "replace": "PvP$1$2 dentro$3anfitrión ausente",
+  "key": "away",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^PvP(\\s+·\\s+)(\\d+) in(\\s+·\\s+)password$",
+  "replace": "PvP$1$2 dentro$3contraseña",
+  "key": "",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^PvP(\\s+·\\s+)(\\d+) in$",
+  "replace": "PvP$1$2 dentro",
+  "key": "in",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^CO-OP(\\s+·\\s+)(\\d+) of (\\d+) in(\\s+·\\s+)password(\\s+·\\s+)host away$",
+  "replace": "COOP.$1$2 de $3 dentro$4contraseña$5anfitrión ausente",
+  "key": "CO",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^CO-OP(\\s+·\\s+)(\\d+) of (\\d+) in(\\s+·\\s+)host away$",
+  "replace": "COOP.$1$2 de $3 dentro$4anfitrión ausente",
+  "key": "CO",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^CO-OP(\\s+·\\s+)(\\d+) in(\\s+·\\s+)password(\\s+·\\s+)host away$",
+  "replace": "COOP.$1$2 dentro$3contraseña$4anfitrión ausente",
+  "key": "CO",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^CO-OP(\\s+·\\s+)(\\d+) in(\\s+·\\s+)host away$",
+  "replace": "COOP.$1$2 dentro$3anfitrión ausente",
+  "key": "CO",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^CO-OP(\\s+·\\s+)(\\d+) in(\\s+·\\s+)password$",
+  "replace": "COOP.$1$2 dentro$3contraseña",
+  "key": "CO",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^CO-OP(\\s+·\\s+)(\\d+) in$",
+  "replace": "COOP.$1$2 dentro",
+  "key": "CO",
+  "prefix": "",
+  "contains": ""
+ },
+ {
   "regex": "^Breakthrough · 840 m · Italian village · (.+?)$",
   "replace": "Ruptura · 840 m · Pueblo italiano · $t1",
   "key": "Breakthrough",
