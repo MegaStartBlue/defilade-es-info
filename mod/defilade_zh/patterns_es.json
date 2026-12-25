@@ -1,5 +1,82 @@
 [
  {
+  "regex": "^((?:[^,:]+[  ](?:\\d+%|\\.\\.\\.), )*)YOU([  ](?:\\d+%|\\.\\.\\.))(.*), A PLAYER([  ](?:\\d+%|\\.\\.\\.))(.*), \\+(\\d+) more$",
+  "replace": "$1TÚ$2$3, JUGADOR$4$5, +$6 más",
+  "key": "more"
+ },
+ {
+  "regex": "^((?:[^,:]+[  ](?:\\d+%|\\.\\.\\.), )*)A PLAYER([  ](?:\\d+%|\\.\\.\\.))(.*), YOU([  ](?:\\d+%|\\.\\.\\.))(.*), \\+(\\d+) more$",
+  "replace": "$1JUGADOR$2$3, TÚ$4$5, +$6 más",
+  "key": "more"
+ },
+ {
+  "regex": "^((?:[^,:]+[  ](?:\\d+%|\\.\\.\\.), )*)YOU([  ](?:\\d+%|\\.\\.\\.))((?:, .*)?), \\+(\\d+) more$",
+  "replace": "$1TÚ$2$3, +$4 más",
+  "key": "more"
+ },
+ {
+  "regex": "^((?:[^,:]+[  ](?:\\d+%|\\.\\.\\.), )*)A PLAYER([  ](?:\\d+%|\\.\\.\\.))((?:, .*)?), \\+(\\d+) more$",
+  "replace": "$1JUGADOR$2$3, +$4 más",
+  "key": "more"
+ },
+ {
+  "regex": "^Velocidad del procesador:  ((?:[^,:]+[  ](?:\\d+%|\\.\\.\\.), )*)YOU([  ](?:\\d+%|\\.\\.\\.))(.*), A PLAYER([  ](?:\\d+%|\\.\\.\\.))(.*), \\+(\\d+) more$",
+  "replace": "Velocidad del procesador:  $1TÚ$2$3, JUGADOR$4$5, +$6 más",
+  "key": "procesador"
+ },
+ {
+  "regex": "^Velocidad del procesador:  ((?:[^,:]+[  ](?:\\d+%|\\.\\.\\.), )*)A PLAYER([  ](?:\\d+%|\\.\\.\\.))(.*), YOU([  ](?:\\d+%|\\.\\.\\.))(.*), \\+(\\d+) more$",
+  "replace": "Velocidad del procesador:  $1JUGADOR$2$3, TÚ$4$5, +$6 más",
+  "key": "procesador"
+ },
+ {
+  "regex": "^Velocidad del procesador:  ((?:[^,:]+[  ](?:\\d+%|\\.\\.\\.), )*)YOU([  ](?:\\d+%|\\.\\.\\.))((?:, .*)?), \\+(\\d+) more$",
+  "replace": "Velocidad del procesador:  $1TÚ$2$3, +$4 más",
+  "key": "procesador"
+ },
+ {
+  "regex": "^Velocidad del procesador:  ((?:[^,:]+[  ](?:\\d+%|\\.\\.\\.), )*)A PLAYER([  ](?:\\d+%|\\.\\.\\.))((?:, .*)?), \\+(\\d+) more$",
+  "replace": "Velocidad del procesador:  $1JUGADOR$2$3, +$4 más",
+  "key": "procesador"
+ },
+ {
+  "regex": "^((?:[^,:]+[  ](?:\\d+%|\\.\\.\\.), )*)YOU([  ](?:\\d+%|\\.\\.\\.))(.*), A PLAYER([  ](?:\\d+%|\\.\\.\\.))(.*)$",
+  "replace": "$1TÚ$2$3, JUGADOR$4$5",
+  "key": "A"
+ },
+ {
+  "regex": "^((?:[^,:]+[  ](?:\\d+%|\\.\\.\\.), )*)A PLAYER([  ](?:\\d+%|\\.\\.\\.))(.*), YOU([  ](?:\\d+%|\\.\\.\\.))(.*)$",
+  "replace": "$1JUGADOR$2$3, TÚ$4$5"
+ },
+ {
+  "regex": "^((?:[^,:]+[  ](?:\\d+%|\\.\\.\\.), )*)YOU([  ](?:\\d+%|\\.\\.\\.))((?:, .*)?)$",
+  "replace": "$1TÚ$2$3"
+ },
+ {
+  "regex": "^((?:[^,:]+[  ](?:\\d+%|\\.\\.\\.), )*)A PLAYER([  ](?:\\d+%|\\.\\.\\.))((?:, .*)?)$",
+  "replace": "$1JUGADOR$2$3"
+ },
+ {
+  "regex": "^Velocidad del procesador:  ((?:[^,:]+[  ](?:\\d+%|\\.\\.\\.), )*)YOU([  ](?:\\d+%|\\.\\.\\.))(.*), A PLAYER([  ](?:\\d+%|\\.\\.\\.))(.*)$",
+  "replace": "Velocidad del procesador:  $1TÚ$2$3, JUGADOR$4$5",
+  "key": "procesador"
+ },
+ {
+  "regex": "^Velocidad del procesador:  ((?:[^,:]+[  ](?:\\d+%|\\.\\.\\.), )*)A PLAYER([  ](?:\\d+%|\\.\\.\\.))(.*), YOU([  ](?:\\d+%|\\.\\.\\.))(.*)$",
+  "replace": "Velocidad del procesador:  $1JUGADOR$2$3, TÚ$4$5",
+  "key": "procesador"
+ },
+ {
+  "regex": "^Velocidad del procesador:  ((?:[^,:]+[  ](?:\\d+%|\\.\\.\\.), )*)YOU([  ](?:\\d+%|\\.\\.\\.))((?:, .*)?)$",
+  "replace": "Velocidad del procesador:  $1TÚ$2$3",
+  "key": "procesador"
+ },
+ {
+  "regex": "^Velocidad del procesador:  ((?:[^,:]+[  ](?:\\d+%|\\.\\.\\.), )*)A PLAYER([  ](?:\\d+%|\\.\\.\\.))((?:, .*)?)$",
+  "replace": "Velocidad del procesador:  $1JUGADOR$2$3",
+  "key": "procesador"
+ },
+ {
   "regex": "^In a room: waiting for (\\d+) more players \\.\\.\\.$",
   "replace": "En una sala: faltan $1 jugadores...",
   "key": "In"
@@ -48,10 +125,6 @@
   "regex": "^SIDES   ·   (.*?)$",
   "replace": "BANDOS   ·   $t1",
   "key": "SIDES"
- },
- {
-  "regex": "^(?!.*A PLAYER)((?:.+ (?:\\d+%|\\.\\.\\.), )?)YOU ((?:\\d+%|\\.\\.\\.))((?:, .+ (?:\\d+%|\\.\\.\\.))*)$",
-  "replace": "$1TÚ $2$3"
  },
  {
   "regex": "^Rear right! Upstairs!$",
@@ -112,16 +185,6 @@
   "regex": "^Airfield ([A-Z]?\\d+)$",
   "replace": "Aeródromo $1",
   "key": "Airfield"
- },
- {
-  "regex": "^YOU (\\d+%|\\.\\.\\.)$",
-  "replace": "TÚ $1",
-  "key": "YOU"
- },
- {
-  "regex": "^A PLAYER (\\d+%|\\.\\.\\.)$",
-  "replace": "JUGADOR $1",
-  "key": "PLAYER"
  },
  {
   "regex": "^(\\s*·\\s+)TOWN \\+(\\d+)%(\\s+·\\s+.*)$",
@@ -9198,7 +9261,7 @@
  },
  {
   "regex": "^([-+]?\\d+)\\ EACH\\ ·\\ ([-+]?\\d+)\\ TOTAL$",
-  "replace": "$1 CADA UNO $2 TOTAL",
+  "replace": "$1 C/U · $2 TOTAL",
   "key": "TOTAL",
   "prefix": "",
   "contains": ""
@@ -19740,7 +19803,7 @@
  },
  {
   "regex": "^(\\d[\\d.,]*) / SIDE · (\\d[\\d.,]*) TOTAL$",
-  "replace": "$1 / BANDO · $2 EN TOTAL",
+  "replace": "$1 / BANDO · $2 TOTAL",
   "key": "TOTAL",
   "prefix": "",
   "contains": " / SIDE · "

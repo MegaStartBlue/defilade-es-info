@@ -529,3 +529,7 @@ In a room: waiting for 1 more player ...=>En una sala: falta 1 jugador...
 QUICK MATCH=>PARTIDA RÁPIDA
 GO CODE=>SEÑAL
 the first go code with orders waiting=>la primera señal con órdenes en espera
+%d / SIDE · %d TOTAL=>%d / BANDO · %d TOTAL
+%d EACH · %d TOTAL=>%d C/U · %d TOTAL
+Army cap=>Límite tropas
+Processor speed:  measuring ...=>Velocidad del procesador:  midiendo...
