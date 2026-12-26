@@ -698,3 +698,6 @@ WILL YOU GIVE US A TASK OR WHAT?=>¿NOS VA A DAR UNA MISIÓN O QUÉ?
 LET'S GO.=>VAMOS.
 SHELL=>CAÑÓN
 Tanks and APCs have POP SMOKE and SHELL on their card, shell a window you click or pop smoke and back out of trouble.=>Los tanques y blindados tienen HUMO y CAÑÓN en su ficha: cañonea una ventana en la que hagas clic o lanza humo y sal del apuro marcha atrás.
+WAITING FOR CRATES=>CAJAS
+STATS=>DATOS
+VERSUS. YOU ARE %s, WAITING FOR YOUR OPPONENT TO JOIN.=>VERSUS. ERES %s, ESPERANDO A QUE ENTRE TU RIVAL.

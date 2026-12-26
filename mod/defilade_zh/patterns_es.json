@@ -3406,7 +3406,7 @@
  },
  {
   "regex": "^VERSUS\\.\\ YOU\\ ARE\\ (.*?)\\,\\ WAITING\\ FOR\\ YOUR\\ OPPONENT\\ TO\\ JOIN\\.$",
-  "replace": "ERES MUY BUENO $t1, ESPERANDO A QUE TU OPONENTE SE UNA.",
+  "replace": "VERSUS. ERES $t1, ESPERANDO A QUE ENTRE TU RIVAL.",
   "key": "OPPONENT",
   "prefix": "",
   "contains": ""
