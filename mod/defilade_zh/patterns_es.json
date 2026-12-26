@@ -1,5 +1,45 @@
 [
  {
+  "regex": "^POINT ([A-Z]) LOST$",
+  "replace": "PUNTO $1 PERDIDO",
+  "key": "POINT"
+ },
+ {
+  "regex": "^([A-Z])  CITY SQUARE  LOST$",
+  "replace": "$1  PLAZA MAYOR  PERDIDA",
+  "key": "SQUARE"
+ },
+ {
+  "regex": "^([A-Z])  (.+?)  LOST$",
+  "replace": "$1  $t2  PERDIDO",
+  "key": "LOST"
+ },
+ {
+  "regex": "^MORTAR(\\s+)OUT OF RANGE$",
+  "replace": "MORTERO$1FUERA DE ALCANCE",
+  "key": "MORTAR"
+ },
+ {
+  "regex": "^VEHICLE(\\s+)NOT READY$",
+  "replace": "VEHÍCULO$1SIN PREPARAR",
+  "key": "VEHICLE"
+ },
+ {
+  "regex": "^PARTNER.S   (.+)$",
+  "replace": "$T1   DEL COMPAÑERO",
+  "key": "PARTNER'S"
+ },
+ {
+  "regex": "^FIGHTER ([^ a-z]+)$",
+  "replace": "COMBATIENTE $1",
+  "key": "FIGHTER"
+ },
+ {
+  "regex": "^HARDENED ([^ a-z]+)$",
+  "replace": "CURTIDO $1",
+  "key": "HARDENED"
+ },
+ {
   "regex": "^([A-Z])  CITY SQUARE  (TOMADO.*)$",
   "replace": "$1  PLAZA MAYOR  $2",
   "key": "SQUARE"
