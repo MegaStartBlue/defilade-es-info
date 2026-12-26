@@ -1,5 +1,20 @@
 [
  {
+  "regex": "^([A-Z])  CITY SQUARE  (.+)$",
+  "replace": "$1  PLAZA MAYOR  $t2",
+  "key": "SQUARE"
+ },
+ {
+  "regex": "^LINKS TO THE OUTPOST(  | · )(\\d+) M$",
+  "replace": "CONECTA CON EL PUESTO$1$2 M",
+  "key": "LINKS"
+ },
+ {
+  "regex": "^BOARD (\\d+)(\\s+)(\\d+) / (\\d+) SEATS(\\s+)ROPES DOWN TO THEM$",
+  "replace": "EMBARCAR $1$2$3 / $4 PLAZAS$5CUERDAS HASTA ELLOS",
+  "key": "BOARD"
+ },
+ {
   "regex": "^CHAT   1 NEW$",
   "replace": "CHAT   1 NUEVO",
   "key": "CHAT"
