@@ -4617,7 +4617,7 @@
  },
  {
   "regex": "^VERSUS\\.\\ YOU\\ ARE\\ (.*?)\\.\\ YOUR\\ OPPONENT\\ IS\\ IN\\.$",
-  "replace": "ERES MUY BUENO $t1TU OPONENTE ESTÁ DENTRO.",
+  "replace": "VERSUS. ERES $t1. TU RIVAL YA ESTÁ DENTRO.",
   "key": "OPPONENT",
   "prefix": "",
   "contains": ""
