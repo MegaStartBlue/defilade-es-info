@@ -18,6 +18,7 @@ const _BATTLE_START_GAP := 120  # segundos entre el inicio en el registro del ju
 
 var matches: Array = []  # de la más antigua a la más reciente
 var _read: Array = []  # registros terminados que ya no hace falta volver a leer
+var _seen := ""  # la última partida cuya tarjeta ha visto el jugador
 var _logs: String
 var _store: String
 
@@ -28,13 +29,13 @@ func _init(logs := LOGS, store := STORE) -> void:
 	_load()
 
 
-## Añade las partidas nuevas y devuelve las que acaban de terminar en la sesión actual.
-func update() -> Array:
+## Añade las partidas nuevas.
+func update() -> void:
+	var first_time := matches.is_empty() and _read.is_empty()
 	var names := _log_names()
 	var known := {}
 	for m: Dictionary in matches:
 		known[m.id] = true
-	var fresh := []
 	var before := matches.size()
 	var read_before := _read.duplicate()
 	var battles := _battle_logs(names)
@@ -48,15 +49,25 @@ func update() -> Array:
 				continue
 			_add_casualties(m, battles)
 			matches.append(m)
-			if current:
-				fresh.append(m)
+			if first_time and not current:
+				_seen = m.id
 		if not current:
 			_read.append(file)
 	_read = _read.filter(func(file: String) -> bool: return names.has(file))
 	if matches.size() != before or _read != read_before:
 		matches.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.id < b.id)
 		_save()
-	return fresh
+
+
+## La última partida, si el jugador aún no ha visto su tarjeta; vacío si no hay nada nuevo.
+func unseen() -> Dictionary:
+	return {} if matches.is_empty() or matches.back().id == _seen else matches.back()
+
+
+func mark_seen() -> void:
+	if not unseen().is_empty():
+		_seen = matches.back().id
+		_save()
 
 
 ## Partidas de un registro. live: el juego sigue escribiéndolo, así que una partida sin final aún puede estar en curso.
@@ -302,6 +313,7 @@ func _load() -> void:
 	if data is Dictionary and data.get("matches") is Array and data.get("read") is Array:
 		matches = data.matches
 		_read = data.read
+		_seen = str(data.get("seen", ""))
 	else:
 		DirAccess.rename_absolute(_store, _store + ".roto")  # no sobrescribir un historial que quizá se pueda recuperar
 
@@ -312,6 +324,6 @@ func _save() -> void:
 	if f == null:
 		push_warning("[Historial] No se ha podido guardar")
 		return
-	f.store_string(JSON.stringify({"version": 1, "read": _read, "matches": matches}, "\t"))
+	f.store_string(JSON.stringify({"version": 1, "read": _read, "seen": _seen, "matches": matches}, "\t"))
 	f.close()
 	DirAccess.rename_absolute(_store + ".tmp", _store)

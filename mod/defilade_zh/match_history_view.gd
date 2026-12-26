@@ -9,6 +9,7 @@ const _W := 340.0  # como la tarjeta de versión nueva (update.gd)
 const _EDGE := 28.0
 const _GAP := 12.0
 const _LOG_DELAY := 1.0  # el juego anota el final de la partida justo al construir el menú
+const _SEEN_AFTER := 3.0  # segundos en pantalla para darla por vista
 const _MAX_ROWS := 200
 const _COLUMNS := {  # ancho mínimo de cada columna
 	"FECHA": 128, "RESULTADO": 112, "PARTIDA": 160, "BANDOS": 170, "MAPA": 70, "DURACIÓN": 72, "BAJAS  /  K/D": 134, "MOTIVO": 0,
@@ -58,9 +59,15 @@ func _on_menu(menu: Node) -> void:
 	await get_tree().create_timer(_LOG_DELAY).timeout
 	if not is_instance_valid(menu) or not menu.is_inside_tree():
 		return
-	var fresh: Array = _history.update()
-	if not fresh.is_empty():
-		_show_card(fresh.back())
+	_history.update()
+	var last: Dictionary = _history.unseen()
+	if last.is_empty():
+		return
+	_show_card(last)
+	# Quien cierra el juego nada más volver al menú no llega a verla: hasta entonces sigue siendo nueva.
+	await get_tree().create_timer(_SEEN_AFTER).timeout
+	if is_instance_valid(_card) and _card.is_visible_in_tree():
+		_history.mark_seen()
 
 
 func _add_footer_link() -> void:
@@ -102,7 +109,7 @@ func _show_card(m: Dictionary) -> void:
 	var title := _label("ÚLTIMA PARTIDA", mute, 12)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
-	head.add_child(_link("Cerrar", _card.queue_free, mute))
+	head.add_child(_link("Cerrar", _close_card, mute))
 	col.add_child(_label(_RESULT[m.result], _colour(m.result), 22))
 	var details := [_kind(m), _clock(m.seconds), _why(m)].filter(func(t: String) -> bool: return t != "")
 	col.add_child(_wrapped("  ·  ".join(details), mute))
@@ -128,6 +135,11 @@ func _show_card(m: Dictionary) -> void:
 	# El texto con ajuste de línea no tiene ancho en el primer fotograma: fundir cuando esté maquetado, como en update.gd.
 	_card.modulate.a = 0.0
 	_card.create_tween().tween_property(_card, ^"modulate:a", 1.0, 0.3).set_delay(0.1)
+
+
+func _close_card() -> void:
+	_history.mark_seen()
+	_card.queue_free()
 
 
 ## Arriba a la derecha; si también está el aviso de versión nueva, debajo de él.
