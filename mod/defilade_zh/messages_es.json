@@ -5480,7 +5480,7 @@
   "script\u0004TOWN": "PUEBLO",
   "script\u0004VILLAGE": "ALDEA",
   "script\u0004TUTORIAL STILL UNDER DEVELOPMENT!": "¡TUTORIAL AÚN EN DESARROLLO!",
-  "joining the mission ...": "uniéndose a la misión ...",
+  "joining the mission ...": "Uniéndose a la misión ...",
   "loading the replay ...": "cargando la repetición ...",
   "DEFILADE\n\nbuilding the battlefield ...": "DEFILADE\n\ncreando el campo de batalla ...",
   "building the front -- this takes longer ...": "Creando el frente. Puede tardar un poco…",
@@ -8758,7 +8758,7 @@
   "LEFT THE MATCH": "abandonó la partida",
   "ENDED THE BATTLE": "terminó la batalla",
   "   IN A MATCH": "   en una partida",
-  "JOINING THE MISSION ...": "uniéndose a la misión ...",
+  "JOINING THE MISSION ...": "UNIÉNDOSE A LA MISIÓN ...",
   "DEFILADE\n\nBUILDING THE BATTLEFIELD ...": "DEFILADE\n\ncreando el campo de batalla ...",
   "BUILDING THE FRONT -- THIS TAKES LONGER ...": "Creando el frente. Puede tardar un poco…",
   "BUILDING THE MISSION ...": "creando la misión ...",
@@ -20112,7 +20112,18 @@
   "In a room: waiting for 1 more player ...": "En una sala: falta 1 jugador...",
   "QUICK MATCH": "PARTIDA RÁPIDA",
   "GO CODE": "SEÑAL",
-  "the first go code with orders waiting": "la primera señal con órdenes en espera"
+  "the first go code with orders waiting": "la primera señal con órdenes en espera",
+  "CITY SQUARE": "PLAZA MAYOR",
+  "YES, COMMANDER?": "¿SÍ, COMANDANTE?",
+  "ORDERS, COMMANDER?": "¿ÓRDENES, COMANDANTE?",
+  "LOUD AND CLEAR, COMMANDER": "ALTO Y CLARO, COMANDANTE",
+  "STAY FROSTY, GENTS.": "ATENTOS, MUCHACHOS.",
+  "LEFT, LEFT SIDE!": "¡IZQUIERDA, A LA IZQUIERDA!",
+  "HOLD HERE!": "¡AGUANTAD AQUÍ!",
+  "RETURN FIRE.": "RESPONDED AL FUEGO.",
+  "CONTACT.": "CONTACTO.",
+  "RELOADING.": "RECARGANDO.",
+  "ON AN OUTPOST": "EN UN PUESTO AV."
  },
  "sinks": {
   "calls": {

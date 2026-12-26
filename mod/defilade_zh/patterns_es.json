@@ -1,5 +1,15 @@
 [
  {
+  "regex": "^CHAT   1 NEW$",
+  "replace": "CHAT   1 NUEVO",
+  "key": "CHAT"
+ },
+ {
+  "regex": "^CHAT   1 NUEVOS$",
+  "replace": "CHAT   1 NUEVO",
+  "key": "NUEVOS"
+ },
+ {
   "regex": "^((?:[^,:]+[  ](?:\\d+%|\\.\\.\\.), )*)YOU([  ](?:\\d+%|\\.\\.\\.))(.*), A PLAYER([  ](?:\\d+%|\\.\\.\\.))(.*), \\+(\\d+) more$",
   "replace": "$1TÚ$2$3, JUGADOR$4$5, +$6 más",
   "key": "more"
