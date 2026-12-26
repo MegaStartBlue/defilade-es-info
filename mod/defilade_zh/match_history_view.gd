@@ -115,8 +115,9 @@ func _show_card(m: Dictionary) -> void:
 	tiles.add_child(_tile("V/D", _ratio(t.win_ratio, t.counted), _ratio_colour(t.win_ratio, t.counted)))
 	tiles.add_child(_tile("K/D", _ratio(t.kill_ratio, t.with_casualties), _ratio_colour(t.kill_ratio, t.with_casualties)))
 	tiles.add_child(_tile("VICTORIAS", _percent(t.win_percent, t.counted), _CREDIT.INK))
-	tiles.add_child(_tile("RACHA", _streak(t.streak), _streak_colour(t.streak)))
 	col.add_child(tiles)
+	if t.streak != 0:
+		col.add_child(_label(_streak_text(t.streak), _streak_colour(t.streak), 13))
 	col.add_child(_link("Ver historial", _open_sheet))
 
 	_host.add_child(_card)
@@ -234,7 +235,7 @@ func _tiles(t: Dictionary) -> HBoxContainer:
 		_tile("RATIO K/D", _ratio(t.kill_ratio, t.with_casualties), _ratio_colour(t.kill_ratio, t.with_casualties), 34),
 		_tile("VICTORIAS  %d" % t.won, _percent(t.win_percent, t.counted), _CREDIT.INK, 34),
 		_tile("DERROTAS  %d" % t.lost, _percent(100 - t.win_percent, t.counted), _CREDIT.INK, 34),
-		_tile("RACHA", _streak(t.streak), _streak_colour(t.streak), 34),
+		_tile(_streak_caption(t.streak), _streak(t.streak), _streak_colour(t.streak), 34),
 		_tile("MEJOR RACHA", _streak(t.best_streak), _CREDIT.INK, 34),
 		_tile("DURACIÓN MEDIA", _clock(t.seconds / t.counted) if t.counted > 0 else "-", _CREDIT.INK, 34),
 	]:
@@ -365,7 +366,17 @@ func _percent(value: int, matches: int) -> String:
 
 
 func _streak(value: int) -> String:
-	return "-" if value == 0 else "%d %s" % [absi(value), "V" if value > 0 else "D"]
+	return "-" if value == 0 else str(absi(value))
+
+
+func _streak_caption(value: int) -> String:
+	return "RACHA" if value == 0 else "RACHA DE VICTORIAS" if value > 0 else "RACHA DE DERROTAS"
+
+
+## "Racha: 3 victorias seguidas"
+func _streak_text(value: int) -> String:
+	var what := "victoria" if value > 0 else "derrota"
+	return "Racha: 1 %s" % what if absi(value) == 1 else "Racha: %d %ss seguidas" % [absi(value), what]
 
 
 func _ratio_colour(value: float, matches: int) -> Color:
