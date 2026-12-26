@@ -9,9 +9,11 @@ const _TRANSLATOR_SCRIPT := preload("translator.gd")
 const _PATCHER_SCRIPT := preload("patcher.gd")
 const _FONT_SCRIPT := preload("font_patch.gd")
 const _CREDIT_SCRIPT := preload("credit.gd")
+const _SETTINGS_SCRIPT := preload("mod_settings.gd")
 
 var _base_dir: String = ""
 var _lang: String = "zh_TW"
+var _sin_traducir := false  # el jugador ha desactivado la traducción en el menú del mod
 var _log_missing: bool = false
 var _check_update: bool = true
 var _translator: Translation = null
@@ -81,6 +83,9 @@ func _init() -> void:
 	_load_config()
 	if _lang == "en":
 		return
+	_sin_traducir = _lang == "es" and not _SETTINGS_SCRIPT.value("modulos", "traduccion", true)
+	if _sin_traducir:
+		return
 	if _lang.begins_with("zh"):
 		_load_break_data()  # solo el chino necesita los datos ICU de corte de línea
 	var msg_path := _base_dir.path_join("messages_%s.json" % _lang)
@@ -105,6 +110,11 @@ func _ready() -> void:
 		_run_probe.call_deferred()
 	if _lang == "en":
 		set_process(false)
+		return
+	if _sin_traducir:
+		set_process(false)
+		get_tree().node_added.connect(_CREDIT_SCRIPT.watch.bind(_lang, FileAccess.get_file_as_string(_base_dir.path_join("VERSION")).strip_edges(), null))
+		_cargar_modulos()
 		return
 
 	_FONT_SCRIPT.apply(_base_dir, _lang)
@@ -133,8 +143,7 @@ func _ready() -> void:
 	_activar_castellano()
 	_activar_castellano.call_deferred()
 	get_tree().node_added.connect(_nueva_tarjeta)
-	_cargar_ficha()
-	_cargar_historial()
+	_cargar_modulos()
 	set_process(_log_missing)
 
 
@@ -431,29 +440,16 @@ func _pintar_nombre(banda: Control, n: Control) -> void:
 	banda.draw_rect(Rect2(1,y,banda.size.x-2,alto),Color("#101419"))
 	banda.draw_string(fuente,Vector2(3,y+roundf((alto-fuente.get_height(px))/2.0+fuente.get_ascent(px))),nombre,HORIZONTAL_ALIGNMENT_CENTER,ancho,px,Color.WHITE)
 
-# El panel de F2 va aparte: si falla, la traducción sigue funcionando.
-func _cargar_ficha() -> void:
-	var ruta := _base_dir.path_join("ficha.gd")
+# Lo propio de esta edición va aparte: si falla, la traducción sigue funcionando.
+func _cargar_modulos() -> void:
+	var ruta := _base_dir.path_join("modules.gd")
 	if _lang != "es" or not FileAccess.file_exists(ruta):
 		return
 	var guion := load(ruta) as GDScript
 	if guion == null or not guion.can_instantiate():
-		push_warning("[Ficha F2] No se ha podido cargar")
+		push_warning("[Módulos] No se han podido cargar")
 		return
-	var panel: Node = guion.new()
-	panel.call("setup", _base_dir)
-	add_child(panel)
-
-# El historial de partidas del menú también va aparte, por el mismo motivo.
-func _cargar_historial() -> void:
-	var ruta := _base_dir.path_join("match_history_view.gd")
-	if _lang != "es" or not FileAccess.file_exists(ruta):
-		return
-	var guion := load(ruta) as GDScript
-	if guion == null or not guion.can_instantiate():
-		push_warning("[Historial] No se ha podido cargar")
-		return
-	add_child(guion.new())
+	add_child(guion.new(_base_dir))
 
 # Títulos de la wiki, de linkdeb (Defilade_es beta14).
 # La wiki comparte nombres con las fichas de compra. Ampliarlos solo aquí.

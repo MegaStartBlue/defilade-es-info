@@ -5,6 +5,7 @@ extends Node
 
 const _HISTORY := preload("match_history.gd")
 const _CREDIT := preload("credit.gd")
+const _STYLE := preload("mod_style.gd")
 const _W := 340.0  # como la tarjeta de versión nueva (update.gd)
 const _EDGE := 28.0
 const _GAP := 12.0
@@ -14,7 +15,6 @@ const _MAX_ROWS := 200
 const _COLUMNS := {  # ancho mínimo de cada columna
 	"FECHA": 128, "RESULTADO": 112, "PARTIDA": 160, "BANDOS": 170, "MAPA": 70, "DURACIÓN": 72, "BAJAS  /  K/D": 134, "MOTIVO": 0,
 }
-const _LINE := Color(1, 1, 1, 0.10)
 const _SIDES := {"BLUE": "Azul", "RED": "Rojo", "REBELS": "Rebeldes"}
 const _GOOD := Color(0.55, 0.82, 0.55)
 const _BAD := Color(0.90, 0.47, 0.42)
@@ -31,6 +31,7 @@ var _history: RefCounted = _HISTORY.new()
 var _mark: Label
 var _page: Control
 var _host: Node
+var _footer: LinkButton
 var _card: PanelContainer
 var _sheet: Control
 var _body: VBoxContainer
@@ -41,6 +42,16 @@ func _ready() -> void:
 	name = "DefiladeEsMatchHistory"
 	process_mode = PROCESS_MODE_ALWAYS
 	get_tree().node_added.connect(_watch)
+	var menu := get_tree().root.find_child("TesterMenu", true, false)
+	if menu != null and menu.is_node_ready():  # el módulo se ha activado desde el propio menú
+		_on_menu(menu)
+
+
+## Al desactivar el módulo no queda nada suyo en el menú.
+func _exit_tree() -> void:
+	for piece: Variant in [_card, _sheet, _footer]:
+		if is_instance_valid(piece):
+			piece.queue_free()
 
 
 func _watch(n: Node) -> void:
@@ -74,11 +85,9 @@ func _add_footer_link() -> void:
 	var credit := _mark.get_node_or_null(^"DefiladeZhCredit")
 	if credit == null:
 		return
-	var open := _CREDIT.link("Historial de partidas")
-	open.add_theme_font_override(&"font", _mark.get_theme_font(&"font"))
-	open.add_theme_font_size_override(&"font_size", _mark.get_theme_font_size(&"font_size"))
-	open.pressed.connect(_open_sheet)
-	credit.add_child(open)
+	_footer = _STYLE.link("Historial de partidas", _mark.get_theme_font(&"font"), _open_sheet)
+	_footer.add_theme_font_size_override(&"font_size", _mark.get_theme_font_size(&"font_size"))
+	credit.add_child(_footer)
 
 
 ## Solo en la portada, como el resto de avisos del mod.
@@ -435,31 +444,15 @@ func _tab(text: String, online: bool) -> LinkButton:
 
 
 func _rule() -> ColorRect:
-	var line := ColorRect.new()
-	line.color = _LINE
-	line.custom_minimum_size.y = 1.0
-	return line
+	return _STYLE.rule()
 
 
 func _box(alpha: float, margin: float) -> StyleBoxFlat:
-	var box := StyleBoxFlat.new()
-	box.bg_color = Color(0.016, 0.02, 0.025, alpha)
-	box.border_color = Color(_CREDIT.LINK, 0.45)
-	box.set_border_width_all(1)
-	box.corner_radius_top_right = 10
-	box.corner_detail = 1
-	box.set_content_margin_all(margin)
-	return box
+	return _STYLE.box(alpha, margin)
 
 
 func _label(text: String, colour: Color, px: int) -> Label:
-	var l := Label.new()
-	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED  # antes de asignar text: ya está en español
-	l.text = text
-	l.add_theme_color_override(&"font_color", colour)
-	l.add_theme_font_override(&"font", _mark.get_theme_font(&"font"))
-	l.add_theme_font_size_override(&"font_size", px)
-	return l
+	return _STYLE.label(text, _mark.get_theme_font(&"font"), colour, px)
 
 
 func _wrapped(text: String, colour: Color) -> Label:
@@ -469,8 +462,4 @@ func _wrapped(text: String, colour: Color) -> Label:
 
 
 func _link(text: String, action: Callable, colour: Color = _CREDIT.LINK) -> LinkButton:
-	var b := _CREDIT.link(text, colour)
-	b.add_theme_font_override(&"font", _mark.get_theme_font(&"font"))
-	b.add_theme_font_size_override(&"font_size", 13)
-	b.pressed.connect(action)
-	return b
+	return _STYLE.link(text, _mark.get_theme_font(&"font"), action, colour)

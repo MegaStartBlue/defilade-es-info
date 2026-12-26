@@ -1,0 +1,207 @@
+extends CanvasLayer
+## The mod's own menu: a switch for every module, and its keys. Opens from the main menu's footer or with its key.
+
+const _MODULES := preload("modules.gd")
+const _KEYS := preload("mod_keys.gd")
+const _STYLE := preload("mod_style.gd")
+const _CREDIT := preload("credit.gd")
+const _WARN := Color(0.93, 0.6, 0.42)
+const _GOOD := Color(0.55, 0.82, 0.55)
+const _WIDTH := 640.0
+const _KEY_ROWS := [
+	[_KEYS.MENU, "Abrir este menú"], [_KEYS.UNIT_INFO, "Ficha de la unidad"],
+	[_KEYS.CAMERA_MODE, "Cámara libre o normal"], [_KEYS.CAMERA_RESET, "Volver a la cámara original"],
+]
+
+var _modules: Node
+var _font: Font
+var _face: ColorRect
+var _body: VBoxContainer
+var _waiting := ""  # the key being chosen
+var _message := ""
+var _footer: LinkButton
+
+
+func _init(modules: Node) -> void:
+	_modules = modules
+	name = "DefiladeEsModMenu"
+	layer = 125
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+func _ready() -> void:
+	get_tree().node_added.connect(_watch)
+
+
+func _watch(n: Node) -> void:
+	if n is CanvasLayer and n.get_script() != null and (n.get_script() as Script).get_global_name() == &"TesterMenu":
+		n.ready.connect(_add_footer_link.bind(n), CONNECT_ONE_SHOT)
+
+
+func _add_footer_link(menu: Node) -> void:
+	var mark := menu.get("_mark") as Label
+	var credit := mark.get_node_or_null(^"DefiladeZhCredit") if mark != null else null
+	if credit == null:
+		return
+	_footer = _STYLE.link("", mark.get_theme_font(&"font"), open)
+	_footer.add_theme_font_size_override(&"font_size", mark.get_theme_font_size(&"font_size"))
+	credit.add_child(_footer)
+	_name_footer()
+
+
+func _name_footer() -> void:
+	if is_instance_valid(_footer):
+		_footer.text = "Menú del mod (%s)" % _KEYS.label(_KEYS.MENU)
+
+
+func _input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key == null or not key.pressed:
+		return
+	if not is_instance_valid(_face):
+		if _KEYS.pressed(event, _KEYS.MENU, get_tree()):
+			open()
+			get_viewport().set_input_as_handled()
+		return
+	get_viewport().set_input_as_handled()  # nothing typed here is an order for the battle behind
+	if key.echo:
+		return
+	if _waiting != "":
+		_choose(key.keycode)
+	elif key.keycode == KEY_ESCAPE or key.keycode == _KEYS.code(_KEYS.MENU):
+		close()
+
+
+func open() -> void:
+	if is_instance_valid(_face):
+		return
+	# Nodes later in the tree hear the keyboard first: from here Escape would reach the game before this menu.
+	reparent(get_tree().root)
+	_font = _STYLE.font()
+	_waiting = ""
+	_message = ""
+	_face = ColorRect.new()
+	_face.color = Color(0, 0, 0, 0.6)
+	_face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var centre := CenterContainer.new()
+	centre.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	centre.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_face.add_child(centre)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override(&"panel", _STYLE.box(0.97, 28))
+	panel.custom_minimum_size.x = _WIDTH
+	centre.add_child(panel)
+	_body = VBoxContainer.new()
+	_body.add_theme_constant_override(&"separation", 12)
+	panel.add_child(_body)
+	add_child(_face)
+	_fill()
+
+
+func close() -> void:
+	if is_instance_valid(_face):
+		_face.queue_free()
+		_face = null
+		reparent.call_deferred(_modules)
+
+
+func _fill() -> void:
+	for old in _body.get_children():
+		_body.remove_child(old)
+		old.queue_free()
+	var head := _row(_STYLE.label("MENÚ DEL MOD", _font, _CREDIT.INK, 22))
+	head.add_child(_STYLE.link("Cerrar", _font, close, _STYLE.MUTE))
+	_body.add_child(_STYLE.rule())
+	_body.add_child(_STYLE.label("MÓDULOS", _font, _STYLE.MUTE, 11))
+	for module: Dictionary in _MODULES.LIST:
+		var on: bool = _MODULES.is_on(module.id)
+		var words := VBoxContainer.new()
+		words.add_theme_constant_override(&"separation", 0)
+		words.add_child(_STYLE.label(module.name, _font, _CREDIT.INK, 15))
+		words.add_child(_STYLE.label(module.say, _font, _STYLE.MUTE, 12))
+		_row(words).add_child(_button("ACTIVADO" if on else "DESACTIVADO", _switch.bind(module, not on), _GOOD if on else _WARN))
+	_body.add_child(_STYLE.rule())
+	_body.add_child(_STYLE.label("TECLAS", _font, _STYLE.MUTE, 11))
+	for key_row: Array in _KEY_ROWS:
+		var id: String = key_row[0]
+		var clash: String = _KEYS.game_command(_KEYS.code(id))
+		var text: String = key_row[1] if clash == "" else "%s  ·  también es: %s" % [key_row[1], clash]
+		var shown: String = "Pulsa una tecla" if _waiting == id else _KEYS.label(id)
+		_row(_STYLE.label(text, _font, _CREDIT.INK if clash == "" else _WARN, 14)).add_child(_button(shown, _wait_for.bind(id), _CREDIT.LINK))
+	_row(_STYLE.label(_message, _font, _WARN, 12)).add_child(_STYLE.link("Teclas de fábrica", _font, _usual_keys, _STYLE.MUTE))
+
+
+func _row(first: Control) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 20)
+	first.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(first)
+	_body.add_child(row)
+	return row
+
+
+func _button(text: String, action: Callable, colour: Color) -> Button:
+	var button := Button.new()
+	button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	button.text = text
+	button.focus_mode = Control.FOCUS_NONE
+	button.custom_minimum_size.x = 150.0
+	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	button.add_theme_font_override(&"font", _font)
+	button.add_theme_font_size_override(&"font_size", 13)
+	for state: StringName in [&"font_color", &"font_pressed_color"]:
+		button.add_theme_color_override(state, colour)
+	button.add_theme_color_override(&"font_hover_color", _CREDIT.INK)
+	for state: StringName in [&"normal", &"hover", &"pressed"]:
+		var look := _STYLE.box(0.0 if state == &"normal" else 0.5, 6)
+		look.corner_radius_top_right = 0
+		look.border_color = Color(colour, 0.45)
+		button.add_theme_stylebox_override(state, look)
+	button.pressed.connect(action)
+	return button
+
+
+func _switch(module: Dictionary, on: bool) -> void:
+	_modules.switch(module, on)
+	_waiting = ""
+	_message = "Reinicia el juego para aplicar el cambio de la traducción." if module.id == _MODULES.TRANSLATION else ""
+	_fill()
+
+
+func _wait_for(id: String) -> void:
+	_waiting = id
+	_message = "Escape para cancelar."
+	_fill()
+
+
+func _choose(key: Key) -> void:
+	if key in [KEY_SHIFT, KEY_CTRL, KEY_ALT, KEY_META, KEY_NONE]:
+		return
+	_message = ""
+	if key != KEY_ESCAPE:
+		var user := _user_of(key)
+		if user == "":
+			_KEYS.assign(_waiting, key)
+			_name_footer()
+		else:
+			_message = "%s ya se usa para: %s." % [_KEYS.key_name(key), user]
+			_fill()
+			return
+	_waiting = ""
+	_fill()
+
+
+func _user_of(key: Key) -> String:
+	for key_row: Array in _KEY_ROWS:
+		if key_row[0] != _waiting and _KEYS.code(key_row[0]) == key:
+			return key_row[1]
+	return _KEYS.game_command(key)
+
+
+func _usual_keys() -> void:
+	for key_row: Array in _KEY_ROWS:
+		_KEYS.assign(key_row[0], _KEYS.USUAL[key_row[0]])
+	_waiting = ""
+	_message = ""
+	_name_footer()
+	_fill()

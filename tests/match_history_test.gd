@@ -1,5 +1,5 @@
 extends SceneTree
-## Pruebas del historial de partidas. Se ejecutan con: node tools/check-match-history.js
+## Pruebas del historial de partidas. Se ejecutan con: node tools/check-features.js
 
 const History := preload("res://defilade_zh/match_history.gd")
 const START := "0:10:00.000  MATCH    start  RTS  |  TOWNS AND TRENCHES, WINTER  |  size MEDIUM  |  %s  |  seed 1  |  %s  |  graphics HIGH  |  rules CONQUEST 150  |  ai ECHELON"

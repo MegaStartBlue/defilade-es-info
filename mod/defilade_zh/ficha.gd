@@ -1,7 +1,7 @@
 extends CanvasLayer
-## Unit info panel. F2 turns it on or off; while on, it describes the production card under the mouse.
+## Unit info panel. Its key, F2 unless the player changes it, turns it on or off; while on, it describes the production card under the mouse.
 
-const TOGGLE_KEY := KEY_F2
+const _KEYS := preload("mod_keys.gd")
 const BATTLE_INTERFACE := ^"Main/Command"
 const PANEL_WIDTH := 250.0
 const MARGIN := 14.0
@@ -74,6 +74,8 @@ func setup(base_dir: String) -> void:
 func _ready() -> void:
 	_build_panel()
 	get_tree().node_added.connect(_remember_card)
+	for node in get_tree().root.find_children("*", "Control", true, false):  # switched on in the middle of a battle
+		_remember_card(node)
 	set_process(false)
 	print("[Ficha F2] Lista, ", _units.size(), " nombres")
 	_log = FileAccess.open(LOG_PATH, FileAccess.WRITE)
@@ -81,8 +83,7 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	var key := event as InputEventKey
-	if key == null or not key.pressed or key.echo or key.keycode != TOGGLE_KEY:
+	if not _KEYS.pressed(event, _KEYS.UNIT_INFO, get_tree()):
 		return
 	if not _enabled and not _in_battle():
 		_write_log("F2 ignorado: fuera de la partida")
@@ -318,7 +319,7 @@ const BEATS := [
 func _show_hint() -> void:
 	_title.text = "QUÉ GANA A QUÉ"
 	_purpose.text = "Pon el ratón sobre una ficha para ver más."
-	_advice.text = "F2 para cerrar."
+	_advice.text = "%s para cerrar." % _KEYS.label(_KEYS.UNIT_INFO)
 	_fill_beats()
 	_purpose.visible = true
 	_advice.visible = true

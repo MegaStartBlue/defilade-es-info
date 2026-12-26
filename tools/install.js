@@ -32,7 +32,7 @@ function sameFiles(from, to) {
 if (!fs.existsSync(path.join(GAME, 'Defilade.exe'))) throw new Error('Defilade.exe not found, set DEFILADE_DIR: ' + GAME);
 runCheck('check.js');
 runCheck('check-scripts.js');
-runCheck('check-match-history.js');
+runCheck('check-features.js');
 
 if (gameRunning()) {
   if (!process.argv.includes('--wait')) throw new Error('close Defilade first, or run with --wait');
