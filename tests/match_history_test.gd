@@ -32,9 +32,41 @@ func _init() -> void:
 	_equal("online", m.online, true)
 	_equal("co-op is not online", History.parse(FILE, START % ["BLUE (you) v RED", "joined CO-OP"] + "\n" + FRONT, false)[0].online, false)
 
+	_equal("own side", m.side + " v " + m.enemy, "RED v BLUE")
+	_casualties()
+	_statistics()
 	_stored(blue, red)
 	print("match history: %s" % ("all passed" if _failed == 0 else "%d FAILED" % _failed))
 	quit(1 if _failed else 0)
+
+
+func _casualties() -> void:
+	var twins := START % ["BLUE (you) v BLUE II (BLUE)", "single player"]
+	var fight := "\n".join(["0:09:00.000  PRINT    [net] ...2v2: humans [true, true], forces [2, 2]", twins,
+		"0:11:00.000  KILLED   BLUE RIFLEMAN (dead) at -1,2", "0:12:00.000  KILLED   BLUE II MEDIC (dead) at 1,2",
+		"0:12:00.000  KILLED   BLUE II MEDIC (dead) at 1,2", "0:13:00.000  KNOCKED  BLUE II TRUCK (knocked out) at 1,2  by BLUE M2A2",
+		"0:30:00.000  MATCH    over  BLUE wins: BLUE II has run out of tickets  (you won)  after 19:05", "0:31:00.000  KILLED   BLUE II MEDIC (dead) at 1,2"])
+	var m: Dictionary = History.parse(FILE, fight, false)[0]
+	_equal("casualties of twin armies", [m.kills, m.deaths, m.vehicles_destroyed, m.vehicles_lost], [2, 1, 1, 0])
+	_equal("second army of the same side", m.enemy, "BLUE")
+	_equal("team size", m.teams, "2v2")
+	_equal("no casualty data", History.parse(FILE, twins + "\n" + FRONT, false)[0].kills, -1)
+
+
+func _statistics() -> void:
+	var list := []
+	for r in [["won", 10, 5], ["won", -1, -1], ["surrendered", 0, 90], ["won", 20, 5], ["lost", 0, 10], ["left", -1, -1], ["lost", 0, 0]]:
+		list.append({"result": r[0], "kills": r[1], "deaths": r[2], "seconds": 60, "side": "BLUE" if r[0] == "won" else "RED"})
+	var t := History.stats(list)
+	_equal("wins and defeats", [t.won, t.lost, t.surrendered, t.left], [3, 2, 1, 1])
+	_equal("win ratio", t.win_ratio, 1.5)
+	_equal("win percentage", t.win_percent, 60)
+	_equal("kill ratio leaves surrenders out", t.kill_ratio, 1.5)
+	_equal("streaks skip surrenders", [t.streak, t.best_streak], [-2, 3])
+	_equal("time", t.seconds, 300)
+	_equal("ratio without defeats", History.ratio(3, 0), 3.0)
+	_equal("no matches", History.stats([]).win_ratio, 0.0)
+	_equal("by side", History.stats_by(list, "side").map(func(r: Dictionary) -> String: return "%s %d-%d" % [r.value, r.won, r.lost]), ["BLUE 3-0", "RED 0-2"])
 
 
 ## El historial conserva lo que el juego borra, no repite partidas y no pierde un archivo dañado.
@@ -56,11 +88,28 @@ func _stored(blue: String, red: String) -> void:
 	h = History.new(logs, store)
 	h.update()
 	_equal("survives deleted logs", h.matches.size(), 2)
-	_equal("percentage", h.totals(true).percent, 50)
-	_equal("no matches against the AI", h.totals(false).percent, -1)
+	_equal("online matches", h.played(true).size(), 2)
+	_equal("matches against the AI", h.played(false).size(), 0)
+	_equal("only plain data is stored", h.matches[0].keys().any(func(k: String) -> bool: return k.begins_with("_")), false)
+	_split_battle(logs)
 	_write(store, "{broken")
 	h = History.new(logs, store)
 	_equal("damaged file kept aside", FileAccess.file_exists(store + ".roto"), true)
+
+
+## La batalla en su propio proceso: las bajas se toman del registro que empezó a la vez y con el mismo mapa.
+func _split_battle(logs: String) -> void:
+	var store := "user://test_store/split.json"
+	var start := START % ["BLUE (you) v RED", "hosting VERSUS, the battle in its own process"]
+	var over := "\n0:30:00.000  MATCH    over  RED wins: BLUE has run out of tickets  (you lost)  after 19:05"
+	var killed := "\n0:11:00.000  KILLED   RED RIFLEMAN (dead) at 1,2"
+	DirAccess.remove_absolute(store)
+	_write(logs + "/play_2026-12-27_10-00-00.log", start + over)
+	_write(logs + "/play_2026-12-27_10-09-20_battle.log", start + killed + over)
+	_write(logs + "/play_2026-12-27_12-00-00_battle.log", start + killed + killed + over)
+	var h := History.new(logs, store)
+	h.update()
+	_equal("casualties from the battle's own log", [h.matches.back().kills, h.matches.back().deaths], [1, 0])
 
 
 func _write(path: String, text: String) -> void:
