@@ -6,7 +6,7 @@ const VERSION = fs.readFileSync(path.join(ROOT, 'mod/defilade_zh/VERSION'), 'utf
 const NAME = `Defilade-Espanol-Info-${VERSION.replace(/^v/, '')}`;
 const DIST = path.join(ROOT, 'dist'), OUT = path.join(DIST, NAME), ZIP = OUT + '.zip';
 // Never package what the checks reject.
-for (const check of ['check.js', 'check-scripts.js']) {
+for (const check of ['check.js', 'check-scripts.js', 'check-match-history.js']) {
   if (spawnSync(process.execPath, [path.join(__dirname, check)], { stdio: 'inherit' }).status !== 0) throw new Error(check + ' failed: nothing was built');
 }
 if (fs.existsSync(OUT) || fs.existsSync(ZIP)) throw new Error('already built, raise mod/defilade_zh/VERSION or empty dist/: ' + NAME);

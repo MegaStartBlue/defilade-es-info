@@ -134,6 +134,7 @@ func _ready() -> void:
 	_activar_castellano.call_deferred()
 	get_tree().node_added.connect(_nueva_tarjeta)
 	_cargar_ficha()
+	_cargar_historial()
 	set_process(_log_missing)
 
 
@@ -442,6 +443,17 @@ func _cargar_ficha() -> void:
 	var panel: Node = guion.new()
 	panel.call("setup", _base_dir)
 	add_child(panel)
+
+# El historial de partidas del menú también va aparte, por el mismo motivo.
+func _cargar_historial() -> void:
+	var ruta := _base_dir.path_join("match_history_view.gd")
+	if _lang != "es" or not FileAccess.file_exists(ruta):
+		return
+	var guion := load(ruta) as GDScript
+	if guion == null or not guion.can_instantiate():
+		push_warning("[Historial] No se ha podido cargar")
+		return
+	add_child(guion.new())
 
 # Títulos de la wiki, de linkdeb (Defilade_es beta14).
 # La wiki comparte nombres con las fichas de compra. Ampliarlos solo aquí.

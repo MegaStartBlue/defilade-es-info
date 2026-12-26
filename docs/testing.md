@@ -11,6 +11,7 @@ Los dos primeros son automáticos; el tercero lo hace una persona en el juego.
 |---|---|
 | `tools/check.js` | Textos con marcadores (`%d`, `%s`) que no coinciden con el original y reglas de traducción mal escritas. |
 | `tools/check-scripts.js` | Errores de sintaxis y de tipos en los scripts `.gd`, analizados con Godot 4.7.1, la misma versión del juego. |
+| `tools/check-match-history.js` | Fallos al leer y clasificar las partidas del historial (`tests/match_history_test.gd`). |
 
 `check-scripts.js` necesita Godot 4.7.1 en `.tools/godot/` (fuera de git).
 Se descarga de https://github.com/godotengine/godot/releases/tag/4.7.1-stable (`Godot_v4.7.1-stable_win64.exe.zip`) y se verifica con su `SHA512-SUMS.txt`.
@@ -44,6 +45,7 @@ Con F2 activado, se recorren estas pantallas y se manda una captura de cada una:
 | 7 | Menú de pausa con F2 activado | El panel desaparece mientras el ratón está sobre el menú. |
 | 8 | Fin de partida | El informe de batalla en español. |
 | 9 | Menú principal, pulsar F2 | No sale nada. Si el panel estaba abierto al salir de la partida, se cierra solo. |
+| 10 | Volver al menú tras una partida | Arriba a la derecha sale la tarjeta de la última partida, sin tapar nada; "Ver historial" abre la lista y Escape la cierra. |
 
 Al cerrar el juego se revisan dos registros:
 
