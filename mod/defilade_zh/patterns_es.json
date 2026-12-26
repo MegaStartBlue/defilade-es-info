@@ -1,7 +1,7 @@
 [
  {
-  "regex": "^([A-Z])  CITY SQUARE  (.+)$",
-  "replace": "$1  PLAZA MAYOR  $t2",
+  "regex": "^([A-Z])  CITY SQUARE  (TOMADO.*)$",
+  "replace": "$1  PLAZA MAYOR  $2",
   "key": "SQUARE"
  },
  {
