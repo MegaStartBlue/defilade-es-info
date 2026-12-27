@@ -49,6 +49,19 @@ class Store extends RefCounted:
 
 class Hull extends Node:
 	var hull_ammo: Variant = null
+	var ammo: Node = null
+	var crates: Node = null
+
+
+class Truck extends Node:
+	var stock := 3.0
+	func stock_max() -> float:
+		return 12.0
+
+
+class Crates extends Node:
+	var stock := 2
+	var cap := 8
 
 
 class Flight extends Node:
@@ -161,7 +174,8 @@ func _whose_and_how_much() -> void:
 	_equal("vehicle", _loads({"mine": true, "sq": null, "hull": tank}), [0.25])
 	_equal("carries none", _loads({"mine": true, "sq": null, "hull": digger}), [])
 	_equal("not the player's", _loads({"mine": false, "sq": squad}), [])
-	_equal("a group shows its worst", Ammo.neediest([{"mine": true, "sq": squad}, {"mine": true, "hull": tank}, {"mine": true, "hull": digger}]), [0.25])
+	_equal("a group shows its worst", _loads(Ammo.neediest([{"mine": true, "sq": squad}, {"mine": true, "hull": tank}, {"mine": true, "hull": digger}])), [0.25])
+	_equal("a group without ammunition", Ammo.neediest([{"mine": true, "hull": digger}]), {})
 	var unarmed := Flight.new()
 	unarmed.rockets_max = 0
 	unarmed.hellfires_max = 0
@@ -170,6 +184,24 @@ func _whose_and_how_much() -> void:
 		carrier.add_child(case[1])
 		_equal(case[0], _loads({"mine": true, "sq": null, "hull": carrier}), case[2])
 		carrier.free()
+	var truck := Hull.new()
+	truck.ammo = Truck.new()
+	truck.add_child(truck.ammo)
+	_equal("ammunition truck, its crates", _loads({"mine": true, "sq": null, "hull": truck}), [0.25])
+	truck.ammo.stock = 0.0
+	_equal("ammunition truck with nothing left to hand out", _loads({"mine": true, "sq": null, "hull": truck}), [0.0])
+	truck.free()
+	var utility := Hull.new()
+	utility.crates = Crates.new()
+	utility.add_child(utility.crates)
+	_equal("utility vehicle, its crates", _loads({"mine": true, "sq": null, "hull": utility}), [0.25])
+	utility.hull_ammo = Store.new()
+	utility.hull_ammo.left = 0.5
+	_equal("armoured truck, its gun and then its crates", _loads({"mine": true, "sq": null, "hull": utility}), [0.5, 0.25])
+	_equal("only the crates are for others", Ammo.cargo_of({"mine": true, "sq": null, "hull": utility}), [0.25])
+	_equal("what is for others has its own colour", Ammo.Bar.tint_of(0.25, true), Ammo.Bar.CARGO)
+	_equal("what the unit fires warns when it runs low", Ammo.Bar.tint_of(0.25, false), Ammo.Bar.LOW)
+	utility.free()
 	var gone := {"mine": true, "sq": squad, "hull": null}
 	squad.free()
 	_equal("squad just lost", _loads(gone), [])

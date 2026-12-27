@@ -24,6 +24,7 @@ var _map_next := false
 
 ## A line along the foot of the plate, under the strength line and the figures of the game, equally long in every icon.
 ## A unit with several kinds of ammunition has the line in as many parts, the main weapon first.
+## The crates it carries for others come last and in their own colour.
 class Bar extends Node2D:
 	const INSET := 5.0
 	const TOP := 27.5  # the figures end just above
@@ -34,25 +35,35 @@ class Bar extends Node2D:
 	const PLENTY := Color(0.90, 0.80, 0.52)
 	const LOW := Color(0.96, 0.58, 0.20)
 	const EMPTY := Color(0.92, 0.28, 0.22)
+	const CARGO := Color(0.36, 0.84, 0.74)
 	var thickness := 1.0
 	var loads: Array[float] = []:
 		set(value):
 			if value != loads:
 				loads = value
 				queue_redraw()
+	var cargo_parts := 0:  # how many of the last parts are for others
+		set(value):
+			if value != cargo_parts:
+				cargo_parts = value
+				queue_redraw()
 
 	## The last rounds are still seen, but never as more than a third of the part.
 	static func filled(length: float, left: float) -> float:
 		return maxf(length * left, minf(TIP, length / 3.0))
 
+	static func tint_of(left: float, for_others: bool) -> Color:
+		if for_others:
+			return CARGO
+		return EMPTY if left <= LITTLE else LOW if left <= HALF else PLENTY
+
 	func _draw() -> void:
 		var length := (PLATE.x - 2.0 * INSET - GAP * (loads.size() - 1)) / loads.size()
 		for i in loads.size():
 			var room := Rect2(INSET + i * (length + GAP), TOP, length, thickness)
-			var tint := EMPTY if loads[i] <= LITTLE else LOW if loads[i] <= HALF else PLENTY
 			draw_rect(room, REST if loads[i] > 0.0 else ALL_SPENT)
 			if loads[i] > 0.0:
-				draw_rect(Rect2(room.position, Vector2(filled(length, loads[i]), thickness)), tint)
+				draw_rect(Rect2(room.position, Vector2(filled(length, loads[i]), thickness)), tint_of(loads[i], i >= loads.size() - cargo_parts))
 
 
 func _ready() -> void:
@@ -75,9 +86,10 @@ func _process(delta: float) -> void:
 func _show(plates: Array, setting: String, place: Vector2, thickness: float) -> void:
 	var when: String = _MODULES.setting(_MODULES.AMMO, setting)
 	for plate: Node in plates:
-		var loads := neediest(_entries(plate)) if when != "nunca" else NONE
+		var entry := neediest(_entries(plate)) if when != "nunca" else {}
+		var loads := loads_of(entry)
 		var shown: bool = when == "siempre" or (when == "poca" and not loads.is_empty() and loads.min() <= HALF)
-		_put(plate, loads if shown else NONE, place, thickness)
+		_put(plate, loads if shown else NONE, place, thickness, cargo_of(entry).size())
 
 
 ## Switching the module off takes every bar away.
@@ -86,7 +98,7 @@ func _exit_tree() -> void:
 		_put(plate, NONE, Vector2.ZERO, 0.0)
 
 
-## What is left of each kind of ammunition, from 0 to 1, the main weapon first and missiles last.
+## What is left of each kind of ammunition, from 0 to 1, the main weapon first, then missiles, and the crates for others last.
 ## The machine gun of a tank is left out: it hardly ever runs dry and would halve the line of the gun.
 ## Empty for a unit that is not the player's, carries none or whose figures cannot be read.
 static func loads_of(entry: Dictionary) -> Array[float]:
@@ -106,6 +118,7 @@ static func loads_of(entry: Dictionary) -> Array[float]:
 			_add(loads, store.get("tows"), store.get("tows_max"))
 		else:
 			_add_weapons(loads, hull)
+	loads.append_array(cargo_of(entry))
 	return loads
 
 
@@ -153,6 +166,21 @@ static func _add_weapons(loads: Array[float], hull: Node) -> void:
 		_add(loads, weapon.get("rounds"), _full_load(weapon))
 
 
+## The crates a vehicle hands out to others: those of the ammunition truck, and those that carriers and utility vehicles take along.
+static func cargo_of(entry: Dictionary) -> Array[float]:
+	var loads: Array[float] = []
+	var hull: Variant = entry.get("hull")
+	if not entry.get("mine", false) or not is_instance_valid(hull):
+		return loads
+	var truck: Variant = hull.get("ammo")
+	if is_instance_valid(truck) and truck.has_method("stock_max"):
+		_add(loads, truck.get("stock"), truck.call("stock_max"))
+	var crates: Variant = hull.get("crates")
+	if is_instance_valid(crates):
+		_add(loads, crates.get("stock"), crates.get("cap"))
+	return loads
+
+
 static func _add(loads: Array[float], left: Variant, full: Variant) -> void:
 	if (left is int or left is float) and (full is int or full is float) and full > 0:
 		loads.append(clampf(float(left) / full, 0.0, 1.0))
@@ -166,13 +194,15 @@ static func _full_load(weapon: Node) -> Variant:
 	return rails.size() if most == null and rails is Array else most
 
 
-## A plate that stands for several units shows the one that needs ammunition most.
-static func neediest(entries: Array) -> Array[float]:
-	var most: Array[float] = []
+## A plate that stands for several units shows the one that needs ammunition most. Empty when none carries any.
+static func neediest(entries: Array) -> Dictionary:
+	var most := {}
+	var least := INF
 	for entry: Variant in entries:
 		var loads := loads_of(entry) if entry is Dictionary else NONE
-		if not loads.is_empty() and (most.is_empty() or loads.min() < most.min()):
-			most = loads
+		if not loads.is_empty() and loads.min() < least:
+			most = entry
+			least = loads.min()
 	return most
 
 
@@ -196,7 +226,7 @@ func _plates_on_map() -> Array:
 	return nodes.values().filter(is_instance_valid) if nodes is Dictionary else []
 
 
-func _put(plate: Node, loads: Array[float], place: Vector2, thickness: float) -> void:
+func _put(plate: Node, loads: Array[float], place: Vector2, thickness: float, cargo_parts := 0) -> void:
 	var bar := plate.get_node_or_null(NodePath(BAR)) as Bar
 	if loads.is_empty():
 		if bar != null:
@@ -208,4 +238,5 @@ func _put(plate: Node, loads: Array[float], place: Vector2, thickness: float) ->
 		bar.position = place
 		bar.thickness = thickness
 		plate.add_child(bar)
+	bar.cargo_parts = cargo_parts
 	bar.loads = loads
