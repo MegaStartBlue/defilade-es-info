@@ -1,4 +1,4 @@
-// Builds fichas_es.json (in-game F2 panel) from the manual's cards, and hooks ficha.gd into bootstrap.gd.
+// Builds fichas_es.json (in-game F2 panel) from the manual's cards.
 const fs = require('fs');
 const DIR = require('path').join(__dirname, '../mod/defilade_zh') + '/';
 const html = fs.readFileSync(require('path').join(__dirname, '../manual/index.html'), 'utf8');
@@ -18,8 +18,8 @@ const LABELS = {
   'Acceso al túnel': ['TUNNEL HATCH'], 'Cuartel subterráneo': ['TUNNEL BARRACKS'], 'Puesto médico del túnel': ['TUNNEL AID POST'],
   'Carga C4': ['C4 CHARGE'], 'Foso de estacas': ['PUNJI PIT'], 'Cable trampa': ['TRIPWIRE'], 'Tronco con púas': ['SPIKE LOG'],
   'Derrumbe': ['DEADFALL'], 'Bomba trampa (IED)': ['IED'], 'Pelotón mecanizado': ['MECH SQUAD'], 'Operador de dron': ['DRONE OP', 'DRONE TEAM'],
-  'Tanque': ['TANK', 'M1A2', '2A7V', 'T-90', 'T-90M', 'T-72'], 'M2A3 y BMP-3': ['M2A3', 'BMP-3'], 'M1130 y BTR-80': ['M1130', 'BTR-80'],
-  'MRAP': ['MRAP'], 'Technical': ['TECHNICAL'], 'Antiaéreo': ['AIR DEFENCE', 'FLAKPANZER'], 'M119 y Grad': ['M119 HOWITZER', 'GRAD'],
+  'Tanque': ['TANK', 'M1A2', '2A7V', 'T-90', 'T-90M', 'T-72'], 'M2A3 y BMP-3': ['M2A3', 'BMP-3', 'BMP'], 'M1130 y BTR-80': ['M1130', 'BTR-80'],
+  'MRAP': ['MRAP'], 'Technical': ['TECHNICAL'], 'Antiaéreo': ['AIR DEFENCE', 'FLAKPANZER', 'KUB'], 'M119 y Grad': ['M119 HOWITZER', 'GRAD'],
   'TOS-1A': ['TOS-1A'], 'Helicóptero de ataque': ['AH-64 GUNSHIP', 'AH-64', 'KA-52', 'HIND GUNSHIP', 'HIND', 'GUNSHIP', 'HELICOPTER'], 'UH-60': ['UH-60', 'BLACK HAWK'],
   'Excavadora': ['DIGGER'], 'Carro puente': ['BRIDGE TANK'],
   'Base avanzada': ['FORWARD BASE'], 'Puesto avanzado': ['OUTPOST'], 'Camión de suministros': ['SUPPLY LORRY'], 'Camión de munición': ['AMMO TRUCK'],
@@ -57,15 +57,16 @@ const STATS = {
   '2 transportes': [['Arma', 'Ninguna'], ['Pasajeros', '10 dentro'], ['Encima', '4 en M113, 6 en MT-LB']],
   'Tanque': [['A tropas', '115 m'], ['A blindados', '264 m'], ['En Frentes', '184 m y 422 m'], ['Munición', '24 proyectiles'], ['Recarga', '13,5 s']],
   'Antiaéreo': [['Gepard', '2 cañones 35 mm, 9-230 m'], ['Munición', '640, recarga 36 s'], ['Kub', '3 misiles, 44-260 m'], ['Sin aviones', 'Gepard tira a tropas a 120 m']],
-  'M119 y Grad': [['M119', 'Obús de 105 mm, 12 disparos'], ['Alcance M119', '72-260 m, 1 cada 11 s'], ['Grad', 'Cohetes, 45-170 m'], ['Recarga Grad', '30 s y 6 cajas']],
-  'Katyusha': [['Arma', 'Cohetes muy dispersos'], ['Alcance', 'Hasta 136 m'], ['Recarga', '12 s y 2 cajas'], ['Aguanta', 'Cae de 1 cohete']],
-  'TOS-1A': [['Arma', '24 cohetes termobáricos'], ['Alcance', '50-110 m'], ['En Frentes', '220 m'], ['Recarga', '45 s y 10 cajas']],
-  'Scud': [['Lanzamiento', '41 s tras el clic'], ['Alcance', '110-182 m'], ['Mata', 'A 59 m; nada pasados 98 m'], ['Recarga', 'Solo en base, 120 s']],
+  'M119 y Grad': [['M119', 'Obús de 105 mm, 12 disparos'], ['Alcance M119', '72-260 m; 520 m en escaramuza'], ['Alcance Grad', '45-170 m; 272 m en escaramuza'], ['Recarga Grad', '30 s y 6 cajas; escaramuza, 1 min']],
+  'Katyusha': [['Arma', 'Cohetes muy dispersos'], ['Alcance', '136 m; 272 m en escaramuza'], ['Recarga', '12 s y 2 cajas'], ['Aguanta', 'Cae de 1 cohete']],
+  'TOS-1A': [['Arma', '24 cohetes termobáricos'], ['Alcance', '50-110 m; 188 m en escaramuza'], ['En Frentes', '220 m'], ['Recarga', '45 s y 10 cajas']],
+  'Scud': [['Lanzamiento', '41 s tras el clic'], ['Alcance', '182 m; 364 m en escaramuza'], ['Mínimo', '110 m'], ['Mata', 'A 59 m; nada pasados 98 m'], ['Recarga', 'Solo en base, 120 s']],
   'Helicóptero de ataque': [['AH-64', '38 cohetes y 8 Hellfire'], ['Hind', '16 cohetes y 12 pasajeros'], ['Ka-52', '40 cohetes, sin cañón'], ['Rearme', '1 min en su helipuerto'], ['Aguanta', 'Cae de 1 impacto anticarro']],
   'UH-60': [['Arma', '2 ametralladoras de puerta'], ['Alcance', '88 m'], ['Pasajeros', '12']],
+  'Technical': [['A tierra', '78 m'], ['A aeronaves', '112 m'], ['Dentro', '2 tripulantes y 2 soldados'], ['Aguanta', 'Cae de 1 cohete']],
   'Dron terrestre': [['Arma', '2 granadas de mortero'], ['Aguanta', 'Cae de 1 cohete']],
   'Carro puente': [['Puente', '32-37,5 m'], ['Tarda', 'Unos 20 s']],
-  '4x4': [['Dentro', 'Conductor y 3 fusileros'], ['Velocidad', 'El más rápido en tierra']],
+  '4x4': [['Dentro', 'Conductor y 3 fusileros'], ['Velocidad', 'El más rápido en tierra'], ['Aguanta', 'Cae de 1 cohete']],
   'Minas': [['Mata', 'A 3,6 m'], ['Onda', 'Hasta 8 m'], ['Detección', 'La ve un enemigo a 15 m']],
   'Tienda médica': [['Camilleros', '3 por tienda'], ['Alcance', 'Hasta 170 m'], ['Cura', '30 s dentro']],
   'Búnker de hormigón': [['Tamaño', '16 m de lado'], ['Troneras', '16']],
@@ -75,7 +76,7 @@ for (const [name, stats] of Object.entries(STATS)) { if (!byName[name]) throw ne
 
 const ui = JSON.parse(fs.readFileSync(DIR + 'messages_es.json', 'utf8')).ui;
 const bootFile = DIR + 'bootstrap.gd';
-let boot = fs.readFileSync(bootFile, 'utf8');
+const boot = fs.readFileSync(bootFile, 'utf8');
 const table = boot.slice(boot.indexOf('const TARJETAS := {'), boot.indexOf('\n}', boot.indexOf('const TARJETAS := {')));
 const cardName = label => (table.match(new RegExp('"' + label.replace(/[-+]/g, '\\$&') + '":"([^"]*)"')) || [])[1];
 
@@ -90,26 +91,5 @@ for (const [name, labels] of Object.entries(LABELS)) for (const label of labels)
   for (const spanish of [cardName(label), ui[label], ui['script\x04' + label]]) if (spanish) put(spanish, byName[name]);
 fs.writeFileSync(DIR + 'fichas_es.json', JSON.stringify(out, null, 1));
 
-const anchor = '\tget_tree().node_added.connect(_nueva_tarjeta)\n';
-if (!boot.includes('_cargar_ficha')) {
-  if (boot.split(anchor).length !== 2) throw new Error('anchor not found');
-  boot = boot.replace(anchor, anchor + '\t_cargar_ficha()\n');
-  boot = boot.trimEnd() + `
-
-# El panel de F2 va aparte: si falla, la traducción sigue funcionando.
-func _cargar_ficha() -> void:
-	var ruta := _base_dir.path_join("ficha.gd")
-	if _lang != "es" or not FileAccess.file_exists(ruta):
-		return
-	var guion := load(ruta) as GDScript
-	if guion == null or not guion.can_instantiate():
-		push_warning("[Ficha F2] No se ha podido cargar")
-		return
-	var panel: Node = guion.new()
-	panel.call("setup", _base_dir)
-	add_child(panel)
-`;
-  fs.writeFileSync(bootFile, boot);
-}
 const unused = Object.keys(byName).filter(n => !LABELS[n]);
 console.log('keys', Object.keys(out).length, 'clashes', clashes, 'unused', unused);

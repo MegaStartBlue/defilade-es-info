@@ -777,6 +777,34 @@
    ]
   ]
  },
+ "BMP": {
+  "name": "M2A3 y BMP-3",
+  "use": "Cañón, misil y sitio para un pelotón.",
+  "how": "Transportan soldados y además pelean. El misil sirve contra tanques, pero tarda en recargar.",
+  "avoid": "Aguantan menos que un tanque.",
+  "stats": [
+   [
+    "Cañón",
+    "115 m, 30 disparos"
+   ],
+   [
+    "Recarga",
+    "9 s"
+   ],
+   [
+    "Misiles",
+    "4, 18-216 m, solo parado"
+   ],
+   [
+    "BMP-3",
+    "Y cañón de 100 mm a 150 m"
+   ],
+   [
+    "Pasajeros",
+    "10 dentro"
+   ]
+  ]
+ },
  "M1130": {
   "name": "M1130 y BTR-80",
   "use": "Transporte blindado: diez hombres dentro y seis encima.",
@@ -843,9 +871,27 @@
  },
  "TECHNICAL": {
   "name": "Technical",
-  "use": "Camioneta con ametralladora pesada, muy rápida.",
-  "how": "Para golpear e irse.",
-  "avoid": "Casi sin blindaje."
+  "use": "Camioneta rebelde muy rápida, con un arma doble detrás.",
+  "how": "Para golpear e irse. También dispara a helicópteros.",
+  "avoid": "No tiene blindaje.",
+  "stats": [
+   [
+    "A tierra",
+    "78 m"
+   ],
+   [
+    "A aeronaves",
+    "112 m"
+   ],
+   [
+    "Dentro",
+    "2 tripulantes y 2 soldados"
+   ],
+   [
+    "Aguanta",
+    "Cae de 1 cohete"
+   ]
+  ]
  },
  "AIR DEFENCE": {
   "name": "Antiaéreo",
@@ -895,6 +941,30 @@
    ]
   ]
  },
+ "KUB": {
+  "name": "Antiaéreo",
+  "use": "Derriba helicópteros y bombarderos con su radar.",
+  "how": "Déjalo cerca de la base o detrás de la línea. Sin aeronaves a la vista, el Gepard azul también dispara a tierra.",
+  "avoid": "El Kub rojo solo tiene misiles contra aeronaves.",
+  "stats": [
+   [
+    "Gepard",
+    "2 cañones 35 mm, 9-230 m"
+   ],
+   [
+    "Munición",
+    "640, recarga 36 s"
+   ],
+   [
+    "Kub",
+    "3 misiles, 44-260 m"
+   ],
+   [
+    "Sin aviones",
+    "Gepard tira a tropas a 120 m"
+   ]
+  ]
+ },
  "M119 HOWITZER": {
   "name": "M119 y Grad",
   "use": "Artillería que pega desde muy atrás.",
@@ -907,15 +977,15 @@
    ],
    [
     "Alcance M119",
-    "72-260 m, 1 cada 11 s"
+    "72-260 m; 520 m en escaramuza"
    ],
    [
-    "Grad",
-    "Cohetes, 45-170 m"
+    "Alcance Grad",
+    "45-170 m; 272 m en escaramuza"
    ],
    [
     "Recarga Grad",
-    "30 s y 6 cajas"
+    "30 s y 6 cajas; escaramuza, 1 min"
    ]
   ]
  },
@@ -931,15 +1001,15 @@
    ],
    [
     "Alcance M119",
-    "72-260 m, 1 cada 11 s"
+    "72-260 m; 520 m en escaramuza"
    ],
    [
-    "Grad",
-    "Cohetes, 45-170 m"
+    "Alcance Grad",
+    "45-170 m; 272 m en escaramuza"
    ],
    [
     "Recarga Grad",
-    "30 s y 6 cajas"
+    "30 s y 6 cajas; escaramuza, 1 min"
    ]
   ]
  },
@@ -955,7 +1025,7 @@
    ],
    [
     "Alcance",
-    "50-110 m"
+    "50-110 m; 188 m en escaramuza"
    ],
    [
     "En Frentes",
@@ -1390,7 +1460,7 @@
  "KATYUSHA": {
   "name": "Katyusha",
   "use": "Camión de cohetes de los rebeldes.",
-  "how": "Menos cohetes y menos alcance que el Grad, pero recarga antes.",
+  "how": "Menos cohetes que el Grad, pero recarga antes.",
   "avoid": "Poca puntería y ningún blindaje.",
   "stats": [
    [
@@ -1399,7 +1469,7 @@
    ],
    [
     "Alcance",
-    "Hasta 136 m"
+    "136 m; 272 m en escaramuza"
    ],
    [
     "Recarga",
@@ -1413,7 +1483,7 @@
  },
  "SCUD": {
   "name": "Scud",
-  "use": "Un misil balístico a cualquier punto del mapa.",
+  "use": "Un misil balístico de muy largo alcance.",
   "how": "Tarda en prepararse y luego vuelve a la base a recargar.",
   "avoid": "Solo un misil cada vez.",
   "stats": [
@@ -1423,7 +1493,11 @@
    ],
    [
     "Alcance",
-    "110-182 m"
+    "182 m; 364 m en escaramuza"
+   ],
+   [
+    "Mínimo",
+    "110 m"
    ],
    [
     "Mata",
@@ -1448,6 +1522,10 @@
    [
     "Velocidad",
     "El más rápido en tierra"
+   ],
+   [
+    "Aguanta",
+    "Cae de 1 cohete"
    ]
   ]
  },
@@ -2117,15 +2195,15 @@
    ],
    [
     "Alcance M119",
-    "72-260 m, 1 cada 11 s"
+    "72-260 m; 520 m en escaramuza"
    ],
    [
-    "Grad",
-    "Cohetes, 45-170 m"
+    "Alcance Grad",
+    "45-170 m; 272 m en escaramuza"
    ],
    [
     "Recarga Grad",
-    "30 s y 6 cajas"
+    "30 s y 6 cajas; escaramuza, 1 min"
    ]
   ]
  },
@@ -2390,7 +2468,7 @@
  "KATIUSHA": {
   "name": "Katyusha",
   "use": "Camión de cohetes de los rebeldes.",
-  "how": "Menos cohetes y menos alcance que el Grad, pero recarga antes.",
+  "how": "Menos cohetes que el Grad, pero recarga antes.",
   "avoid": "Poca puntería y ningún blindaje.",
   "stats": [
    [
@@ -2399,7 +2477,7 @@
    ],
    [
     "Alcance",
-    "Hasta 136 m"
+    "136 m; 272 m en escaramuza"
    ],
    [
     "Recarga",
