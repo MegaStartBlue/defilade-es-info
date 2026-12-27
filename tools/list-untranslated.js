@@ -12,3 +12,5 @@ const rest=out.filter(r=>!notes.includes(r));
 console.log('total',L.length,'english',out.length,'notes-like',notes.length,'rest',rest.length);
 const g={};for(const r of rest){const k=r.t.replace(/\d+([.,]\d+)?/g,'#');(g[k]=g[k]||{n:0,x:r.x,e:r.t,k:en.has(norm(r.t))}).n+=r.c}
 const a=Object.values(g).sort((p,q)=>q.n-p.n);console.log('groups',a.length);for(const r of a)console.log(r.n+(r.k?' KNOWN':''),'|',r.x.replace('scripts/',''),'|',JSON.stringify(r.e.slice(0,230)));
+// Long sentences in lower case are often the game's own notes, but help lines look the same: always show them.
+for(const r of notes)console.log('NOTE |',JSON.stringify(r.t.slice(0,230)));
