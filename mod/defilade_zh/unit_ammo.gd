@@ -26,7 +26,7 @@ var _wait := 0.0
 class Bar extends Node2D:
 	const INSET := 5.0
 	const TOP := 26.75
-	const DIGIT := 5.5  # the head count of a squad stands to the left of both lines
+	const DIGIT := 6.6  # the head count of a squad stands to the left of both lines
 	const GAP := 2.0
 	const REST := Color(1.0, 1.0, 1.0, 0.2)  # the part that has been spent, as in the strength line
 	const ALL_SPENT := Color(0.92, 0.28, 0.22, 0.3)  # nothing left: a dark hollow, never to be taken for a full line
@@ -47,7 +47,7 @@ class Bar extends Node2D:
 				queue_redraw()
 
 	func _draw() -> void:
-		var from := INSET + (digits * DIGIT + INSET if digits > 0 else 0.0)
+		var from := INSET + (digits * DIGIT + 4.0 if digits > 0 else 0.0)
 		var length := (PLATE.x - INSET - from - GAP * (loads.size() - 1)) / loads.size()
 		for i in loads.size():
 			var room := Rect2(from + i * (length + GAP), TOP, length, thickness)
