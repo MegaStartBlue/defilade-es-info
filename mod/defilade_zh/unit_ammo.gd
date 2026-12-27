@@ -26,11 +26,12 @@ var _wait := 0.0
 class Bar extends Node2D:
 	const INSET := 5.0
 	const TOP := 26.75
-	const DIGIT := 6.6  # the head count of a squad stands to the left of both lines
+	const DIGIT := 6.5  # the head count of a squad stands to the left of both lines
+	const AFTER_COUNT := 4.0
 	const GAP := 2.0
 	const REST := Color(1.0, 1.0, 1.0, 0.2)  # the part that has been spent, as in the strength line
 	const ALL_SPENT := Color(0.92, 0.28, 0.22, 0.3)  # nothing left: a dark hollow, never to be taken for a full line
-	const TIP := 2.0  # the last rounds are still seen
+	const TIP := 2.0
 	const PLENTY := Color(0.90, 0.80, 0.52)
 	const LOW := Color(0.96, 0.58, 0.20)
 	const EMPTY := Color(0.92, 0.28, 0.22)
@@ -46,15 +47,23 @@ class Bar extends Node2D:
 				digits = value
 				queue_redraw()
 
+	## Where the strength line of the game starts.
+	static func start(count_digits: int) -> float:
+		return INSET + (count_digits * DIGIT + AFTER_COUNT if count_digits > 0 else 0.0)
+
+	## The last rounds are still seen, but never as more than a third of the part.
+	static func filled(length: float, left: float) -> float:
+		return maxf(length * left, minf(TIP, length / 3.0))
+
 	func _draw() -> void:
-		var from := INSET + (digits * DIGIT + 4.0 if digits > 0 else 0.0)
+		var from := start(digits)
 		var length := (PLATE.x - INSET - from - GAP * (loads.size() - 1)) / loads.size()
 		for i in loads.size():
 			var room := Rect2(from + i * (length + GAP), TOP, length, thickness)
 			var tint := EMPTY if loads[i] <= LITTLE else LOW if loads[i] <= HALF else PLENTY
 			draw_rect(room, REST if loads[i] > 0.0 else ALL_SPENT)
 			if loads[i] > 0.0:
-				draw_rect(Rect2(room.position, Vector2(maxf(length * loads[i], TIP), thickness)), tint)
+				draw_rect(Rect2(room.position, Vector2(filled(length, loads[i]), thickness)), tint)
 
 
 func _ready() -> void:

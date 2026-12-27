@@ -105,6 +105,10 @@ func _whose_and_how_much() -> void:
 	tank.hull_ammo = Store.new()
 	tank.hull_ammo.left = 0.25
 	var digger := Hull.new()
+	_equal("the line starts where the strength line of the game does", [0, 1, 2].map(Ammo.Bar.start), [5.0, 15.5, 22.0])
+	_equal("a full short part does not stick out", Ammo.Bar.filled(1.8, 1.0), 1.8)
+	_equal("the last rounds in a long part", Ammo.Bar.filled(23.5, 0.01), 2.0)
+	_equal("the last rounds in a short part", Ammo.Bar.filled(1.8, 0.01), 1.8 / 3.0)
 	_equal("squad", _loads({"mine": true, "sq": squad, "hull": null}), [0.4])
 	var gunner := Man.new()
 	gunner.rockets = 1
