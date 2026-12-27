@@ -63,6 +63,8 @@ func look() -> void:
 
 
 func _unit(entry: Dictionary) -> void:
+	if not entry.get("mine", false):  # the game's list also has the units of allies
+		return
 	var loads := _AMMO.loads_of(entry)
 	_note("unidad %s: %s" % [entry.get("fig"), "sin munición propia" if loads.is_empty() else "%d tipos" % loads.size()])
 	for left in loads:
