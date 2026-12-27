@@ -27,7 +27,8 @@ class Bar extends Node2D:
 	const DIGIT := 5.5  # the head count of a squad stands to the left of both lines
 	const GAP := 2.0
 	const REST := 0.3  # the part that has been spent
-	const TIP := 3.0  # always left, so an empty line is seen as empty and not as missing
+	const ALL_SPENT := 0.5  # nothing left: only the hollow, a little brighter so it is not missed
+	const TIP := 2.0  # the last rounds are still seen
 	const PLENTY := Color(0.90, 0.80, 0.52)
 	const LOW := Color(0.96, 0.58, 0.20)
 	const EMPTY := Color(0.92, 0.28, 0.22)
@@ -49,8 +50,9 @@ class Bar extends Node2D:
 		for i in loads.size():
 			var room := Rect2(from + i * (length + GAP), TOP, length, thickness)
 			var tint := EMPTY if loads[i] <= LITTLE else LOW if loads[i] <= HALF else PLENTY
-			draw_rect(room, Color(tint, REST))
-			draw_rect(Rect2(room.position, Vector2(maxf(length * loads[i], TIP), thickness)), tint)
+			draw_rect(room, Color(tint, REST if loads[i] > 0.0 else ALL_SPENT))
+			if loads[i] > 0.0:
+				draw_rect(Rect2(room.position, Vector2(maxf(length * loads[i], TIP), thickness)), tint)
 
 
 func _ready() -> void:
