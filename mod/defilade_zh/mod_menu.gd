@@ -194,7 +194,7 @@ func _button(text: String, action: Callable, colour: Color) -> Button:
 	button.add_theme_color_override(&"font_hover_color", _CREDIT.INK)
 	for state: StringName in [&"normal", &"hover", &"pressed"]:
 		var look := _STYLE.box(0.0 if state == &"normal" else 0.5, 6)
-		look.corner_radius_top_right = 0
+		look.set_corner_radius_all(2)  # rounded edges are smoothed; square ones lose whole sides in a small window
 		look.border_color = Color(colour, 0.45)
 		button.add_theme_stylebox_override(state, look)
 	button.pressed.connect(action)
