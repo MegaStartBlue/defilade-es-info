@@ -2,11 +2,16 @@ extends Node
 ## The mod's features, each one loaded apart so the player can switch it off and one failing never takes the rest down.
 
 const TRANSLATION := "traduccion"
+const CAMERA := "camara"
 const LIST := [
 	{"id": TRANSLATION, "name": "Traducción al español", "say": "El cambio se aplica al reiniciar el juego.", "script": ""},
 	{"id": "ficha", "name": "Ficha de la unidad", "say": "Panel con los datos de la unidad que señalas.", "script": "ficha.gd"},
 	{"id": "historial", "name": "Historial de partidas", "say": "Tarjeta de la última partida y página con tus estadísticas.", "script": "match_history_view.gd"},
-	{"id": "camara", "name": "Cámara libre", "say": "Giro suave e inclinación. Apagada, solo queda la cámara del juego.", "script": "free_camera.gd"},
+	{"id": CAMERA, "name": "Cámara", "say": "Cámara libre y zoom. Apagada, solo queda la del juego.", "script": "free_camera.gd", "settings": [
+		{"key": "zoom_al_raton", "name": "Zoom hacia el ratón", "usual": true},
+		{"key": "velocidad_giro", "name": "Cámara libre: velocidad de giro", "usual": 120, "choices": {60: "LENTA", 120: "NORMAL", 180: "RÁPIDA", 240: "MUY RÁPIDA"}},
+		{"key": "giro_invertido", "name": "Cámara libre: invertir el giro", "usual": false},
+	]},
 ]
 const _SETTINGS := preload("mod_settings.gd")
 const _SECTION := "modulos"
@@ -31,6 +36,21 @@ func _ready() -> void:
 
 static func is_on(id: String) -> bool:
 	return _SETTINGS.value(_SECTION, id, true)
+
+
+## What the player chose for one of a module's own settings; the usual value when there is none or it makes no sense.
+static func setting(id: String, key: String) -> Variant:
+	for module: Dictionary in LIST:
+		if module.id == id:
+			for option: Dictionary in module.settings:
+				if option.key == key:
+					var chosen: Variant = _SETTINGS.value(id, key, option.usual)
+					return chosen if not option.has("choices") or option.choices.has(chosen) else option.usual
+	return null
+
+
+static func put_setting(id: String, key: String, chosen: Variant) -> void:
+	_SETTINGS.put(id, key, chosen)
 
 
 func switch(module: Dictionary, on: bool) -> void:

@@ -1,9 +1,12 @@
 extends CanvasLayer
 ## Free camera. The normal mode leaves the game's camera alone. In the free one Q and E turn without jumps, and
-## SHIFT with the middle button turns and tilts. It only moves the view: the fog hides the same as always.
+## SHIFT with the middle button turns and tilts. In both the wheel zooms towards the mouse, if the player wants it.
+## It only moves the view: the fog hides the same as always.
 
 const _KEYS := preload("mod_keys.gd")
 const _SETTINGS := preload("mod_settings.gd")
+const _MODULES := preload("modules.gd")
+const _ZOOM := preload("camera_zoom.gd")
 const BATTLE := ^"Main/Command"
 const NEEDED := ["_cam_yaw", "cam_pitch", "_cam_pivot"]
 const START_VIEW := &"defilade_es_start_view"  # kept on the battle: the module can be switched off and on during it
@@ -11,11 +14,11 @@ const QUARTER := 90.0
 const FIRST_QUARTER := 45.0
 const LOWEST := 20.0
 const HIGHEST := 80.0
-const TURN_SPEED := 120.0  # degrees per second
-const TURN_PUSH := 600.0  # degrees per second, every second: how soon it reaches that speed
+const PUSH := 5.0  # how many times a second it could reach the turning speed
 const DRAG_TURN := 0.3  # degrees per pixel
 const DRAG_TILT := 0.2
 const GLIDE := 12.0
+const AFTER_THE_GAME := 100  # same frame, once the game has moved its camera: otherwise the view shakes
 const ARRIVED := 0.05
 const LONGEST_FRAME := 0.05
 const NOTICE_SECONDS := 1.6
@@ -37,6 +40,7 @@ var _goal_pitch := 0.0
 var _dragging := false
 var _drag_from := Vector2.ZERO
 var _drag_place := Vector3.ZERO
+var _zoom := _ZOOM.new()
 var _notice: Label
 var _notice_left := 0.0
 
@@ -45,13 +49,15 @@ func _ready() -> void:
 	name = "DefiladeEsFreeCamera"
 	layer = 119
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_free = _SETTINGS.value("camara", "libre", false)
+	process_priority = AFTER_THE_GAME
+	_free = _SETTINGS.value(_MODULES.CAMERA, "libre", false)
 	_build_notice()
 
 
 func _input(event: InputEvent) -> void:
 	if not _on_the_map():
 		return
+	_zoom.hear(event)
 	if _KEYS.pressed(event, _KEYS.CAMERA_MODE, get_tree()):
 		_set_free(not _free)
 	elif _KEYS.pressed(event, _KEYS.CAMERA_RESET, get_tree()):
@@ -62,6 +68,7 @@ func _input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	_fade_notice(delta)
 	_find_battle()
+	_zoom.step(_on_the_map() and _MODULES.setting(_MODULES.CAMERA, "zoom_al_raton"))
 	if _on_the_map() and (_free or _gliding):
 		_step(minf(delta, LONGEST_FRAME))
 	elif is_instance_valid(_game):
@@ -79,7 +86,7 @@ func _exit_tree() -> void:
 
 func _set_free(on: bool) -> void:
 	_free = on
-	_SETTINGS.put("camara", "libre", on)
+	_SETTINGS.put(_MODULES.CAMERA, "libre", on)
 	if on:
 		_stop()
 		_yaw = _game.get("_cam_yaw")
@@ -119,8 +126,14 @@ func _follow_the_game() -> void:
 func _turn(delta: float) -> void:
 	if _turning != 0.0 and not _turn_key_held(_turning):
 		_turning = 0.0
-	_speed = move_toward(_speed, _turning * TURN_SPEED, TURN_PUSH * delta)
+	var fastest: float = _MODULES.setting(_MODULES.CAMERA, "velocidad_giro")
+	_speed = move_toward(_speed, _turning * _way() * fastest, fastest * PUSH * delta)
 	_yaw += _speed * delta
+
+
+## 1, or -1 when the player likes the view to turn the other way round.
+func _way() -> float:
+	return -1.0 if _MODULES.setting(_MODULES.CAMERA, "giro_invertido") else 1.0
 
 
 func _turn_key_held(side: float) -> bool:
@@ -135,7 +148,7 @@ func _drag() -> void:
 	var mouse := get_viewport().get_mouse_position()
 	if _dragging:
 		var moved := mouse - _drag_from
-		_yaw -= moved.x * DRAG_TURN
+		_yaw -= moved.x * DRAG_TURN * _way()
 		_pitch = clampf(_pitch + moved.y * DRAG_TILT, LOWEST, HIGHEST)
 		pivot.position = _drag_place  # the game pans with the same button
 	else:
@@ -192,6 +205,7 @@ func _find_battle() -> void:
 		return
 	_battle = battle
 	_game = null
+	_zoom.watch(null if battle == null else battle.get_parent())
 	_stop()
 	if battle == null or not _has_the_camera(battle.get_parent()):
 		return

@@ -5,6 +5,7 @@ extends SceneTree
 const Camera := preload("res://defilade_zh/free_camera.gd")
 const Keys := preload("res://defilade_zh/mod_keys.gd")
 const Settings := preload("res://defilade_zh/mod_settings.gd")
+const Modules := preload("res://defilade_zh/modules.gd")
 const FRAME := 1.0 / 60.0
 var _failed := 0
 
@@ -13,13 +14,28 @@ var _failed := 0
 class FakeGame extends Node3D:
 	var _cam_yaw := 45.0
 	var cam_pitch := 35.264
+	var _cam_zoom := 40.0
+	var _zoom_to := 40.0
+	var following := false
+	var eye := Camera3D.new()
 	var _cam_pivot := Node3D.new()
 	func _init() -> void:
 		name = "Main"
 		add_child(_cam_pivot)
+		_cam_pivot.add_child(eye)
+		eye.projection = Camera3D.PROJECTION_ORTHOGONAL
+		eye.rotation_degrees.x = -40.0
+		eye.position = eye.basis.z * 50.0
+		zoom_to(40.0)
 		var interface := Node.new()
 		interface.name = "Command"
 		add_child(interface)
+	func zoom_to(size: float) -> void:
+		_zoom_to = size
+		_cam_zoom = size
+		eye.size = size
+	func camera_following() -> bool:
+		return following
 	func set_cam_pitch(degrees: float) -> void:
 		cam_pitch = degrees
 	func _apply_camera() -> void:
@@ -41,6 +57,8 @@ func _run() -> void:
 	await _free_mode_turns_smoothly()
 	await _reset_and_back_to_normal()
 	await _the_games_own_views_stay()
+	await _turning_as_the_player_likes()
+	await _zoom_towards_the_mouse()
 	print("free camera: %s" % ("all passed" if _failed == 0 else "%d FAILED" % _failed))
 	quit(1 if _failed else 0)
 
@@ -161,3 +179,55 @@ func _equal(what: String, got: Variant, expected: Variant) -> void:
 	if got != expected:
 		_failed += 1
 		print("FAILED %s: got %s, expected %s" % [what, got, expected])
+
+
+func _turning_as_the_player_likes() -> void:
+	var turned := {}
+	for chosen in [[60, false], [240, false], [120, true], [77, false], [120, false]]:
+		Settings.put("camara", "velocidad_giro", chosen[0])
+		Settings.put("camara", "giro_invertido", chosen[1])
+		await _battle(true)
+		_hold(KEY_Q, true)
+		_game._cam_yaw = 135.0
+		_play(0.5)
+		_hold(KEY_Q, false)
+		turned[chosen] = wrapf(_game._cam_yaw - 45.0, -180.0, 180.0)
+	_equal("slow turns less than fast", turned[[60, false]] < turned[[240, false]], true)
+	_equal("inverted turns the other way", is_equal_approx(turned[[120, true]], -turned[[120, false]]), true)
+	_equal("a speed that is not a choice falls back", is_equal_approx(turned[[77, false]], turned[[120, false]]), true)
+
+
+func _zoom_towards_the_mouse() -> void:
+	await _battle(false)
+	_game.eye.make_current()
+	_equal("wheel keeps the place under the mouse", _zoomed(true) < 0.001, true)
+	_equal("other zooms stay in the middle", _zoomed(false) > 0.5, true)
+	_game.following = true
+	_equal("following a unit stays in the middle", _zoomed(true) > 0.5, true)
+	_game.following = false
+	Settings.put("camara", "zoom_al_raton", false)
+	_equal("switched off stays in the middle", _zoomed(true) > 0.5, true)
+	Settings.put("camara", "zoom_al_raton", true)
+	_equal("switched on again", _zoomed(true) < 0.001, true)
+
+
+## How far the place under the mouse goes when the game zooms, with the wheel or by other means.
+func _zoomed(by_wheel: bool) -> float:
+	_game.zoom_to(40.0)
+	_play(FRAME)
+	var before := _under_the_mouse()
+	if by_wheel:
+		var wheel := InputEventMouseButton.new()
+		wheel.button_index = MOUSE_BUTTON_WHEEL_UP
+		wheel.pressed = true
+		_camera._input(wheel)
+	for size in [35.0, 30.0, 25.0]:
+		_game.zoom_to(size)
+		_game._zoom_to = 25.0
+		_play(FRAME)
+	return before.distance_to(_under_the_mouse())
+
+
+func _under_the_mouse() -> Vector3:
+	var mouse := root.get_mouse_position()
+	return Plane(Vector3.UP, 0.0).intersects_ray(_game.eye.project_ray_origin(mouse), _game.eye.project_ray_normal(mouse))
