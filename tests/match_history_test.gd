@@ -32,6 +32,13 @@ func _init() -> void:
 	_equal("online", m.online, true)
 	_equal("co-op is not online", History.parse(FILE, START % ["BLUE (you) v RED", "joined CO-OP"] + "\n" + FRONT, false)[0].online, false)
 
+	var people := '0:09:00.000  PRINT    [net] ...2v2: humans [true, true], forces [2, 2], the general\'s seats [], PvP'
+	_equal("only people is PvP", _online([people, blue, FRONT]), true)
+	_equal("room against the AI is PvE", _online([people.replace("true, true", "true, false").replace("[]", '["e1", "e2"]'), blue, FRONT]), false)
+	_equal("a bot beside people is PvE", _online([people.replace("[]", '["w2"]'), blue, FRONT]), false)
+	_equal("a Fronts bot is PvE", _online([people.replace("the general's seats []", 'bots\' seats ["w2"]'), blue, FRONT]), false)
+	_equal("three sides with a bot is PvE", _online([people.replace("2v2", "1v1v1").replace("true, true", "true, true, false"), blue, FRONT]), false)
+	_equal("bots of an earlier room are forgotten", History.parse(FILE, "\n".join([people.replace("[]", '["w2"]'), blue, FRONT, people, blue, FRONT]), false).back().online, true)
 	_equal("own side", m.side + " v " + m.enemy, "RED v BLUE")
 	_casualties()
 	_statistics()
@@ -126,6 +133,10 @@ func _write(path: String, text: String) -> void:
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	f.store_string(text)
 	f.close()
+
+
+func _online(lines: Array) -> bool:
+	return History.parse(FILE, "\n".join(lines), false)[0].online
 
 
 func _result(what: String, lines: Array, expected: String) -> void:

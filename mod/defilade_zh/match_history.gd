@@ -78,8 +78,10 @@ static func parse(file: String, text: String, live: bool) -> Array:
 	var quit := false
 	var forfeit := false
 	var teams := ""
-	var line_re := RegEx.create_from_string("(?m)^(\\d+):(\\d\\d):(\\d\\d)\\.\\d+ +(MATCH +start|MATCH +over|MENU|LOG +closed|KILLED|KNOCKED|PRINT +\\[net\\](?=.*\\b\\dv\\d\\b)) *(.*)$")
-	var teams_re := RegEx.create_from_string("\\b\\dv\\d\\b")
+	var with_ai := false  # algún asiento lo lleva la IA
+	var line_re := RegEx.create_from_string("(?m)^(\\d+):(\\d\\d):(\\d\\d)\\.\\d+ +(MATCH +start|MATCH +over|MENU|LOG +closed|KILLED|KNOCKED|PRINT +\\[(?:net|seats)\\](?=.*(?:humans|people) \\[)) *(.*)$")
+	var teams_re := RegEx.create_from_string("\\b\\dv\\d(?:v\\d)*\\b")
+	var ai_re := RegEx.create_from_string("(?:humans|people) \\[[^\\]]*false|seats \\[[^\\]]")
 	for hit in line_re.search_all(text):
 		var at := int(hit.get_string(1)) * 3600 + int(hit.get_string(2)) * 60 + int(hit.get_string(3))
 		var kind := hit.get_string(4)
@@ -88,11 +90,15 @@ static func parse(file: String, text: String, live: bool) -> Array:
 			_finish(found, open, CUT, at)
 			open = _start(file, at, rest)
 			open.teams = teams
+			open.online = open.online and not with_ai
 			teams = ""
+			with_ai = false
 			quit = false
 			forfeit = false
-		elif kind.ends_with("[net]"):
-			teams = teams_re.search(rest).get_string()
+		elif kind.begins_with("PRINT"):
+			var size := teams_re.search(rest)
+			teams = size.get_string() if size != null else ""
+			with_ai = ai_re.search(rest) != null
 		elif open.is_empty():
 			continue
 		elif kind == "KILLED" or kind == "KNOCKED":
@@ -240,7 +246,7 @@ static func _stamp_time(stamp: String) -> float:
 	return Time.get_unix_time_from_datetime_string(stamp.get_slice("_", 0) + "T" + stamp.get_slice("_", 1).replace("-", ":"))
 
 
-## Las partidas PvP (salas VERSUS) o las PvE (un jugador y cooperativo), de la más antigua a la más reciente.
+## Las partidas PvP (todos los asientos son de personas) o las PvE (la IA lleva alguno), de la más antigua a la más reciente.
 func played(online: bool) -> Array:
 	return matches.filter(func(m: Dictionary) -> bool: return m.online == online)
 
