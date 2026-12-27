@@ -110,27 +110,39 @@ static func loads_of(entry: Dictionary) -> Array[float]:
 
 
 ## The game's figure for a squad is that of its rifles: team weapons, drones and shoulder rockets are counted apart.
+## As in that figure, what a wounded soldier carries does not count: nobody can fire it.
 static func _add_squad(loads: Array[float], squad: Node, men: Array) -> void:
 	var alive := men.filter(func(man: Variant) -> bool: return is_instance_valid(man) and not man.get("dead"))
 	for kind: Array in TEAM_WEAPONS:
 		var weapons := {}  # all the crew of a weapon point to the same one
 		for man: Node in alive:
-			if is_instance_valid(man.get(kind[0])):
-				weapons[man.get(kind[0])] = true
-		_add_sum(loads, weapons.keys().map(func(weapon: Object) -> Array: return [weapon.get(kind[1]), weapon.get(kind[2])]))
+			var weapon: Variant = man.get(kind[0])
+			if is_instance_valid(weapon):
+				weapons[weapon] = weapons.get(weapon, false) or _can_fight(man)
+		_add_sum(loads, weapons.keys().map(func(weapon: Object) -> Array: return [weapon.get(kind[1]), weapon.get(kind[2]), weapons[weapon]]))
 	_add(loads, squad.ammo_state(), 1.0)
-	_add_sum(loads, alive.map(func(man: Node) -> Array: return [man.get("rockets"), man.cls.get("rockets") if man.get("cls") is Object else null]))
+	_add_sum(loads, alive.map(func(man: Node) -> Array: return [man.get("rockets"), man.cls.get("rockets") if man.get("cls") is Object else null, _can_fight(man)]))
 
 
-## Several of the same kind, each with what is left and its full load, are one part of the line.
+static func _can_fight(man: Node) -> bool:
+	return man.get("downed") != true
+
+
+## Several of the same kind, each with what is left, its full load and whether anybody can fire it, are one part of the line.
+## When nobody can, that part is empty.
 static func _add_sum(loads: Array[float], counts: Array) -> void:
 	var left := 0
 	var full := 0
+	var out_of_action := 0
 	for count: Array in counts:
-		if count[0] is int and count[1] is int:
+		if not (count[0] is int and count[1] is int):
+			continue
+		if count[2]:
 			left += count[0]
 			full += count[1]
-	_add(loads, left, full)
+		else:
+			out_of_action += count[1]
+	_add(loads, left, full if full > 0 else out_of_action)
 
 
 ## Helicopters, launchers, artillery and air defence keep the count in the weapon they carry.

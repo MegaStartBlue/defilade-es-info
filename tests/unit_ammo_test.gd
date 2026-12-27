@@ -30,6 +30,7 @@ class Drones extends Node:
 class Man extends Node:
 	var drone_op: Node = null
 	var dead := false
+	var downed := false
 	var rockets := 0
 	var cls := Kit.new()
 	var mortar_team: Node = null
@@ -128,6 +129,18 @@ func _whose_and_how_much() -> void:
 	plain.cls.rockets = 0
 	_equal("squad without rockets", _loads({"mine": true, "sq": squad, "men": [plain]}), [0.4])
 	_equal("squad with rockets, the dead do not count", _loads({"mine": true, "sq": squad, "men": [plain, gunner, lost]}), [0.4, 0.5])
+	var wounded := Man.new()
+	wounded.rockets = 2
+	wounded.downed = true
+	_equal("the rockets of a wounded soldier do not count", _loads({"mine": true, "sq": squad, "men": [plain, gunner, wounded]}), [0.4, 0.5])
+	_equal("with only the wounded left there are none", _loads({"mine": true, "sq": squad, "men": [plain, wounded]}), [0.4, 0.0])
+	wounded.mortar_team = Mortar.new()
+	_equal("nor the mortar of a wounded crew", _loads({"mine": true, "sq": squad, "men": [wounded]}), [0.0, 0.4, 0.0])
+	gunner.mortar_team = wounded.mortar_team
+	_equal("one of the crew is enough", _loads({"mine": true, "sq": squad, "men": [gunner, wounded]}), [0.5, 0.4, 0.5])
+	wounded.mortar_team.free()
+	gunner.mortar_team = null
+	wounded.free()
 	plain.mortar_team = Mortar.new()
 	gunner.rockets = 0
 	gunner.cls.rockets = 0
