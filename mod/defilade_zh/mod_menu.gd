@@ -172,7 +172,10 @@ func _fill_look(module: Dictionary) -> void:
 		samples.add_child(words)
 	_body.add_child(samples)
 	for option: Dictionary in module.look:
-		_setting_row(module.id, option)
+		if option.has("colours"):
+			_colour_row(module.id, option)
+		else:
+			_setting_row(module.id, option)
 	_body.add_child(_STYLE.rule())
 	_row(_STYLE.label("Vuelve a los colores y al grosor de siempre.", _font, _STYLE.MUTE, 12)).add_child(_button("POR DEFECTO", _usual_look.bind(module.id), _CREDIT.LINK))
 
@@ -244,6 +247,29 @@ func _inset_row(text: String) -> HBoxContainer:
 	inset.add_theme_constant_override(&"margin_left", 20)
 	inset.add_child(_STYLE.label(text, _font, _CREDIT.INK, 14))
 	return _row(inset)
+
+
+## All the colours at once, a click on one takes it. The one its neighbour uses is dimmed: two lines alike would say nothing.
+func _colour_row(id: String, option: Dictionary) -> void:
+	var chosen: Variant = _MODULES.setting(id, option.key)
+	var taken: Variant = _MODULES.setting(id, option.unlike)
+	var row := _inset_row("%s: %s" % [option.name, option.choices[chosen].to_lower()])
+	row.add_theme_constant_override(&"separation", 6)
+	for colour: String in option.colours:
+		var swatch := _button("", _set_option.bind(id, option.key, colour), option.colours[colour])
+		swatch.name = "%s_%s" % [option.key, colour]
+		swatch.custom_minimum_size = Vector2(26, 26)
+		swatch.disabled = colour == taken
+		for state: StringName in [&"normal", &"hover", &"pressed", &"disabled"]:
+			var look := StyleBoxFlat.new()
+			look.bg_color = Color(option.colours[colour], 0.2 if colour == taken else 1.0)
+			look.set_corner_radius_all(2)
+			look.border_color = _CREDIT.INK if colour == chosen else Color(0.016, 0.02, 0.025)
+			look.set_border_width_all(3 if colour == chosen or state != &"hover" else 0)
+			if colour == chosen:
+				look.set_expand_margin_all(2)
+			swatch.add_theme_stylebox_override(state, look)
+		row.add_child(swatch)
 
 
 func _set_option(id: String, key: String, chosen: Variant) -> void:

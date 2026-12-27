@@ -5,6 +5,35 @@ const TRANSLATION := "traduccion"
 const CAMERA := "camara"
 const AMMO := "municion"
 const AMMO_CHOICES := {"siempre": "SIEMPRE", "poca": "SI QUEDA POCA", "nunca": "NUNCA"}
+## Orange and red are left out: they are the warnings.
+const AMMO_COLOURS := {
+	"arena": Color(0.90, 0.80, 0.52),
+	"blanco": Color(0.96, 0.96, 0.96),
+	"gris": Color(0.62, 0.66, 0.70),
+	"amarillo": Color(1.0, 0.90, 0.20),
+	"lima": Color(0.60, 1.0, 0.20),
+	"verde_vivo": Color(0.25, 0.80, 0.25),
+	"verde": Color(0.36, 0.84, 0.74),
+	"celeste": Color(0.45, 0.88, 1.0),
+	"azul": Color(0.30, 0.45, 1.0),
+	"violeta": Color(0.70, 0.50, 1.0),
+	"magenta": Color(0.95, 0.30, 0.85),
+	"rosa": Color(1.0, 0.60, 0.78),
+}
+const AMMO_COLOUR_NAMES := {
+	"arena": "Arena",
+	"blanco": "Blanco",
+	"gris": "Gris",
+	"amarillo": "Amarillo",
+	"lima": "Lima",
+	"verde_vivo": "Verde",
+	"verde": "Turquesa",
+	"celeste": "Celeste",
+	"azul": "Azul",
+	"violeta": "Violeta",
+	"magenta": "Magenta",
+	"rosa": "Rosa",
+}
 ## "settings" go under the module in the menu; "look", in a page of its own with a sample.
 const LIST := [
 	{"id": TRANSLATION, "name": "Traducción al español", "say": "El cambio se aplica al reiniciar el juego.", "script": ""},
@@ -19,9 +48,9 @@ const LIST := [
 		{"key": "en_la_lista", "name": "En la lista, arriba a la izquierda", "usual": "siempre", "choices": AMMO_CHOICES},
 		{"key": "en_el_mapa", "name": "Sobre el mapa, en cada unidad", "usual": "siempre", "choices": AMMO_CHOICES},
 	], "look_name": "Colores y grosor", "look": [
-		{"key": "color_municion", "name": "Su munición", "usual": "arena", "choices": {"arena": "ARENA", "blanco": "BLANCO", "amarillo": "AMARILLO"}},
+		{"key": "color_municion", "name": "Su munición", "usual": "arena", "choices": AMMO_COLOUR_NAMES, "colours": AMMO_COLOURS, "unlike": "color_cajas"},
 		{"key": "color_avisos", "name": "Avisos de poca munición", "usual": "naranja_rojo", "choices": {"naranja_rojo": "NARANJA Y ROJO", "daltonicos": "DALTÓNICOS"}},
-		{"key": "color_cajas", "name": "Cajas para otros", "usual": "verde", "choices": {"verde": "VERDE", "celeste": "CELESTE", "rosa": "ROSA"}},
+		{"key": "color_cajas", "name": "Cajas para otros", "usual": "verde", "choices": AMMO_COLOUR_NAMES, "colours": AMMO_COLOURS, "unlike": "color_municion"},
 		{"key": "grosor", "name": "Grosor de la línea", "usual": "normal", "choices": {"fina": "FINA", "normal": "NORMAL", "gruesa": "GRUESA"}},
 	]},
 ]

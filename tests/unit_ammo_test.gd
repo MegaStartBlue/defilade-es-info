@@ -201,7 +201,7 @@ func _whose_and_how_much() -> void:
 	utility.hull_ammo.left = 0.5
 	_equal("armoured truck, its gun and then its crates", _loads({"mine": true, "sq": null, "hull": utility}), [0.5, 0.25])
 	_equal("only the crates are for others", Ammo.cargo_of({"mine": true, "sq": null, "hull": utility}), [0.25])
-	_equal("what is for others has its own colour", Ammo.Bar.tint_of(0.25, true, Ammo.chosen_look()), Ammo.CARGO.verde)
+	_equal("what is for others has its own colour", Ammo.Bar.tint_of(0.25, true, Ammo.chosen_look()), Modules.AMMO_COLOURS.verde)
 	_equal("what the unit fires warns when it runs low", Ammo.Bar.tint_of(0.25, false, Ammo.chosen_look()), Ammo.WARNINGS.naranja_rojo[0])
 	utility.free()
 	var gone := {"mine": true, "sq": squad, "hull": null}
@@ -219,7 +219,7 @@ func _whose_and_how_much() -> void:
 func _how_it_looks() -> void:
 	var usual := Ammo.chosen_look()
 	_equal("as it comes: sand, orange, red and green", [usual.own, usual.low, usual.empty, usual.cargo, usual.extra], [Color(0.90, 0.80, 0.52), Color(0.96, 0.58, 0.20), Color(0.92, 0.28, 0.22), Color(0.36, 0.84, 0.74), 0.0])
-	var tables := {"color_municion": Ammo.OWN, "color_avisos": Ammo.WARNINGS, "color_cajas": Ammo.CARGO, "grosor": Ammo.EXTRA}
+	var tables := {"color_municion": Modules.AMMO_COLOURS, "color_avisos": Ammo.WARNINGS, "color_cajas": Modules.AMMO_COLOURS, "grosor": Ammo.EXTRA}
 	for option: Dictionary in Modules.module(Modules.AMMO).look:
 		_equal("every choice of %s can be drawn" % option.key, option.choices.keys(), tables[option.key].keys())
 	Modules.put_setting(Modules.AMMO, "color_municion", "amarillo")
@@ -227,13 +227,12 @@ func _how_it_looks() -> void:
 	Modules.put_setting(Modules.AMMO, "grosor", "gruesa")
 	Modules.put_setting(Modules.AMMO, "en_el_mapa", "poca")
 	var chosen := Ammo.chosen_look()
-	_equal("what the player chooses", [chosen.own, chosen.cargo, chosen.extra], [Ammo.OWN.amarillo, Ammo.CARGO.rosa, Ammo.EXTRA.gruesa])
+	_equal("what the player chooses", [chosen.own, chosen.cargo, chosen.extra], [Modules.AMMO_COLOURS.amarillo, Modules.AMMO_COLOURS.rosa, Ammo.EXTRA.gruesa])
 	for extra: float in Ammo.EXTRA.values():
-		for usual_thickness: float in [Ammo.IN_LIST_THICKNESS, Ammo.ON_MAP_THICKNESS]:
-			var room := Ammo.Bar.space(usual_thickness, extra)
-			_equal("thickness %s stays inside the icon, clear of the figures" % extra, room.x >= 26.25 and room.x + room.y <= Ammo.PLATE.y and room.y >= 1.0, true)
+		var room := Ammo.Bar.space(extra)
+		_equal("thickness %s is clear of the strength line above and of the frame of a selected unit below" % extra, room.x >= 25.75 and room.x + room.y <= Ammo.PLATE.y - 1.5 and room.y >= 1.0, true)
 	Settings.put(Modules.AMMO, "color_municion", "no such colour")
-	_equal("a colour that does not exist is the usual one", Ammo.chosen_look().own, Ammo.OWN.arena)
+	_equal("a colour that does not exist is the usual one", Ammo.chosen_look().own, Modules.AMMO_COLOURS.arena)
 	Modules.usual_look(Modules.AMMO)
 	_equal("back to how it came", Ammo.chosen_look(), usual)
 	_equal("where it shows is left as chosen", Modules.setting(Modules.AMMO, "en_el_mapa"), "poca")

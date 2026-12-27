@@ -12,16 +12,12 @@ const TEAM_WEAPONS := [["mortar_team", "rounds", "ROUNDS"], ["atgm_team", "missi
 const HALF := 0.5
 const LITTLE := 0.2
 const PLATE := Vector2(44, 30)  # the game's unit plate
-## The looks a player can choose from, all measured to be told apart, by colour-blind players too.
-const OWN := {"arena": Color(0.90, 0.80, 0.52), "blanco": Color(0.96, 0.96, 0.96), "amarillo": Color(1.0, 0.90, 0.20)}
+## The warnings are measured to be told apart; the second pair, by colour-blind players too.
 const WARNINGS := {"naranja_rojo": [Color(0.96, 0.58, 0.20), Color(0.92, 0.28, 0.22)], "daltonicos": [Color(0.80, 0.45, 0.05), Color(0.60, 0.25, 0.90)]}
-const CARGO := {"verde": Color(0.36, 0.84, 0.74), "celeste": Color(0.45, 0.88, 1.0), "rosa": Color(1.0, 0.50, 0.72)}
-const EXTRA := {"fina": -0.75, "normal": 0.0, "gruesa": 1.0}  # added to the usual thickness
+const EXTRA := {"fina": -0.5, "normal": 0.0, "gruesa": 0.75}  # added to the usual thickness; less than this is not a whole pixel more
 const BAR := &"DefiladeEsAmmo"
 const IN_LIST := Vector2.ZERO  # its corner is the plate's
-const IN_LIST_THICKNESS := 2.25
 const ON_MAP := Vector2(-22, -30)  # from the middle of the plate's lower edge
-const ON_MAP_THICKNESS := 2.0  # less than this is a single pixel when the view is far
 
 var _wait := 0.0
 var _map_next := false
@@ -32,12 +28,12 @@ var _map_next := false
 ## The crates it carries for others come last and in their own colour.
 class Bar extends Node2D:
 	const INSET := 5.0
-	const TOP := 27.5  # the figures end just above
+	const FOOT := 28.25  # the frame of a selected unit starts at 29
+	const THICKNESS := 1.75
 	const GAP := 2.0
 	const REST := Color(1.0, 1.0, 1.0, 0.2)  # the part that has been spent, as in the strength line
 	const HOLLOW := 0.3  # nothing left: a dark hollow, never to be taken for a full line
 	const TIP := 2.0
-	var thickness := 1.0
 	var loads: Array[float] = []:
 		set(value):
 			if value != loads:
@@ -63,14 +59,14 @@ class Bar extends Node2D:
 			return chosen.cargo
 		return chosen.empty if left <= LITTLE else chosen.low if left <= HALF else chosen.own
 
-	## Where the line starts and how thick it is: it grows upwards, its foot stays where it is.
-	static func space(usual: float, extra: float) -> Vector2:
-		return Vector2(TOP - extra, usual + extra)
+	## Where the line starts and how thick it is: it grows upwards, its foot stays clear of the frame.
+	static func space(extra: float) -> Vector2:
+		return Vector2(FOOT - THICKNESS - extra, THICKNESS + extra)
 
 	func _draw() -> void:
 		if loads.is_empty() or look.is_empty():
 			return
-		var line := space(thickness, look.extra)
+		var line := space(look.extra)
 		var length := (PLATE.x - 2.0 * INSET - GAP * (loads.size() - 1)) / loads.size()
 		for i in loads.size():
 			var room := Rect2(INSET + i * (length + GAP), line.x, length, line.y)
@@ -90,27 +86,27 @@ func _process(delta: float) -> void:
 		return
 	_wait = REFRESH
 	if _map_next:
-		_show(_plates_on_map().filter(func(plate: Node) -> bool: return plate.is_visible_in_tree()), "en_el_mapa", ON_MAP, ON_MAP_THICKNESS)
+		_show(_plates_on_map().filter(func(plate: Node) -> bool: return plate.is_visible_in_tree()), "en_el_mapa", ON_MAP)
 	else:
-		_show(_plates_in_list(), "en_la_lista", IN_LIST, IN_LIST_THICKNESS)
+		_show(_plates_in_list(), "en_la_lista", IN_LIST)
 	_map_next = not _map_next
 
 
-func _show(plates: Array, setting: String, place: Vector2, thickness: float) -> void:
+func _show(plates: Array, setting: String, place: Vector2) -> void:
 	var when: String = _MODULES.setting(_MODULES.AMMO, setting)
 	var look := chosen_look()
 	for plate: Node in plates:
 		var entry := neediest(_entries(plate)) if when != "nunca" else {}
 		var loads := loads_of(entry)
 		var shown: bool = when == "siempre" or (when == "poca" and not loads.is_empty() and loads.min() <= HALF)
-		_put(plate, loads if shown else NONE, place, thickness, cargo_of(entry).size(), look)
+		_put(plate, loads if shown else NONE, place, cargo_of(entry).size(), look)
 
 
 static func chosen_look() -> Dictionary:
 	var warnings: Array = WARNINGS[_MODULES.setting(_MODULES.AMMO, "color_avisos")]
 	return {
-		"own": OWN[_MODULES.setting(_MODULES.AMMO, "color_municion")], "low": warnings[0], "empty": warnings[1],
-		"cargo": CARGO[_MODULES.setting(_MODULES.AMMO, "color_cajas")], "extra": EXTRA[_MODULES.setting(_MODULES.AMMO, "grosor")],
+		"own": _MODULES.AMMO_COLOURS[_MODULES.setting(_MODULES.AMMO, "color_municion")], "low": warnings[0], "empty": warnings[1],
+		"cargo": _MODULES.AMMO_COLOURS[_MODULES.setting(_MODULES.AMMO, "color_cajas")], "extra": EXTRA[_MODULES.setting(_MODULES.AMMO, "grosor")],
 	}
 
 
@@ -133,7 +129,6 @@ func sample() -> Array:
 		life.size = Vector2(PLATE.x - 2.0 * Bar.INSET, 2.0)
 		plate.add_child(life)
 		var bar := Bar.new()
-		bar.thickness = IN_LIST_THICKNESS
 		bar.look = chosen_look()
 		bar.cargo_parts = example[2]
 		bar.loads.assign(example[1])
@@ -145,7 +140,7 @@ func sample() -> Array:
 ## Switching the module off takes every bar away.
 func _exit_tree() -> void:
 	for plate: Node in _plates_in_list() + _plates_on_map():
-		_put(plate, NONE, Vector2.ZERO, 0.0)
+		_put(plate, NONE, Vector2.ZERO)
 
 
 ## What is left of each kind of ammunition, from 0 to 1, the main weapon first, then missiles, and the crates for others last.
@@ -276,7 +271,7 @@ func _plates_on_map() -> Array:
 	return nodes.values().filter(is_instance_valid) if nodes is Dictionary else []
 
 
-func _put(plate: Node, loads: Array[float], place: Vector2, thickness: float, cargo_parts := 0, look := {}) -> void:
+func _put(plate: Node, loads: Array[float], place: Vector2, cargo_parts := 0, look := {}) -> void:
 	var bar := plate.get_node_or_null(NodePath(BAR)) as Bar
 	if loads.is_empty():
 		if bar != null:
@@ -286,7 +281,6 @@ func _put(plate: Node, loads: Array[float], place: Vector2, thickness: float, ca
 		bar = Bar.new()
 		bar.name = BAR
 		bar.position = place
-		bar.thickness = thickness
 		plate.add_child(bar)
 	bar.look = look
 	bar.cargo_parts = cargo_parts
