@@ -729,3 +729,6 @@ MY EARS ARE RINGING.=>ME PITAN LOS OÍDOS.
 AN ENEMY BASE=>UNA BASE ENEMIGA
 FPV  SETTING UP=>FPV  INSTALÁNDOSE
 FPV  MOVING TO POST=>FPV  A SU PUESTO
+Your army=>Tu ejército
+Pick your army first: YOUR ARMY above.=>Elige primero tu ejército: TU EJÉRCITO, arriba.
+click a unit to add one      right-click takes one away      shift for five      ctrl for 25      ENTER play      ESC back      its big speed update comes later=>clic en una unidad para añadir una      clic derecho quita una      Mayús para cinco      Ctrl para 25      INTRO jugar      ESC volver      su gran mejora de velocidad llegará más adelante

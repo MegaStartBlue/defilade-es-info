@@ -3017,7 +3017,7 @@
   "HOSTING VERSUS. THE OTHER PLAYER COMMANDS THE ENEMY ARMY": "ALOJANDO VERSUS. EL OTRO JUGADOR MANDA EL EJÉRCITO ENEMIGO",
   "HOSTING CO-OP. YOU BOTH COMMAND YOUR ARMY": "ALOJANDO COOPERATIVO. AMBOS MANDÁIS VUESTRO EJÉRCITO",
   "ENEMY ARMY": "EJÉRCITO ENEMIGO",
-  "YOUR ARMY": "Tu ejército",
+  "YOUR ARMY": "TU EJÉRCITO",
   "§t ": "§t ",
   "§m ": "§m ",
   "/fps  your frame rate and card, to everybody": "/fps  tus fotogramas por segundo y tu tarjeta, para todos",
@@ -10459,7 +10459,7 @@
   "Past this the rest of a wave waits off the map and comes on as the first falls.": "A partir de aquí, el resto de la oleada espera fuera del mapa y entra cuando caen los primeros.",
   "Paused": "EN PAUSA",
   "Pauses the battle; you can still give orders.": "Pausa la batalla; todavía puedes dar órdenes.",
-  "Pick your army first: YOUR ARMY above.": "Elige tu ejército primero: Tu arma arriba.",
+  "Pick your army first: YOUR ARMY above.": "Elige primero tu ejército: TU EJÉRCITO, arriba.",
   "Ping a spot for your team (Y pings where the pointer is)": "Marca un punto para tu equipo con Y donde esté el cursor",
   "Play with friends, or anybody on this build.": "Juega con amigos o con cualquiera que tenga esta versión.",
   "Play without a cap at your own risk. Every soldier is simulated, so big armies take a lot of CPU, the host's most of all.": "Juegue sin una gorra a su propio riesgo. Cada soldado es simulado, por lo que los ejércitos grandes toman un montón de CPU, el anfitrión es casi todo.",
@@ -13415,7 +13415,7 @@
   "script\u0004YOU CAN STAKE A BASE ANYWHERE THE GROUND ALLOWS, WITH OR WITHOUT MEN NEAR IT; MEN OR A DIGGER BUILD IT, SO SEND SOME TO THE SITE. A SITE HOLDS NO GROUND UNTIL IT IS FINISHED: THE FIRST BASE UP TAKES IT. ": "PUEDES MARCAR UNA BASE DONDE EL TERRENO LO PERMITA, CON O SIN HOMBRES CERCA. LA CONSTRUYEN TUS HOMBRES O UNA EXCAVADORA, ASÍ QUE MANDA A ALGUIEN A LA OBRA. UNA OBRA NO CONTROLA TERRENO HASTA QUE ESTÁ TERMINADA: SE LO QUEDA LA PRIMERA BASE ACABADA. ",
   "script\u0004EVERY SQUAD AND VEHICLE IS LISTED AT THE TOP LEFT: CLICK ONE TO SELECT IT, AGAIN TO GO TO IT. PRESS A SQUAD'S NUMBER TO SELECT IT, TWICE TO JUMP TO IT. ": "CADA PELOTÓN Y VEHÍCULO APARECE ARRIBA A LA IZQUIERDA: HAZ CLIC EN UNO PARA SELECCIONARLO, OTRA VEZ PARA IR HASTA ÉL. PULSA EL NÚMERO DE UN PELOTÓN PARA SELECCIONARLO, DOS VECES PARA SALTAR A ÉL.",
   "script\u0004CTRL AND A NUMBER REMEMBERS WHAT YOU HAVE SELECTED AS A GROUP; NOBODY CHANGES SQUAD. CREATE SQUAD ADDS MEN OR A VEHICLE TO A SQUAD, DETACH TAKES IT OUT. ": "CTRL Y UN NÚMERO GUARDAN COMO GRUPO LO QUE TIENES SELECCIONADO; NADIE CAMBIA DE PELOTÓN. CREAR PELOTÓN AÑADE HOMBRES O UN VEHÍCULO A UN PELOTÓN, SEPARAR LOS SACA.",
-  "script\u0004PICK YOUR ARMY FIRST: YOUR ARMY ABOVE.": "ELIGE TU EJÉRCITO PRIMERO: TU ARMA ARRIBA.",
+  "script\u0004PICK YOUR ARMY FIRST: YOUR ARMY ABOVE.": "ELIGE PRIMERO TU EJÉRCITO: TU EJÉRCITO, ARRIBA.",
   "script\u0004BLUE'S M1130 WITH A REMOTE .50 CAL, OR RED'S BTR-80 WITH A 14.5 MM AND A MACHINE GUN BESIDE IT IN A TURRET. TEN MEN INSIDE AND SIX ON THE ROOF, AND A GUN THAT KEEPS HEADS DOWN THE WHOLE WAY IN.": "BLUE M1130 CON UN CONTROL REMOTO.50 CAL, O RED'S BTR-80 CON UNA 14.5 MM Y UNA AMETRALLADORA AL LADO DE ELLA EN UN TORRENTE. DIEZ HOMBRES DENTRO Y SEIS EN EL TECHO, Y UNA PISTOLA QUE MANTIENE LA CABEZA HACIA ABAJO TODO EL CAMINO.",
   "script\u0004THE TANK'S GUN, DRIVE AND ARMOUR ON A 2A7V -- BLUE'S TANK IN RTS. A BIGGER HULL TO HIDE BEHIND AND TO HIT, AND ITS TURRET COMES OFF THE SAME WAY WHEN THE RACK GOES UP.": "EL ARMA DEL TANQUE, LA UNIDAD Y LA ARMADURA EN UN 2A7V - EL TANQUE DE BLUE EN RTS. UN CASCO MÁS GRANDE PARA ESCONDERSE Y GOLPEAR, Y SU TORRETA SALE DE LA MISMA MANERA CUANDO EL BASURERO SUBE.",
   "script\u0004THE TANK'S GUN, DRIVE AND ARMOUR ON A T-90M -- RED'S SECOND TANK IN RTS": "EL ARMA DEL TANQUE, LA UNIDAD Y LA ARMADURA EN UN T-90M - EL SEGUNDO TANQUE DE RED EN RTS",
@@ -20306,7 +20306,8 @@
   "MY EARS ARE RINGING.": "ME PITAN LOS OÍDOS.",
   "AN ENEMY BASE": "UNA BASE ENEMIGA",
   "FPV  SETTING UP": "FPV  INSTALÁNDOSE",
-  "FPV  MOVING TO POST": "FPV  A SU PUESTO"
+  "FPV  MOVING TO POST": "FPV  A SU PUESTO",
+  "click a unit to add one      right-click takes one away      shift for five      ctrl for 25      ENTER play      ESC back      its big speed update comes later": "clic en una unidad para añadir una      clic derecho quita una      Mayús para cinco      Ctrl para 25      INTRO jugar      ESC volver      su gran mejora de velocidad llegará más adelante"
  },
  "sinks": {
   "calls": {
