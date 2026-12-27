@@ -10,6 +10,11 @@
   "key": "SQUARE"
  },
  {
+  "regex": "^([A-Z])  CITY SQUARE  PERDIDO$",
+  "replace": "$1  PLAZA MAYOR  PERDIDA",
+  "key": "SQUARE"
+ },
+ {
   "regex": "^([A-Z])  (.+?)  LOST$",
   "replace": "$1  $t2  PERDIDO",
   "key": "LOST"
@@ -8920,7 +8925,7 @@
  },
  {
   "regex": "^BEING\\ TAKEN\\ ·\\ ([-+]?\\d+)\\ S$",
-  "replace": "SER TOMADOS · $1 S",
+  "replace": "SIENDO TOMADO · $1 S",
   "key": "BEING",
   "prefix": "",
   "contains": ""
@@ -12625,6 +12630,13 @@
   "regex": "^PFC\\ (.*?)$",
   "replace": "SDO1 $1",
   "key": "PFC",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^RECRUIT\\ (.*?)$",
+  "replace": "RECLUTA $1",
+  "key": "RECRUIT",
   "prefix": "",
   "contains": ""
  },
@@ -18615,7 +18627,7 @@
  },
  {
   "regex": "^-(\\d[\\d.,]*) SUPPLY  ·  (.+?) TAKEN IN AT THEIR BASE$",
-  "replace": "-$1 SUMINISTROS  ·  $t2 INTERNADOS EN SU BASE",
+  "replace": "-$1 SUMINISTROS  ·  $t2 EN LA BASE ENEMIGA",
   "key": "TAKEN",
   "prefix": "",
   "contains": " TAKEN IN AT THEIR BASE"
@@ -19161,7 +19173,7 @@
  },
  {
   "regex": "^(.+?) TAKEN IN AT THEIR BASE$",
-  "replace": "$t1 INTERNADOS EN SU BASE",
+  "replace": "$t1 EN LA BASE ENEMIGA",
   "key": "TAKEN",
   "prefix": "",
   "contains": " TAKEN IN AT THEIR BASE"
@@ -19532,7 +19544,7 @@
  },
  {
   "regex": "^\\+(\\d[\\d.,]*) SUPPLY  ·  (.+?) TAKEN IN$",
-  "replace": "+$1 SUMINISTROS  ·  $t2 INTERNADOS",
+  "replace": "+$1 SUMINISTROS  ·  $t2 YA EN TU BASE",
   "key": "TAKEN",
   "prefix": "",
   "contains": " SUPPLY  ·  "
@@ -20001,7 +20013,7 @@
  },
  {
   "regex": "^(.+?) TAKEN IN$",
-  "replace": "$t1 INTERNADOS",
+  "replace": "$t1 YA EN TU BASE",
   "key": "TAKEN",
   "prefix": "",
   "contains": " TAKEN IN"
