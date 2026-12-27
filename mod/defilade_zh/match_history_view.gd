@@ -208,8 +208,8 @@ func _fill_sheet() -> void:
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override(&"separation", 28)
 	head.add_child(_label("HISTORIAL DE PARTIDAS", _CREDIT.INK, 22))
-	head.add_child(_tab("En línea", true))
-	head.add_child(_tab("Contra la IA", false))
+	head.add_child(_tab("PvP", true))
+	head.add_child(_tab("PvE", false))
 	var gap := Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(gap)
@@ -354,7 +354,7 @@ func _input(event: InputEvent) -> void:
 # --- Textos ---
 
 func _kind(m: Dictionary) -> String:
-	return "%s, %s" % [_mode(m), "en línea" if m.online else "contra la IA"]
+	return "%s · %s" % [_mode(m), "PvP" if m.online else "PvE"]
 
 
 ## "Conquista 400 · 2v2"

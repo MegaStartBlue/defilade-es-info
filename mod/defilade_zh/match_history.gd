@@ -240,7 +240,7 @@ static func _stamp_time(stamp: String) -> float:
 	return Time.get_unix_time_from_datetime_string(stamp.get_slice("_", 0) + "T" + stamp.get_slice("_", 1).replace("-", ":"))
 
 
-## Las partidas en línea o las jugadas contra la IA, de la más antigua a la más reciente.
+## Las partidas PvP (salas VERSUS) o las PvE (un jugador y cooperativo), de la más antigua a la más reciente.
 func played(online: bool) -> Array:
 	return matches.filter(func(m: Dictionary) -> bool: return m.online == online)
 
