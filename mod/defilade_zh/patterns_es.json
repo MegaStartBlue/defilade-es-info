@@ -3045,7 +3045,7 @@
  },
  {
   "regex": "^([-+]?\\d+)\\ held\\.\\ Drag\\ (.*?)\\ to\\ turn\\ (.*?)\\.\\ DELETE\\ takes\\ (.*?)\\ off\\.\\ Right\\-click\\ lets\\ go\\.$",
-  "replace": "$1 celebrada $t2 para girar $t3. DELETE toma $t4 El clic derecho se deja ir.",
+  "replace": "$1 en la mano. Arrastra para girar. SUPR: quitar. Clic derecho: soltar.",
   "key": "DELETE",
   "prefix": "",
   "contains": ""
@@ -3066,7 +3066,7 @@
  },
  {
   "regex": "^([-+]?\\d+)\\ HELD\\.\\ DRAG\\ (.*?)\\ TO\\ TURN\\ (.*?)\\.\\ DELETE\\ TAKES\\ (.*?)\\ OFF\\.\\ RIGHT\\-CLICK\\ LETS\\ GO\\.$",
-  "replace": "$1 CELEBRADA $t2 PARA GIRAR $t3. DELETE TOMA $t4 EL CLIC DERECHO SE DEJA IR.",
+  "replace": "$1 EN LA MANO. ARRASTRA PARA GIRAR. SUPR: QUITAR. CLIC DERECHO: SOLTAR.",
   "key": "DELETE",
   "prefix": "",
   "contains": ""

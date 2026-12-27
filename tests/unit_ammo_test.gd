@@ -229,8 +229,14 @@ func _how_it_looks() -> void:
 	var chosen := Ammo.chosen_look()
 	_equal("what the player chooses", [chosen.own, chosen.cargo, chosen.extra], [Modules.AMMO_COLOURS.amarillo, Modules.AMMO_COLOURS.rosa, Ammo.EXTRA.gruesa])
 	for extra: float in Ammo.EXTRA.values():
-		var room := Ammo.Bar.space(extra)
-		_equal("thickness %s is clear of the strength line above and of the frame of a selected unit below" % extra, room.x >= 25.75 and room.x + room.y <= Ammo.PLATE.y - 1.5 and room.y >= 1.0, true)
+		for zoom: float in [1.0, 1.2, 1.312, 1.472, 1.6, 2.4]:  # full HD to 4K, near and far
+			var room := Ammo.Bar.space(extra, 100.0 - Ammo.PLATE.y * zoom, zoom)
+			var foot := 100.0 + (room.x + room.y - Ammo.PLATE.y) * zoom
+			_equal("step %s at %s: whole pixels" % [extra, zoom], [is_equal_approx(room.y * zoom, roundf(room.y * zoom)), is_equal_approx(foot, roundf(foot))], [true, true])
+			_equal("step %s at %s: clear of the frame of a selected unit" % [extra, zoom], foot <= 100.0 - zoom, true)
+			_equal("step %s at %s: never over the strength line" % [extra, zoom], room.x >= 25.0 - 0.5 / zoom, true)
+	for zoom: float in [1.312, 1.472, 1.6]:
+		_equal("as thick at %s as at any other zoom" % zoom, Ammo.EXTRA.values().map(func(extra: float) -> float: return roundf(Ammo.Bar.space(extra, 0.0, zoom).y * zoom)), [2.0, 3.0, 4.0])
 	Settings.put(Modules.AMMO, "color_municion", "no such colour")
 	_equal("a colour that does not exist is the usual one", Ammo.chosen_look().own, Modules.AMMO_COLOURS.arena)
 	Modules.usual_look(Modules.AMMO)

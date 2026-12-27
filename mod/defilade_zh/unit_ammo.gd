@@ -14,7 +14,7 @@ const LITTLE := 0.2
 const PLATE := Vector2(44, 30)  # the game's unit plate
 ## The warnings are measured to be told apart; the second pair, by colour-blind players too.
 const WARNINGS := {"naranja_rojo": [Color(0.96, 0.58, 0.20), Color(0.92, 0.28, 0.22)], "daltonicos": [Color(0.80, 0.45, 0.05), Color(0.60, 0.25, 0.90)]}
-const EXTRA := {"fina": -0.5, "normal": 0.0, "gruesa": 0.75}  # added to the usual thickness; less than this is not a whole pixel more
+const EXTRA := {"fina": -1.0, "normal": 0.0, "gruesa": 1.0}  # steps of a whole pixel, so that each one is seen at any zoom
 const BAR := &"DefiladeEsAmmo"
 const IN_LIST := Vector2.ZERO  # its corner is the plate's
 const ON_MAP := Vector2(-22, -30)  # from the middle of the plate's lower edge
@@ -44,6 +44,11 @@ class Bar extends Node2D:
 			if value != look:
 				look = value
 				queue_redraw()
+	var zoom := 1.0:  # that of the plate: the line is measured again when it changes
+		set(value):
+			if not is_equal_approx(value, zoom):
+				zoom = value
+				queue_redraw()
 	var cargo_parts := 0:  # how many of the last parts are for others
 		set(value):
 			if value != cargo_parts:
@@ -60,13 +65,17 @@ class Bar extends Node2D:
 		return chosen.empty if left <= LITTLE else chosen.low if left <= HALF else chosen.own
 
 	## Where the line starts and how thick it is: it grows upwards, its foot stays clear of the frame.
-	static func space(extra: float) -> Vector2:
-		return Vector2(FOOT - THICKNESS - extra, THICKNESS + extra)
+	## In whole pixels of the screen, or it would gain and lose one while the map zooms. "top" is where the plate starts there.
+	static func space(extra: float, top: float, zoom: float) -> Vector2:
+		var foot := roundf(top + FOOT * zoom)
+		var height := maxf(ceilf(THICKNESS * zoom - 0.25) + extra * maxf(1.0, roundf(zoom / 2.0)), 1.0)
+		return Vector2((foot - height - top) / zoom, height / zoom)
 
 	func _draw() -> void:
 		if loads.is_empty() or look.is_empty():
 			return
-		var line := space(look.extra)
+		var on_screen := get_viewport().get_final_transform() * get_global_transform_with_canvas()
+		var line := space(look.extra, on_screen.origin.y, on_screen.get_scale().y)
 		var length := (PLATE.x - 2.0 * INSET - GAP * (loads.size() - 1)) / loads.size()
 		for i in loads.size():
 			var room := Rect2(INSET + i * (length + GAP), line.x, length, line.y)
@@ -282,6 +291,7 @@ func _put(plate: Node, loads: Array[float], place: Vector2, cargo_parts := 0, lo
 		bar.name = BAR
 		bar.position = place
 		plate.add_child(bar)
+	bar.zoom = bar.get_global_transform_with_canvas().get_scale().y
 	bar.look = look
 	bar.cargo_parts = cargo_parts
 	bar.loads = loads

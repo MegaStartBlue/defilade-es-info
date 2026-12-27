@@ -762,3 +762,4 @@ LET'S MOVE!=>¡VAMOS, EN MARCHA!
 PUT ROUNDS ON THAT HOSTILE.=>DISPARAD A ESE ENEMIGO.
 SPREAD OUT MOVE AWAY!=>¡DISPERSAOS, ALEJAOS!
 THAT WAS A CLOSE ONE (LAUGHS)=>ESA HA PASADO CERCA (RÍE)
+%d held. Drag %s to turn %s. DELETE takes %s off. Right-click lets go.=>%d en la mano. Arrastra %s para girar %s. SUPR quita %s. Clic derecho: soltar.

@@ -12,6 +12,7 @@ const upper = s => {
 };
 const keysByText = new Map();
 for (const key of Object.keys(ui)) {
+  if (/^scripts\/.*\x04/.test(key)) continue; // a text of one screen only: a deliberate exception
   const text = body(key).toLowerCase();
   if (!keysByText.has(text)) keysByText.set(text, []);
   keysByText.get(text).push(key);
