@@ -55,18 +55,19 @@ func _casualties() -> void:
 
 func _statistics() -> void:
 	var list := []
-	for r in [["won", 10, 5], ["won", -1, -1], ["surrendered", 0, 90], ["won", 20, 5], ["lost", 0, 10], ["left", -1, -1], ["lost", 0, 0]]:
+	for r in [["won", 10, 5], ["won", -1, -1], ["surrendered", 0, 90], ["won", 20, 5], ["lost", 0, 10], ["cut", 9, 9], ["left", -1, -1], ["drawn", 9, 9], ["lost", 0, 0]]:
 		list.append({"result": r[0], "kills": r[1], "deaths": r[2], "seconds": 60, "side": "BLUE" if r[0] == "won" else "RED"})
 	var t := History.stats(list)
 	_equal("wins and defeats", [t.won, t.lost, t.surrendered, t.left], [3, 2, 1, 1])
-	_equal("win ratio", t.win_ratio, 1.5)
-	_equal("win percentage", t.win_percent, 60)
-	_equal("kill ratio leaves surrenders out", t.kill_ratio, 1.5)
-	_equal("streaks skip surrenders", [t.streak, t.best_streak], [-2, 3])
-	_equal("time", t.seconds, 300)
+	_equal("surrendering and leaving are defeats", t.defeats, 4)
+	_equal("win ratio", t.win_ratio, 0.75)
+	_equal("win percentage", t.win_percent, 43)
+	_equal("kill ratio leaves cut and drawn matches out", [t.kills, t.deaths], [30, 110])
+	_equal("surrendering ends a streak and leaving extends a bad one", [t.streak, t.best_streak], [-3, 2])
+	_equal("time", t.seconds, 420)
 	_equal("ratio without defeats", History.ratio(3, 0), 3.0)
 	_equal("no matches", History.stats([]).win_ratio, 0.0)
-	_equal("by side", History.stats_by(list, "side").map(func(r: Dictionary) -> String: return "%s %d-%d" % [r.value, r.won, r.lost]), ["BLUE 3-0", "RED 0-2"])
+	_equal("by side", History.stats_by(list, "side").map(func(r: Dictionary) -> String: return "%s %d-%d" % [r.value, r.won, r.defeats]), ["RED 0-4", "BLUE 3-0"])
 
 
 ## El historial conserva lo que el juego borra, no repite partidas y no pierde un archivo dañado.

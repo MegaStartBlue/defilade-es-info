@@ -255,7 +255,7 @@ func _tiles(t: Dictionary) -> HBoxContainer:
 		_tile("RATIO V/D", _ratio(t.win_ratio, t.counted), _ratio_colour(t.win_ratio, t.counted), 34),
 		_tile("RATIO K/D", _ratio(t.kill_ratio, t.with_casualties), _ratio_colour(t.kill_ratio, t.with_casualties), 34),
 		_tile("VICTORIAS  %d" % t.won, _percent(t.win_percent, t.counted), _CREDIT.INK, 34),
-		_tile("DERROTAS  %d" % t.lost, _percent(100 - t.win_percent, t.counted), _CREDIT.INK, 34),
+		_tile("DERROTAS  %d" % t.defeats, _percent(100 - t.win_percent, t.counted), _CREDIT.INK, 34),
 		_tile(_streak_caption(t.streak), _streak(t.streak), _streak_colour(t.streak), 34),
 		_tile("MEJOR RACHA", _streak(t.best_streak), _CREDIT.INK, 34),
 		_tile("DURACIÓN MEDIA", _clock(t.seconds / t.counted) if t.counted > 0 else "-", _CREDIT.INK, 34),
@@ -267,7 +267,7 @@ func _tiles(t: Dictionary) -> HBoxContainer:
 
 func _uncounted(t: Dictionary) -> String:
 	var bits := []
-	for extra in [["surrendered", "rendida", "rendidas"], ["left", "abandonada", "abandonadas"], ["cut", "cortada", "cortadas"], ["drawn", "empate", "empates"]]:
+	for extra in [["cut", "cortada", "cortadas"], ["drawn", "empate", "empates"]]:
 		if t[extra[0]] > 0:
 			bits.append("%d %s" % [t[extra[0]], extra[1] if t[extra[0]] == 1 else extra[2]])
 	var kd := "K/D: bajas de todo tu bando, solo en partidas creadas en tu PC."
@@ -285,7 +285,7 @@ func _breakdown(title: String, rows: Array) -> GridContainer:
 		grid.add_child(_label(heading, mute, 11))
 	for r: Dictionary in rows:
 		grid.add_child(_label(_name_of(r.value), _CREDIT.INK, 14))
-		grid.add_child(_label("%d-%d" % [r.won, r.lost], mute, 14))
+		grid.add_child(_label("%d-%d" % [r.won, r.defeats], mute, 14))
 		grid.add_child(_label(_ratio(r.win_ratio, r.counted), _ratio_colour(r.win_ratio, r.counted), 14))
 		grid.add_child(_label(_ratio(r.kill_ratio, r.with_casualties), _ratio_colour(r.kill_ratio, r.with_casualties), 14))
 	return grid
@@ -423,7 +423,7 @@ func _date(stamp: String) -> String:
 
 
 func _colour(result: String) -> Color:
-	return {"won": _GOOD, "lost": _BAD}.get(result, _CREDIT.LINK)
+	return _GOOD if result == _HISTORY.WON else _BAD if _HISTORY.DEFEATS.has(result) else _CREDIT.LINK
 
 
 # --- Piezas con el estilo del menú ---

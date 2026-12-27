@@ -13,6 +13,7 @@ const SURRENDERED := "surrendered"  # se rindió el jugador; si se rinde otro de
 const LEFT := "left"  # salió al menú o cerró el juego
 const CUT := "cut"  # se cerró el anfitrión, se cayó la conexión o falló el juego
 const DRAWN := "drawn"
+const DEFEATS := [LOST, SURRENDERED, LEFT]  # rendirse o irse es perder; una partida cortada no depende del jugador
 const NO_DATA := -1  # el juego solo anota las bajas en el PC que lleva la batalla: al unirse a la sala de otro no hay
 const _BATTLE_START_GAP := 120  # segundos entre el inicio en el registro del juego y en el de la batalla
 
@@ -244,8 +245,7 @@ func played(online: bool) -> Array:
 	return matches.filter(func(m: Dictionary) -> bool: return m.online == online)
 
 
-## Estadísticas de una lista de partidas. Solo las ganadas y perdidas cuentan en ratios, rachas, bajas y tiempos;
-## las rendidas, abandonadas, cortadas y empates solo se enumeran.
+## Estadísticas de una lista de partidas. Las cortadas y los empates solo se enumeran: no cuentan en ratios, rachas, bajas ni tiempos.
 static func stats(list: Array) -> Dictionary:
 	var t := {WON: 0, LOST: 0, SURRENDERED: 0, LEFT: 0, CUT: 0, DRAWN: 0}
 	t.merge({"kills": 0, "deaths": 0, "with_casualties": 0, "seconds": 0, "streak": 0, "best_streak": 0})
@@ -253,7 +253,7 @@ static func stats(list: Array) -> Dictionary:
 		if not t.has(m.result):
 			continue
 		t[m.result] += 1
-		if m.result != WON and m.result != LOST:
+		if not _counts(m):
 			continue
 		t.seconds += int(m.seconds)
 		var step := 1 if m.result == WON else -1
@@ -263,11 +263,16 @@ static func stats(list: Array) -> Dictionary:
 			t.with_casualties += 1
 			t.kills += int(m.kills)
 			t.deaths += int(m.deaths)
-	t.counted = t[WON] + t[LOST]
+	t.defeats = DEFEATS.reduce(func(sum: int, result: String) -> int: return sum + t[result], 0)
+	t.counted = t[WON] + t.defeats
 	t.win_percent = roundi(100.0 * t[WON] / t.counted) if t.counted > 0 else 0
-	t.win_ratio = ratio(t[WON], t[LOST])
+	t.win_ratio = ratio(t[WON], t.defeats)
 	t.kill_ratio = ratio(t.kills, t.deaths)
 	return t
+
+
+static func _counts(m: Dictionary) -> bool:
+	return m.result == WON or DEFEATS.has(m.result)
 
 
 ## Como en los shooters: sin ninguna derrota o baja propia, el ratio es el número de victorias o bajas causadas.
@@ -279,7 +284,7 @@ static func ratio(good: int, bad: int) -> float:
 static func stats_by(list: Array, key: String) -> Array:
 	var groups := {}
 	for m: Dictionary in list:
-		if m[key] != "" and (m.result == WON or m.result == LOST):
+		if m[key] != "" and _counts(m):
 			groups.get_or_add(m[key], []).append(m)
 	var rows := []
 	for value: String in groups:
