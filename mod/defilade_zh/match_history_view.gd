@@ -120,7 +120,8 @@ func _show_card(m: Dictionary) -> void:
 	head.add_child(title)
 	head.add_child(_link("Cerrar", _close_card, mute))
 	col.add_child(_label(_RESULT[m.result], _colour(m.result), 22))
-	var details := [_kind(m), _clock(m.seconds), _why(m)].filter(func(t: String) -> bool: return t != "")
+	var why := "" if m.result == _HISTORY.SURRENDERED else _why(m)  # el título ya dice que se rindió
+	var details := [_kind(m), _clock(m.seconds), why].filter(func(t: String) -> bool: return t != "")
 	col.add_child(_wrapped("  ·  ".join(details), mute))
 	if m.kills != _HISTORY.NO_DATA:
 		col.add_child(_wrapped("Bajas causadas %d  ·  Bajas propias %d" % [m.kills, m.deaths], mute))
@@ -129,7 +130,7 @@ func _show_card(m: Dictionary) -> void:
 	var tiles := HBoxContainer.new()
 	tiles.add_theme_constant_override(&"separation", 28)
 	tiles.add_child(_tile("V/D", _ratio(t.win_ratio, t.counted), _ratio_colour(t.win_ratio, t.counted)))
-	tiles.add_child(_tile("K/D", _ratio(t.kill_ratio, t.with_casualties), _ratio_colour(t.kill_ratio, t.with_casualties)))
+	tiles.add_child(_tile("K/D", _ratio(t.kill_ratio, t.kills + t.deaths), _ratio_colour(t.kill_ratio, t.kills + t.deaths)))
 	tiles.add_child(_tile("VICTORIAS", _percent(t.win_percent, t.counted), _CREDIT.INK))
 	col.add_child(tiles)
 	if t.streak != 0:
@@ -253,7 +254,7 @@ func _tiles(t: Dictionary) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	for tile in [
 		_tile("RATIO V/D", _ratio(t.win_ratio, t.counted), _ratio_colour(t.win_ratio, t.counted), 34),
-		_tile("RATIO K/D", _ratio(t.kill_ratio, t.with_casualties), _ratio_colour(t.kill_ratio, t.with_casualties), 34),
+		_tile("RATIO K/D", _ratio(t.kill_ratio, t.kills + t.deaths), _ratio_colour(t.kill_ratio, t.kills + t.deaths), 34),
 		_tile("VICTORIAS  %d" % t.won, _percent(t.win_percent, t.counted), _CREDIT.INK, 34),
 		_tile("DERROTAS  %d" % t.defeats, _percent(100 - t.win_percent, t.counted), _CREDIT.INK, 34),
 		_tile(_streak_caption(t.streak), _streak(t.streak), _streak_colour(t.streak), 34),
@@ -287,7 +288,7 @@ func _breakdown(title: String, rows: Array) -> GridContainer:
 		grid.add_child(_label(_name_of(r.value), _CREDIT.INK, 14))
 		grid.add_child(_label("%d-%d" % [r.won, r.defeats], mute, 14))
 		grid.add_child(_label(_ratio(r.win_ratio, r.counted), _ratio_colour(r.win_ratio, r.counted), 14))
-		grid.add_child(_label(_ratio(r.kill_ratio, r.with_casualties), _ratio_colour(r.kill_ratio, r.with_casualties), 14))
+		grid.add_child(_label(_ratio(r.kill_ratio, r.kills + r.deaths), _ratio_colour(r.kill_ratio, r.kills + r.deaths), 14))
 	return grid
 
 

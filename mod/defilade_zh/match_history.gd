@@ -254,7 +254,7 @@ func played(online: bool) -> Array:
 ## Estadísticas de una lista de partidas. Las cortadas y los empates solo se enumeran: no cuentan en ratios, rachas, bajas ni tiempos.
 static func stats(list: Array) -> Dictionary:
 	var t := {WON: 0, LOST: 0, SURRENDERED: 0, LEFT: 0, CUT: 0, DRAWN: 0}
-	t.merge({"kills": 0, "deaths": 0, "with_casualties": 0, "seconds": 0, "streak": 0, "best_streak": 0})
+	t.merge({"kills": 0, "deaths": 0, "seconds": 0, "streak": 0, "best_streak": 0})
 	for m: Dictionary in list:
 		if not t.has(m.result):
 			continue
@@ -266,7 +266,6 @@ static func stats(list: Array) -> Dictionary:
 		t.streak = t.streak + step if signi(t.streak) == step else step
 		t.best_streak = maxi(t.best_streak, t.streak)
 		if m.kills != NO_DATA:
-			t.with_casualties += 1
 			t.kills += int(m.kills)
 			t.deaths += int(m.deaths)
 	t.defeats = DEFEATS.reduce(func(sum: int, result: String) -> int: return sum + t[result], 0)
