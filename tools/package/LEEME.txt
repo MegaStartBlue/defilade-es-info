@@ -20,6 +20,15 @@ Verás para qué sirve, cómo usarlo, qué evitar y sus datos. Pulsa F2 otra vez
 Sin nada señalado, el panel muestra una chuleta de qué gana a qué.
 En el menú de construcción, el panel sale a la izquierda solo con lo que no dice la ayuda del juego.
 
+MENÚ DEL MOD: pulsa Insert, o usa el enlace al pie del menú principal.
+Ahí activas o desactivas la traducción, la ficha F2, el historial y la cámara, y cambias las teclas.
+
+CÁMARA LIBRE: pulsa Fin en la partida para activarla o volver a la normal.
+Q y E giran sin saltos, Mayús con el botón central del ratón gira e inclina, y F5 vuelve a la vista original.
+
+HISTORIAL: al volver al menú principal verás una tarjeta de tu última partida.
+El enlace "Historial de partidas" abre tus victorias, derrotas, ratios y rachas. Se guarda solo en tu PC.
+
 
 ACTUALIZAR
 ----------
