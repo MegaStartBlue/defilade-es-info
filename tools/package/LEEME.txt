@@ -30,9 +30,10 @@ En el menú del mod eliges la velocidad y el sentido del giro.
 
 ZOOM: la rueda acerca y aleja el punto que señala el ratón. Se puede quitar en el menú del mod.
 
-MUNICIÓN: la lista de arriba a la izquierda muestra una barra con la que le queda a cada unidad.
-Naranja si queda la mitad o menos, roja si casi no queda. En el menú del mod puedes ponerla también en el mapa.
-Los helicópteros y las unidades sin munición propia no llevan barra.
+MUNICIÓN: una línea dentro del icono de cada unidad, en la lista de arriba a la izquierda y en el mapa.
+Naranja si queda la mitad o menos, roja si casi no queda. En el menú del mod eliges, por separado para la lista y el mapa: siempre, solo si queda poca o nunca.
+Si la unidad lleva además misiles, la línea va en dos mitades: arma principal y misiles.
+Las unidades sin munición propia no la llevan.
 
 HISTORIAL: al volver al menú principal verás una tarjeta de tu última partida.
 El enlace "Historial de partidas" abre tus victorias, derrotas, ratios y rachas. Se guarda solo en tu PC.

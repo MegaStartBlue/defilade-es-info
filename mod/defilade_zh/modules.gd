@@ -4,6 +4,7 @@ extends Node
 const TRANSLATION := "traduccion"
 const CAMERA := "camara"
 const AMMO := "municion"
+const AMMO_CHOICES := {"siempre": "SIEMPRE", "poca": "SI QUEDA POCA", "nunca": "NUNCA"}
 const LIST := [
 	{"id": TRANSLATION, "name": "Traducción al español", "say": "El cambio se aplica al reiniciar el juego.", "script": ""},
 	{"id": "ficha", "name": "Ficha de la unidad", "say": "Panel con los datos de la unidad que señalas.", "script": "ficha.gd"},
@@ -13,8 +14,9 @@ const LIST := [
 		{"key": "velocidad_giro", "name": "Cámara libre: velocidad de giro", "usual": 120, "choices": {60: "LENTA", 120: "NORMAL", 180: "RÁPIDA", 240: "MUY RÁPIDA"}},
 		{"key": "giro_invertido", "name": "Cámara libre: invertir el giro", "usual": false},
 	]},
-	{"id": AMMO, "name": "Munición de tus unidades", "say": "Barra en la lista de unidades: naranja si queda poca, roja si casi no queda.", "script": "unit_ammo.gd", "settings": [
-		{"key": "en_el_mapa", "name": "También en el mapa", "usual": "nunca", "choices": {"siempre": "SIEMPRE", "poca": "SI QUEDA POCA", "nunca": "NUNCA"}},
+	{"id": AMMO, "name": "Munición de tus unidades", "say": "Línea dentro de su icono: naranja si queda poca, roja si casi no queda.", "script": "unit_ammo.gd", "settings": [
+		{"key": "en_la_lista", "name": "En la lista, arriba a la izquierda", "usual": "siempre", "choices": AMMO_CHOICES},
+		{"key": "en_el_mapa", "name": "Sobre el mapa, en cada unidad", "usual": "siempre", "choices": AMMO_CHOICES},
 	]},
 ]
 const _SETTINGS := preload("mod_settings.gd")

@@ -15,12 +15,38 @@ class Squad extends Node:
 
 class Store extends RefCounted:
 	var left := 1.0
+	var tows := 0
+	var tows_max := 0
 	func main_frac() -> float:
 		return left
 
 
 class Hull extends Node:
 	var hull_ammo: Variant = null
+
+
+class Flight extends Node:
+	var rockets := 19
+	var rockets_max := 38
+	var hellfires := 8
+	var hellfires_max := 8
+
+
+class Launcher extends Node:
+	var rounds := 6
+	func full_rounds() -> int:
+		return 24
+
+
+class Guns extends Node:
+	var rounds := 320
+	var max_rounds := 640
+	var _rails := []  # the game's gun has the missile launcher's list, empty
+
+
+class Missiles extends Node:
+	var rounds := 0
+	var _rails := [1, 2, 3]
 
 
 class Plate extends Node2D:
@@ -54,16 +80,30 @@ func _whose_and_how_much() -> void:
 	tank.hull_ammo = Store.new()
 	tank.hull_ammo.left = 0.25
 	var digger := Hull.new()
-	_equal("squad", Ammo.share_of({"mine": true, "sq": squad, "hull": null}), 0.4)
-	_equal("vehicle", Ammo.share_of({"mine": true, "sq": null, "hull": tank}), 0.25)
-	_equal("carries none", Ammo.share_of({"mine": true, "sq": null, "hull": digger}), Ammo.NO_AMMO)
-	_equal("not the player's", Ammo.share_of({"mine": false, "sq": squad}), Ammo.NO_AMMO)
-	_equal("a group shows its worst", Ammo.lowest([{"mine": true, "sq": squad}, {"mine": true, "hull": tank}, {"mine": true, "hull": digger}]), 0.25)
+	_equal("squad", _loads({"mine": true, "sq": squad, "hull": null}), [0.4])
+	_equal("vehicle", _loads({"mine": true, "sq": null, "hull": tank}), [0.25])
+	_equal("carries none", _loads({"mine": true, "sq": null, "hull": digger}), [])
+	_equal("not the player's", _loads({"mine": false, "sq": squad}), [])
+	_equal("a group shows its worst", Ammo.neediest([{"mine": true, "sq": squad}, {"mine": true, "hull": tank}, {"mine": true, "hull": digger}]), [0.25])
+	var unarmed := Flight.new()
+	unarmed.rockets_max = 0
+	unarmed.hellfires_max = 0
+	for case: Array in [["helicopter, rockets and missiles", Flight.new(), [0.5, 1.0]], ["transport helicopter", unarmed, []], ["launcher", Launcher.new(), [0.25]], ["guns", Guns.new(), [0.5]], ["missiles all fired", Missiles.new(), [0.0]], ["crew only", Node.new(), []]]:
+		var carrier := Hull.new()
+		carrier.add_child(case[1])
+		_equal(case[0], _loads({"mine": true, "sq": null, "hull": carrier}), case[2])
+		carrier.free()
 	var gone := {"mine": true, "sq": squad, "hull": null}
 	squad.free()
-	_equal("squad just lost", Ammo.share_of(gone), Ammo.NO_AMMO)
+	_equal("squad just lost", _loads(gone), [])
+	tank.hull_ammo.tows_max = 4
+	_equal("vehicle out of missiles", _loads({"mine": true, "sq": null, "hull": tank}), [0.25, 0.0])
 	tank.free()
 	digger.free()
+
+
+func _loads(entry: Dictionary) -> Array:
+	return Ammo.loads_of(entry)
 
 
 func _where_it_shows() -> void:
@@ -89,13 +129,23 @@ func _where_it_shows() -> void:
 	marks._nodes = {1: marks.get_child(0)}
 	var ammo := Ammo.new()
 	root.add_child(ammo)
-	for case: Array in [["usual", null, 0.1, [true, false]], ["always", "siempre", 1.0, [true, true]], ["low only, full", "poca", 1.0, [true, false]], ["low only, low", "poca", 0.3, [true, true]], ["never", "nunca", 0.1, [true, false]]]:
-		if case[1] != null:
+	# what is chosen for the list and for the map, the ammunition left, and where it shows
+	for case: Array in [
+		["", "", 1.0, [true, true]],
+		["siempre", "nunca", 1.0, [true, false]],
+		["nunca", "siempre", 1.0, [false, true]],
+		["poca", "poca", 1.0, [false, false]],
+		["poca", "poca", 0.3, [true, true]],
+		["nunca", "nunca", 0.1, [false, false]],
+		["siempre", "siempre", 0.0, [true, true]],
+	]:
+		if case[0] != "":
+			Settings.put("municion", "en_la_lista", case[0])
 			Settings.put("municion", "en_el_mapa", case[1])
 		squad.left = case[2]
 		ammo._process(1.0)
 		await process_frame
-		_equal(case[0], _bars(roster, marks), case[3])
+		_equal("list %s, map %s, %s left" % case.slice(0, 3), _bars(roster, marks), case[3])
 	ammo.queue_free()
 	await process_frame
 	await process_frame

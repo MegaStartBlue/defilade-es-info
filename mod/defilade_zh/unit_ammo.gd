@@ -1,42 +1,56 @@
 extends Node
-## A thin bar with the ammunition left under each of the player's own units: in the list at the top left and, if chosen, on the map.
+## A line with the ammunition left inside the icon of each of the player's own units: in the list at the top left and on the map.
 ## The amount is the game's own figure, the one its unit card shows. Nothing of the enemy or of an ally is read.
 
 const _MODULES := preload("modules.gd")
 const LIST := ^"Main/Command/UnitRoster"
 const MARKS := ^"Main/Command/UnitMarks"
 const REFRESH := 0.25
-const NO_AMMO := -1.0  # a unit that carries none, such as a digger
+const NONE: Array[float] = []
 const HALF := 0.5
 const LITTLE := 0.2
 const PLATE := Vector2(44, 30)  # the game's unit plate
 const BAR := &"DefiladeEsAmmo"
-const IN_LIST := Vector2(0, 32)  # from the plate's corner
-const ON_MAP := Vector2(-22, 2)  # from the middle of the plate's lower edge
+const IN_LIST := Vector2.ZERO  # its corner is the plate's
+const IN_LIST_THICKNESS := 2.25
+const ON_MAP := Vector2(-22, -30)  # from the middle of the plate's lower edge
+const ON_MAP_THICKNESS := 2.0  # less than this is a single pixel when the view is far
 
 var _wait := 0.0
 
 
+## A line inside the plate, right under the game's strength line and as long as it. It empties like that one.
+## A unit with missiles besides its main weapon has the line in two halves: the weapon, then the missiles.
 class Bar extends Node2D:
-	const HEIGHT := 3.0
 	const INSET := 5.0
-	const BACK := Color(0, 0, 0, 0.65)
+	const TOP := 26.75
+	const DIGIT := 5.5  # the head count of a squad stands to the left of both lines
+	const GAP := 2.0
+	const REST := 0.3  # the part that has been spent
+	const TIP := 3.0  # always left, so an empty line is seen as empty and not as missing
 	const PLENTY := Color(0.90, 0.80, 0.52)
 	const LOW := Color(0.96, 0.58, 0.20)
 	const EMPTY := Color(0.92, 0.28, 0.22)
-	var share := NO_AMMO:
+	var thickness := 1.0
+	var loads: Array[float] = []:
 		set(value):
-			if value != share:
-				share = value
+			if value != loads:
+				loads = value
+				queue_redraw()
+	var digits := 0:
+		set(value):
+			if value != digits:
+				digits = value
 				queue_redraw()
 
 	func _draw() -> void:
-		var room := Rect2(INSET, 0, PLATE.x - INSET * 2.0, HEIGHT)
-		draw_rect(room.grow(1.0), BACK)
-		if share <= 0.0:
-			draw_rect(room, EMPTY, false, 1.0)
-		else:
-			draw_rect(Rect2(room.position, Vector2(maxf(room.size.x * share, 1.0), HEIGHT)), EMPTY if share <= LITTLE else LOW if share <= HALF else PLENTY)
+		var from := INSET + (digits * DIGIT + INSET if digits > 0 else 0.0)
+		var length := (PLATE.x - INSET - from - GAP * (loads.size() - 1)) / loads.size()
+		for i in loads.size():
+			var room := Rect2(from + i * (length + GAP), TOP, length, thickness)
+			var tint := EMPTY if loads[i] <= LITTLE else LOW if loads[i] <= HALF else PLENTY
+			draw_rect(room, Color(tint, REST))
+			draw_rect(Rect2(room.position, Vector2(maxf(length * loads[i], TIP), thickness)), tint)
 
 
 func _ready() -> void:
@@ -49,47 +63,73 @@ func _process(delta: float) -> void:
 	if _wait > 0.0:
 		return
 	_wait = REFRESH
-	var on_map: String = _MODULES.setting(_MODULES.AMMO, "en_el_mapa")
-	for plate: Node in _plates_in_list():
-		_put(plate, lowest(_entries(plate)), IN_LIST)
-	for plate: Node in _plates_on_map():
-		var share := lowest(_entries(plate))
-		_put(plate, share if on_map == "siempre" or (on_map == "poca" and share <= HALF) else NO_AMMO, ON_MAP)
+	_show(_plates_in_list(), "en_la_lista", IN_LIST, IN_LIST_THICKNESS)
+	_show(_plates_on_map(), "en_el_mapa", ON_MAP, ON_MAP_THICKNESS)
+
+
+func _show(plates: Array, setting: String, place: Vector2, thickness: float) -> void:
+	var when: String = _MODULES.setting(_MODULES.AMMO, setting)
+	for plate: Node in plates:
+		var loads := neediest(_entries(plate))
+		var shown: bool = when == "siempre" or (when == "poca" and not loads.is_empty() and loads.min() <= HALF)
+		_put(plate, loads if shown else NONE, place, thickness)
 
 
 ## Switching the module off takes every bar away.
 func _exit_tree() -> void:
 	for plate: Node in _plates_in_list() + _plates_on_map():
-		_put(plate, NO_AMMO, Vector2.ZERO)
+		_put(plate, NONE, Vector2.ZERO, 0.0)
 
 
-## 0 to 1, or NO_AMMO for a unit that is not the player's, carries none or whose figure cannot be read.
-static func share_of(entry: Dictionary) -> float:
+## What is left of each kind of ammunition, from 0 to 1: the main weapon first, then the missiles.
+## Empty for a unit that is not the player's, carries none or whose figures cannot be read.
+static func loads_of(entry: Dictionary) -> Array[float]:
+	var loads: Array[float] = []
 	if not entry.get("mine", false):
-		return NO_AMMO
+		return loads
 	var squad: Variant = entry.get("sq")
-	if is_instance_valid(squad) and squad.has_method("ammo_state"):
-		return _share(squad.ammo_state())
 	var hull: Variant = entry.get("hull")
-	if is_instance_valid(hull):
+	if is_instance_valid(squad) and squad.has_method("ammo_state"):
+		_add(loads, squad.ammo_state(), 1.0)
+	elif is_instance_valid(hull):
 		var store: Variant = hull.get("hull_ammo")
 		if is_instance_valid(store) and store.has_method("main_frac"):
-			return _share(store.main_frac())
-	return NO_AMMO
+			_add(loads, store.main_frac(), 1.0)
+			_add(loads, store.get("tows"), store.get("tows_max"))
+		else:
+			_add_weapons(loads, hull)
+	return loads
 
 
-static func _share(amount: Variant) -> float:
-	return clampf(amount, 0.0, 1.0) if amount is float or amount is int else NO_AMMO
+## Helicopters, launchers, artillery and air defence keep the count in the weapon they carry.
+static func _add_weapons(loads: Array[float], hull: Node) -> void:
+	for weapon: Node in hull.get_children():
+		_add(loads, weapon.get("rockets"), weapon.get("rockets_max"))
+		_add(loads, weapon.get("hellfires"), weapon.get("hellfires_max"))
+		_add(loads, weapon.get("rounds"), _full_load(weapon))
+
+
+static func _add(loads: Array[float], left: Variant, full: Variant) -> void:
+	if (left is int or left is float) and (full is int or full is float) and full > 0:
+		loads.append(clampf(float(left) / full, 0.0, 1.0))
+
+
+static func _full_load(weapon: Node) -> Variant:
+	if weapon.has_method("full_rounds"):
+		return weapon.call("full_rounds")
+	var most: Variant = weapon.get("max_rounds")
+	var rails: Variant = weapon.get("_rails")
+	return rails.size() if most == null and rails is Array else most
 
 
 ## A plate that stands for several units shows the one that needs ammunition most.
-static func lowest(entries: Array) -> float:
-	var least := NO_AMMO
+static func neediest(entries: Array) -> Array[float]:
+	var most: Array[float] = []
 	for entry: Variant in entries:
-		var share := share_of(entry) if entry is Dictionary else NO_AMMO
-		if share != NO_AMMO and (least == NO_AMMO or share < least):
-			least = share
-	return least
+		var loads := loads_of(entry) if entry is Dictionary else NONE
+		if not loads.is_empty() and (most.is_empty() or loads.min() < most.min()):
+			most = loads
+	return most
 
 
 func _entries(plate: Node) -> Array:
@@ -112,9 +152,13 @@ func _plates_on_map() -> Array:
 	return nodes.values().filter(is_instance_valid) if nodes is Dictionary else []
 
 
-func _put(plate: Node, share: float, place: Vector2) -> void:
+static func _digits(entry: Dictionary) -> int:
+	return str(entry.get("count", 0)).length() if entry.get("sq") != null else 0
+
+
+func _put(plate: Node, loads: Array[float], place: Vector2, thickness: float) -> void:
 	var bar := plate.get_node_or_null(NodePath(BAR)) as Bar
-	if share == NO_AMMO:
+	if loads.is_empty():
 		if bar != null:
 			bar.queue_free()
 		return
@@ -122,5 +166,7 @@ func _put(plate: Node, share: float, place: Vector2) -> void:
 		bar = Bar.new()
 		bar.name = BAR
 		bar.position = place
+		bar.thickness = thickness
 		plate.add_child(bar)
-	bar.share = share
+	bar.loads = loads
+	bar.digits = _digits(plate.get("e"))
