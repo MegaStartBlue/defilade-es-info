@@ -79,6 +79,11 @@ class Plate extends Node2D:
 	var units := []
 
 
+class Merged extends RefCounted:
+	var e := {"id": 1}
+	var crowd := []
+
+
 class Marks extends CanvasLayer:
 	var _nodes := {}
 
@@ -105,7 +110,12 @@ func _whose_and_how_much() -> void:
 	tank.hull_ammo = Store.new()
 	tank.hull_ammo.left = 0.25
 	var digger := Hull.new()
-	_equal("the line starts where the strength line of the game does", [0, 1, 2].map(Ammo.Bar.start), [5.0, 15.5, 22.0])
+	var beside := Plate.new()
+	beside.e = {"id": 2}
+	var merged := Merged.new()
+	merged.crowd = [beside]
+	_equal("an icon merged on the map counts all its units", Ammo._entries(merged), [{"id": 1}, {"id": 2}])
+	beside.free()
 	_equal("a full short part does not stick out", Ammo.Bar.filled(1.8, 1.0), 1.8)
 	_equal("the last rounds in a long part", Ammo.Bar.filled(23.5, 0.01), 2.0)
 	_equal("the last rounds in a short part", Ammo.Bar.filled(1.8, 0.01), 1.8 / 3.0)

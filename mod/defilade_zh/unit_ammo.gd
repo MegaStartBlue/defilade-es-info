@@ -21,13 +21,11 @@ const ON_MAP_THICKNESS := 2.0  # less than this is a single pixel when the view 
 var _wait := 0.0
 
 
-## A line inside the plate, right under the game's strength line and as long as it. It empties like that one.
+## A line along the foot of the plate, under the strength line and the figures of the game, equally long in every icon.
 ## A unit with several kinds of ammunition has the line in as many parts, the main weapon first.
 class Bar extends Node2D:
 	const INSET := 5.0
-	const TOP := 26.75
-	const DIGIT := 6.5  # the head count of a squad stands to the left of both lines
-	const AFTER_COUNT := 4.0
+	const TOP := 27.5  # the figures end just above
 	const GAP := 2.0
 	const REST := Color(1.0, 1.0, 1.0, 0.2)  # the part that has been spent, as in the strength line
 	const ALL_SPENT := Color(0.92, 0.28, 0.22, 0.3)  # nothing left: a dark hollow, never to be taken for a full line
@@ -41,25 +39,15 @@ class Bar extends Node2D:
 			if value != loads:
 				loads = value
 				queue_redraw()
-	var digits := 0:
-		set(value):
-			if value != digits:
-				digits = value
-				queue_redraw()
-
-	## Where the strength line of the game starts.
-	static func start(count_digits: int) -> float:
-		return INSET + (count_digits * DIGIT + AFTER_COUNT if count_digits > 0 else 0.0)
 
 	## The last rounds are still seen, but never as more than a third of the part.
 	static func filled(length: float, left: float) -> float:
 		return maxf(length * left, minf(TIP, length / 3.0))
 
 	func _draw() -> void:
-		var from := start(digits)
-		var length := (PLATE.x - INSET - from - GAP * (loads.size() - 1)) / loads.size()
+		var length := (PLATE.x - 2.0 * INSET - GAP * (loads.size() - 1)) / loads.size()
 		for i in loads.size():
-			var room := Rect2(from + i * (length + GAP), TOP, length, thickness)
+			var room := Rect2(INSET + i * (length + GAP), TOP, length, thickness)
 			var tint := EMPTY if loads[i] <= LITTLE else LOW if loads[i] <= HALF else PLENTY
 			draw_rect(room, REST if loads[i] > 0.0 else ALL_SPENT)
 			if loads[i] > 0.0:
@@ -172,11 +160,11 @@ static func neediest(entries: Array) -> Array[float]:
 	return most
 
 
-func _entries(plate: Node) -> Array:
+static func _entries(plate: Object) -> Array:
 	var found := [plate.get("e")]
 	for group: String in ["units", "crowd"]:
 		if plate.get(group) is Array:
-			found.append_array(plate.get(group))
+			found.append_array(plate.get(group).map(func(other: Variant) -> Variant: return other.get("e") if is_instance_valid(other) else other))  # on the map they are plates
 	return found
 
 
@@ -192,10 +180,6 @@ func _plates_on_map() -> Array:
 	return nodes.values().filter(is_instance_valid) if nodes is Dictionary else []
 
 
-static func _digits(entry: Dictionary) -> int:
-	return str(entry.get("count", 0)).length() if entry.get("sq") != null else 0
-
-
 func _put(plate: Node, loads: Array[float], place: Vector2, thickness: float) -> void:
 	var bar := plate.get_node_or_null(NodePath(BAR)) as Bar
 	if loads.is_empty():
@@ -209,4 +193,3 @@ func _put(plate: Node, loads: Array[float], place: Vector2, thickness: float) ->
 		bar.thickness = thickness
 		plate.add_child(bar)
 	bar.loads = loads
-	bar.digits = _digits(plate.get("e"))
