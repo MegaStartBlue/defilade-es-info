@@ -49,7 +49,8 @@ Con F2 activado, se recorren estas pantallas y se manda una captura de cada una:
 
 Al cerrar el juego se revisan dos registros:
 
-- `%APPDATA%\Godot\app_userdata\Defilade\logs\godot.log`: no debe haber `SCRIPT ERROR`.
+- `%APPDATA%\Godot\app_userdata\Defilade\logs\godot.log`: no debe haber `SCRIPT ERROR`. Solo aparecen los fallos al cargar: la versión de Steam del juego calla los errores de un script en marcha, así que un registro limpio no prueba que todo funcione.
+- `%APPDATA%\Godot\app_userdata\Defilade\defilade_zh\registro.txt`: resumen de cada batalla, con las líneas `RARO` y `FALLO`. Solo lo escribe la copia instalada desde el proyecto; `node tools/patch-status.js` enseña el final.
 - `%APPDATA%\Godot\app_userdata\Defilade\defilade_zh\ficha_registro.txt`: una línea por cada tarjeta que mostró el panel, con su modo (corto, completo u oculto) y su posición. Sirve para revisar la colocación sin capturas.
 
 ## 4. Publicación
@@ -66,6 +67,7 @@ Se comprueban en una batalla real, porque las pruebas automáticas usan una cám
 - F5 después de desactivar y activar el módulo en plena partida.
 - Rueda con el ratón en una esquina, también en pausa: el punto señalado no se mueve. Al seguir una unidad, sigue centrada.
 - Barras de munición: solo en unidades propias, y ninguna al desactivar el módulo.
+- Informar de un fallo: el informe se lee entero, Volver y Escape funcionan, y no contiene rutas ni el nombre de usuario.
 - Escribir una nota (L): ninguna tecla del mod responde.
 - Menú del mod abierto: ninguna tecla llega a la batalla y Escape solo cierra el menú.
 - Arrancar con la traducción desactivada: el juego sale en inglés y el resto del mod funciona.

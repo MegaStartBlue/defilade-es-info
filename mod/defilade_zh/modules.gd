@@ -21,9 +21,12 @@ const LIST := [
 ]
 const _SETTINGS := preload("mod_settings.gd")
 const _SECTION := "modulos"
+const _PROBLEMS := preload("problem_log.gd")
+const _REPORT := preload("problem_report.gd")
 
 var _base_dir: String
 var _running := {}
+var _problems := _PROBLEMS.new()
 
 
 func _init(base_dir: String) -> void:
@@ -32,12 +35,33 @@ func _init(base_dir: String) -> void:
 
 
 func _ready() -> void:
+	OS.add_logger(_problems)
 	for module: Dictionary in LIST:
 		if is_on(module.id):
 			_start(module)
 	var menu := _load("mod_menu.gd")
 	if menu != null:
 		add_child(menu.new(self))
+	if _is_maintainer():
+		var record := _load("session_log.gd")
+		if record != null:
+			add_child(record.new("Defilade %s | mod %s" % [_game_version(), _mod_version()], _problems))
+
+
+func _exit_tree() -> void:
+	OS.remove_logger(_problems)
+
+
+func has_problems() -> bool:
+	return not _problems.found().is_empty()
+
+
+func report() -> String:
+	var active: Array[String] = []
+	for module: Dictionary in LIST:
+		if is_on(module.id):
+			active.append(module.name)
+	return _REPORT.text(_game_version(), _mod_version(), active, _problems.found())
 
 
 static func is_on(id: String) -> bool:
@@ -79,6 +103,26 @@ func _start(module: Dictionary) -> void:
 		node.call(&"setup", _base_dir)
 	_running[module.id] = node
 	add_child(node)
+
+
+func _mod_version() -> String:
+	return FileAccess.get_file_as_string(_base_dir.path_join("VERSION")).strip_edges()
+
+
+static func _game_version() -> String:
+	for known: Dictionary in ProjectSettings.get_global_class_list():
+		if known["class"] == &"BuildStamp":
+			var stamp: Variant = load(known["path"])
+			if stamp is GDScript:
+				return str(stamp.get_script_constant_map().get("VERSION", "versión desconocida"))
+	return "versión desconocida"
+
+
+## The copy installed from the project keeps logs that the shared one does not.
+func _is_maintainer() -> bool:
+	var config := ConfigFile.new()
+	config.load(_base_dir.path_join("config.cfg"))
+	return config.get_value("defilade_zh", "log_missing", false) == true
 
 
 func _load(file: String) -> GDScript:

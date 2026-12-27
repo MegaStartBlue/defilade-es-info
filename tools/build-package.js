@@ -20,6 +20,9 @@ const settings = fs.readFileSync(config, 'utf8');
 if (!settings.includes('log_missing = true')) throw new Error('log_missing not found in config.cfg');
 fs.writeFileSync(config, settings.replace('log_missing = true', 'log_missing = false'));
 
+// So is the record of each battle.
+fs.rmSync(path.join(OUT, 'defilade_zh/session_log.gd'));
+
 // Windows line endings on every text we write: cmd.exe misreads a UTF-8 batch file without them.
 const read = file => fs.readFileSync(path.join(__dirname, 'package', file), 'utf8').replaceAll('{{VERSION}}', VERSION);
 const write = (file, text) => fs.writeFileSync(path.join(OUT, file), text.replace(/\r?\n/g, '\r\n'));

@@ -4,10 +4,12 @@ extends CanvasLayer
 const _MODULES := preload("modules.gd")
 const _KEYS := preload("mod_keys.gd")
 const _STYLE := preload("mod_style.gd")
+const _REPORT := preload("problem_report.gd")
 const _CREDIT := preload("credit.gd")
 const _WARN := Color(0.93, 0.6, 0.42)
 const _GOOD := Color(0.55, 0.82, 0.55)
 const _COLUMN := 500.0
+const _REPORT_WIDTH := 640.0
 const _KEY_ROWS := [
 	[_KEYS.MENU, "Abrir este menú"], [_KEYS.UNIT_INFO, "Ficha de la unidad"],
 	[_KEYS.CAMERA_MODE, "Cámara libre o normal"], [_KEYS.CAMERA_RESET, "Volver a la cámara original"],
@@ -20,6 +22,7 @@ var _body: VBoxContainer
 var _column: VBoxContainer  # where the next rows go
 var _waiting := ""  # the key being chosen
 var _message := ""
+var _reporting := false
 var _footer: LinkButton
 
 
@@ -81,6 +84,7 @@ func open() -> void:
 	_font = _STYLE.font()
 	_waiting = ""
 	_message = ""
+	_reporting = false
 	_face = ColorRect.new()
 	_face.color = Color(0, 0, 0, 0.6)
 	_face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -110,6 +114,9 @@ func _fill() -> void:
 		_body.remove_child(old)
 		old.queue_free()
 	_column = _body
+	if _reporting:
+		_fill_report()
+		return
 	var head := _row(_STYLE.label("MENÚ DEL MOD", _font, _CREDIT.INK, 22))
 	head.add_child(_STYLE.link("Cerrar", _font, close, _STYLE.MUTE))
 	_body.add_child(_STYLE.rule())
@@ -139,6 +146,43 @@ func _fill() -> void:
 	_row(_STYLE.label(_message, _font, _WARN, 12)).add_child(_STYLE.link("Teclas de fábrica", _font, _usual_keys, _STYLE.MUTE))
 	_body.add_child(_STYLE.rule())
 	_body.add_child(_STYLE.label("Aquí solo está lo que añade el mod. Los ajustes y las teclas del juego siguen en sus Opciones.", _font, _STYLE.MUTE, 12))
+	_column = _body
+	var failed: bool = _modules.has_problems()
+	var note := "El mod ha detectado un fallo en esta sesión." if failed else "¿Algo del mod no funciona bien?"
+	_row(_STYLE.label(note, _font, _WARN if failed else _STYLE.MUTE, 12)).add_child(_button("INFORMAR DE UN FALLO", _show_report.bind(true), _WARN if failed else _CREDIT.LINK))
+
+
+## The player reads the report before deciding what to do with it.
+func _fill_report() -> void:
+	var report: String = _modules.report()
+	_row(_STYLE.label("INFORMAR DE UN FALLO", _font, _CREDIT.INK, 22)).add_child(_STYLE.link("Volver", _font, _show_report.bind(false), _STYLE.MUTE))
+	_body.add_child(_STYLE.rule())
+	_body.add_child(_STYLE.label("Esto es lo que contiene el informe. No se envía nada por sí solo.", _font, _STYLE.MUTE, 12))
+	var words := _STYLE.label(report, _font, _CREDIT.INK, 13)
+	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	words.custom_minimum_size.x = _REPORT_WIDTH
+	_body.add_child(words)
+	_body.add_child(_STYLE.rule())
+	_row(_STYLE.label("Para pegarlo en Discord. Añade qué estabas haciendo.", _font, _STYLE.MUTE, 12)).add_child(_button("COPIAR INFORME", _copy_report.bind(report), _CREDIT.LINK))
+	_row(_STYLE.label("Se abre tu navegador con el aviso escrito. Hace falta una cuenta y es público.", _font, _STYLE.MUTE, 12)).add_child(_button("ABRIR EN GITHUB", _open_issue.bind(report), _CREDIT.LINK))
+	_body.add_child(_STYLE.label(_message, _font, _GOOD, 12))
+
+
+func _show_report(shown: bool) -> void:
+	_reporting = shown
+	_waiting = ""
+	_message = ""
+	_fill()
+
+
+func _copy_report(report: String) -> void:
+	DisplayServer.clipboard_set(report)
+	_message = "Copiado."
+	_fill()
+
+
+func _open_issue(report: String) -> void:
+	OS.shell_open(_REPORT.issue_address(report))
 
 
 func _start_column(columns: HBoxContainer, title: String) -> void:
@@ -185,7 +229,7 @@ func _button(text: String, action: Callable, colour: Color) -> Button:
 	button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	button.text = text
 	button.focus_mode = Control.FOCUS_NONE
-	button.custom_minimum_size.x = 150.0
+	button.custom_minimum_size.x = 150.0 if text.length() < 16 else 200.0
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	button.add_theme_font_override(&"font", _font)
 	button.add_theme_font_size_override(&"font_size", 13)

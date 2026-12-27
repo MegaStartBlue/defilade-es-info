@@ -63,6 +63,15 @@ function reportTexts() {
   console.log(execFileSync(process.execPath, [path.join(__dirname, 'list-untranslated.js'), MISSES], { encoding: 'utf8' }).trim());
 }
 
+// What the maintainer's copy noted in the last battles, next to the matches the game logged: those say which were online.
+function reportBattles() {
+  section('LAST BATTLES');
+  const record = path.join(USER, 'defilade_zh/registro.txt'), matches = path.join(USER, 'defilade_zh/partidas.json');
+  console.log(fs.existsSync(record) ? fs.readFileSync(record, 'utf8').trim().split(/\r?\n/).slice(-40).join('\n') : 'no record yet: it starts with the next battle');
+  if (!fs.existsSync(matches)) return;
+  for (const match of JSON.parse(fs.readFileSync(matches, 'utf8')).matches.slice(-3)) console.log('match', match.date, match.online ? 'ONLINE' : 'against the AI', match.mode, match.result);
+}
+
 function reportRepository() {
   section('REPOSITORY');
   const tag = git('describe', '--tags', '--abbrev=0');
@@ -71,4 +80,4 @@ function reportRepository() {
   console.log(git('status', '--short') || 'working tree clean');
 }
 
-(async () => { reportGame(); await reportOnline(); reportTexts(); reportRepository(); })();
+(async () => { reportGame(); await reportOnline(); reportTexts(); reportBattles(); reportRepository(); })();

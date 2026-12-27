@@ -64,6 +64,8 @@ SI ALGO FALLA
 -------------
 - El menú sale en inglés: instala el mod otra vez. Puede pasar tras una actualización del juego.
 - F2 no reconoce una ficha: avísanos con una captura.
+- Otro fallo del mod: pulsa Insert y elige INFORMAR DE UN FALLO. Puedes copiar el informe o abrir un aviso en GitHub.
+  El informe lleva las versiones, los módulos activos y los fallos detectados. No se envía nada por sí solo.
 
 AVISAR DE UN FALLO DEL JUEGO
 ----------------------------
