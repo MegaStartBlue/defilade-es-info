@@ -11,7 +11,7 @@ Los dos primeros son automáticos; el tercero lo hace una persona en el juego.
 |---|---|
 | `tools/check.js` | Textos con marcadores (`%d`, `%s`) que no coinciden con el original y reglas de traducción mal escritas. |
 | `tools/check-scripts.js` | Errores de sintaxis y de tipos en los scripts `.gd`, analizados con Godot 4.7.1, la misma versión del juego. |
-| `tools/check-features.js` | Fallos del historial, la cámara libre, las teclas y los ajustes (`tests/*_test.gd`). |
+| `tools/check-features.js` | Fallos del historial, la cámara, la munición, las teclas y los ajustes (`tests/*_test.gd`). |
 
 `check-scripts.js` necesita Godot 4.7.1 en `.tools/godot/` (fuera de git).
 Se descarga de https://github.com/godotengine/godot/releases/tag/4.7.1-stable (`Godot_v4.7.1-stable_win64.exe.zip`) y se verifica con su `SHA512-SUMS.txt`.
@@ -64,6 +64,8 @@ Se comprueban en una batalla real, porque las pruebas automáticas usan una cám
 - Mantener Q y E en los dos modos, también en pausa, al seguir una unidad y con la tecla cambiada en los atajos del juego.
 - Mayús con el botón central: gira e inclina sin mover el sitio.
 - F5 después de desactivar y activar el módulo en plena partida.
+- Rueda con el ratón en una esquina, también en pausa: el punto señalado no se mueve. Al seguir una unidad, sigue centrada.
+- Barras de munición: solo en unidades propias, y ninguna al desactivar el módulo.
 - Escribir una nota (L): ninguna tecla del mod responde.
 - Menú del mod abierto: ninguna tecla llega a la batalla y Escape solo cierra el menú.
 - Arrancar con la traducción desactivada: el juego sale en inglés y el resto del mod funciona.

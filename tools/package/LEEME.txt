@@ -21,10 +21,18 @@ Sin nada señalado, el panel muestra una chuleta de qué gana a qué.
 En el menú de construcción, el panel sale a la izquierda solo con lo que no dice la ayuda del juego.
 
 MENÚ DEL MOD: pulsa Insert, o usa el enlace al pie del menú principal.
-Ahí activas o desactivas la traducción, la ficha F2, el historial y la cámara, y cambias las teclas.
+Ahí activas o desactivas la traducción, la ficha F2, el historial, la cámara y la munición, y cambias las teclas.
+Solo tiene los ajustes del mod: los del juego siguen en sus Opciones.
 
 CÁMARA LIBRE: pulsa Fin en la partida para activarla o volver a la normal.
 Q y E giran sin saltos, Mayús con el botón central del ratón gira e inclina, y F5 vuelve a la vista original.
+En el menú del mod eliges la velocidad y el sentido del giro.
+
+ZOOM: la rueda acerca y aleja el punto que señala el ratón. Se puede quitar en el menú del mod.
+
+MUNICIÓN: la lista de arriba a la izquierda muestra una barra con la que le queda a cada unidad.
+Naranja si queda la mitad o menos, roja si casi no queda. En el menú del mod puedes ponerla también en el mapa.
+Los helicópteros y las unidades sin munición propia no llevan barra.
 
 HISTORIAL: al volver al menú principal verás una tarjeta de tu última partida.
 El enlace "Historial de partidas" abre tus victorias, derrotas, ratios y rachas. Se guarda solo en tu PC.

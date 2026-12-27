@@ -9,8 +9,10 @@ Desarrollado por EL LOBO SOFTWARE.
 - **El juego en español**: menús, partidas, unidades y avisos.
 - **Panel de información con F2**: pon el ratón sobre una unidad, un edificio o un ataque y verás para qué sirve, cómo usarlo, qué evitar y sus datos.
 - **Cámara libre**: pulsa Fin para activarla. Q y E giran sin saltos, Mayús con el botón central del ratón gira e inclina, y F5 vuelve a la vista original. Con Fin vuelves a la cámara normal.
+- **Zoom hacia el ratón**: la rueda acerca y aleja el punto que señalas, también con la cámara normal.
+- **Munición de tus unidades**: una barra en la lista de arriba a la izquierda, naranja si queda poca y roja si casi no queda. También puede salir sobre el mapa.
 - **Historial de partidas**: victorias, derrotas, ratios y rachas, con una tarjeta de la última partida en el menú principal.
-- **Menú del mod**: con Insert activas o desactivas cada parte, también la traducción, y cambias las teclas.
+- **Menú del mod**: con Insert activas o desactivas cada parte, también la traducción, y cambias las teclas y los ajustes del mod. Los del juego siguen en sus Opciones.
 - **Nombres que caben en las fichas**, sin textos cortados.
 - **Manual de unidades**: una página que se abre en el navegador, con todo explicado.
 
