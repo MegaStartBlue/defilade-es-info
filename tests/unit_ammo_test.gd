@@ -210,7 +210,8 @@ func _where_it_shows() -> void:
 			Settings.put("municion", "en_la_lista", case[0])
 			Settings.put("municion", "en_el_mapa", case[1])
 		squad.left = case[2]
-		ammo._process(1.0)
+		for turn in 2:  # one for the list and one for the map
+			ammo._process(1.0)
 		await process_frame
 		_equal("list %s, map %s, %s left" % case.slice(0, 3), _bars(roster, marks), case[3])
 	ammo.queue_free()

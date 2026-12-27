@@ -5,7 +5,7 @@ extends Node
 const _MODULES := preload("modules.gd")
 const LIST := ^"Main/Command/UnitRoster"
 const MARKS := ^"Main/Command/UnitMarks"
-const REFRESH := 0.25
+const REFRESH := 0.125  # the list and the map take turns, so that a big army never costs both at once
 const NONE: Array[float] = []
 ## What a soldier may serve: where the game keeps it, what is left and its full load.
 const TEAM_WEAPONS := [["mortar_team", "rounds", "ROUNDS"], ["atgm_team", "missiles", "MISSILES"], ["drone_op", "drones_left", "DRONES"]]
@@ -19,6 +19,7 @@ const ON_MAP := Vector2(-22, -30)  # from the middle of the plate's lower edge
 const ON_MAP_THICKNESS := 2.0  # less than this is a single pixel when the view is far
 
 var _wait := 0.0
+var _map_next := false
 
 
 ## A line along the foot of the plate, under the strength line and the figures of the game, equally long in every icon.
@@ -64,14 +65,17 @@ func _process(delta: float) -> void:
 	if _wait > 0.0:
 		return
 	_wait = REFRESH
-	_show(_plates_in_list(), "en_la_lista", IN_LIST, IN_LIST_THICKNESS)
-	_show(_plates_on_map(), "en_el_mapa", ON_MAP, ON_MAP_THICKNESS)
+	if _map_next:
+		_show(_plates_on_map().filter(func(plate: Node) -> bool: return plate.is_visible_in_tree()), "en_el_mapa", ON_MAP, ON_MAP_THICKNESS)
+	else:
+		_show(_plates_in_list(), "en_la_lista", IN_LIST, IN_LIST_THICKNESS)
+	_map_next = not _map_next
 
 
 func _show(plates: Array, setting: String, place: Vector2, thickness: float) -> void:
 	var when: String = _MODULES.setting(_MODULES.AMMO, setting)
 	for plate: Node in plates:
-		var loads := neediest(_entries(plate))
+		var loads := neediest(_entries(plate)) if when != "nunca" else NONE
 		var shown: bool = when == "siempre" or (when == "poca" and not loads.is_empty() and loads.min() <= HALF)
 		_put(plate, loads if shown else NONE, place, thickness)
 
