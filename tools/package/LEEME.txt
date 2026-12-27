@@ -34,6 +34,7 @@ MUNICIÓN: una línea dentro del icono de cada unidad, en la lista de arriba a l
 Se vacía como la de vida: naranja si queda la mitad o menos, roja si casi no queda y hueca si no queda nada. En el menú del mod eliges, por separado para la lista y el mapa: siempre, solo si queda poca o nunca.
 Si la unidad lleva varios tipos (cohetes, misiles, mortero, drones), la línea va en partes: primero el arma principal y al final los misiles.
 En verde, las cajas que lleva para otras unidades: las del camión de munición, el utilitario y los transportes blindados.
+En el menú del mod, PERSONALIZAR cambia los colores (hay avisos para daltónicos) y el grosor, y POR DEFECTO vuelve a los de siempre.
 La ametralladora de los tanques no se cuenta.
 Las unidades sin munición propia no la llevan.
 

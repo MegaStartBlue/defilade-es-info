@@ -23,6 +23,7 @@ var _column: VBoxContainer  # where the next rows go
 var _waiting := ""  # the key being chosen
 var _message := ""
 var _reporting := false
+var _look_of := ""  # the module whose look is being chosen
 var _footer: LinkButton
 
 
@@ -85,6 +86,7 @@ func open() -> void:
 	_waiting = ""
 	_message = ""
 	_reporting = false
+	_look_of = ""
 	_face = ColorRect.new()
 	_face.color = Color(0, 0, 0, 0.6)
 	_face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -117,6 +119,9 @@ func _fill() -> void:
 	if _reporting:
 		_fill_report()
 		return
+	if _look_of != "":
+		_fill_look(_MODULES.module(_look_of))
+		return
 	var head := _row(_STYLE.label("MENÚ DEL MOD", _font, _CREDIT.INK, 22))
 	head.add_child(_STYLE.link("Cerrar", _font, close, _STYLE.MUTE))
 	_body.add_child(_STYLE.rule())
@@ -134,6 +139,8 @@ func _fill() -> void:
 		if on:
 			for option: Dictionary in module.get("settings", []):
 				_setting_row(module.id, option)
+			if module.has("look"):
+				_inset_row(module.look_name).add_child(_button("PERSONALIZAR", _show_look.bind(module.id), _CREDIT.LINK))
 	_start_column(columns, "TECLAS")
 	for key_row: Array in _KEY_ROWS:
 		var id: String = key_row[0]
@@ -150,6 +157,36 @@ func _fill() -> void:
 	var failed: bool = _modules.has_problems()
 	var note := "El mod ha detectado un fallo en esta sesión." if failed else "¿Algo del mod no funciona bien?"
 	_row(_STYLE.label(note, _font, _WARN if failed else _STYLE.MUTE, 12)).add_child(_button("INFORMAR DE UN FALLO", _show_report.bind(true), _WARN if failed else _CREDIT.LINK))
+
+
+## Every choice is seen at once in the sample, drawn by the module itself.
+func _fill_look(module: Dictionary) -> void:
+	_row(_STYLE.label("%s: %s" % [module.name, module.look_name.to_lower()], _font, _CREDIT.INK, 22)).add_child(_STYLE.link("Volver", _font, _show_look.bind(""), _STYLE.MUTE))
+	_body.add_child(_STYLE.rule())
+	var samples := HBoxContainer.new()
+	samples.add_theme_constant_override(&"separation", 18)
+	for sample: Array in _modules.sample(module.id):
+		var words := VBoxContainer.new()
+		words.add_child(sample[0])
+		words.add_child(_STYLE.label(sample[1], _font, _STYLE.MUTE, 12))
+		samples.add_child(words)
+	_body.add_child(samples)
+	for option: Dictionary in module.look:
+		_setting_row(module.id, option)
+	_body.add_child(_STYLE.rule())
+	_row(_STYLE.label("Vuelve a los colores y al grosor de siempre.", _font, _STYLE.MUTE, 12)).add_child(_button("POR DEFECTO", _usual_look.bind(module.id), _CREDIT.LINK))
+
+
+func _show_look(id: String) -> void:
+	_look_of = id
+	_waiting = ""
+	_message = ""
+	_fill()
+
+
+func _usual_look(id: String) -> void:
+	_MODULES.usual_look(id)
+	_fill()
 
 
 ## The player reads the report before deciding what to do with it.
@@ -199,10 +236,14 @@ func _setting_row(id: String, option: Dictionary) -> void:
 	var chosen: Variant = _MODULES.setting(id, option.key)
 	var values := choices.keys()
 	var next: Variant = values[(values.find(chosen) + 1) % values.size()]
+	_inset_row(option.name).add_child(_button(choices[chosen], _set_option.bind(id, option.key, next), _CREDIT.LINK))
+
+
+func _inset_row(text: String) -> HBoxContainer:
 	var inset := MarginContainer.new()
 	inset.add_theme_constant_override(&"margin_left", 20)
-	inset.add_child(_STYLE.label(option.name, _font, _CREDIT.INK, 14))
-	_row(inset).add_child(_button(choices[chosen], _set_option.bind(id, option.key, next), _CREDIT.LINK))
+	inset.add_child(_STYLE.label(text, _font, _CREDIT.INK, 14))
+	return _row(inset)
 
 
 func _set_option(id: String, key: String, chosen: Variant) -> void:

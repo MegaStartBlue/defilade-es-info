@@ -97,7 +97,7 @@ func _chosen() -> String:
 	for module: Dictionary in _MODULES.LIST:
 		var on := _MODULES.is_on(module.id)
 		words.append("%s=%s" % [module.id, "sí" if on else "no"])
-		for option: Dictionary in module.get("settings", []) if on else []:
+		for option: Dictionary in _MODULES.options_of(module) if on else []:
 			words.append("%s=%s" % [option.key, _MODULES.setting(module.id, option.key)])
 	return ", ".join(words)
 

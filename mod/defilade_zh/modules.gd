@@ -5,6 +5,7 @@ const TRANSLATION := "traduccion"
 const CAMERA := "camara"
 const AMMO := "municion"
 const AMMO_CHOICES := {"siempre": "SIEMPRE", "poca": "SI QUEDA POCA", "nunca": "NUNCA"}
+## "settings" go under the module in the menu; "look", in a page of its own with a sample.
 const LIST := [
 	{"id": TRANSLATION, "name": "Traducción al español", "say": "El cambio se aplica al reiniciar el juego.", "script": ""},
 	{"id": "ficha", "name": "Ficha de la unidad", "say": "Panel con los datos de la unidad que señalas.", "script": "ficha.gd"},
@@ -14,9 +15,14 @@ const LIST := [
 		{"key": "velocidad_giro", "name": "Cámara libre: velocidad de giro", "usual": 120, "choices": {60: "LENTA", 120: "NORMAL", 180: "RÁPIDA", 240: "MUY RÁPIDA"}},
 		{"key": "giro_invertido", "name": "Cámara libre: invertir el giro", "usual": false},
 	]},
-	{"id": AMMO, "name": "Munición de tus unidades", "say": "Línea en su icono: naranja o roja si queda poca. En verde, las cajas para otros.", "script": "unit_ammo.gd", "settings": [
+	{"id": AMMO, "name": "Munición de tus unidades", "say": "Línea en su icono: lo que le queda y, con otro color, las cajas para otros.", "script": "unit_ammo.gd", "settings": [
 		{"key": "en_la_lista", "name": "En la lista, arriba a la izquierda", "usual": "siempre", "choices": AMMO_CHOICES},
 		{"key": "en_el_mapa", "name": "Sobre el mapa, en cada unidad", "usual": "siempre", "choices": AMMO_CHOICES},
+	], "look_name": "Colores y grosor", "look": [
+		{"key": "color_municion", "name": "Su munición", "usual": "arena", "choices": {"arena": "ARENA", "blanco": "BLANCO", "amarillo": "AMARILLO"}},
+		{"key": "color_avisos", "name": "Avisos de poca munición", "usual": "naranja_rojo", "choices": {"naranja_rojo": "NARANJA Y ROJO", "daltonicos": "DALTÓNICOS"}},
+		{"key": "color_cajas", "name": "Cajas para otros", "usual": "verde", "choices": {"verde": "VERDE", "celeste": "CELESTE", "rosa": "ROSA"}},
+		{"key": "grosor", "name": "Grosor de la línea", "usual": "normal", "choices": {"fina": "FINA", "normal": "NORMAL", "gruesa": "GRUESA"}},
 	]},
 ]
 const _SETTINGS := preload("mod_settings.gd")
@@ -70,13 +76,34 @@ static func is_on(id: String) -> bool:
 
 ## What the player chose for one of a module's own settings; the usual value when there is none or it makes no sense.
 static func setting(id: String, key: String) -> Variant:
-	for module: Dictionary in LIST:
-		if module.id == id:
-			for option: Dictionary in module.settings:
-				if option.key == key:
-					var chosen: Variant = _SETTINGS.value(id, key, option.usual)
-					return chosen if not option.has("choices") or option.choices.has(chosen) else option.usual
+	for option: Dictionary in options_of(module(id)):
+		if option.key == key:
+			var chosen: Variant = _SETTINGS.value(id, key, option.usual)
+			return chosen if not option.has("choices") or option.choices.has(chosen) else option.usual
 	return null
+
+
+static func module(id: String) -> Dictionary:
+	for known: Dictionary in LIST:
+		if known.id == id:
+			return known
+	return {}
+
+
+static func options_of(described: Dictionary) -> Array:
+	return described.get("settings", []) + described.get("look", [])
+
+
+## Only the look: what the player chose in the other settings stays.
+static func usual_look(id: String) -> void:
+	for option: Dictionary in module(id).get("look", []):
+		put_setting(id, option.key, option.usual)
+
+
+## Icons drawn by the module itself with what is chosen now; none when it is not running.
+func sample(id: String) -> Array:
+	var node: Variant = _running.get(id)
+	return node.call(&"sample") if is_instance_valid(node) and node.has_method(&"sample") else []
 
 
 static func put_setting(id: String, key: String, chosen: Variant) -> void:

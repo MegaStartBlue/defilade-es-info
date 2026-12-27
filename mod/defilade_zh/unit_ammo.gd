@@ -12,6 +12,11 @@ const TEAM_WEAPONS := [["mortar_team", "rounds", "ROUNDS"], ["atgm_team", "missi
 const HALF := 0.5
 const LITTLE := 0.2
 const PLATE := Vector2(44, 30)  # the game's unit plate
+## The looks a player can choose from, all measured to be told apart, by colour-blind players too.
+const OWN := {"arena": Color(0.90, 0.80, 0.52), "blanco": Color(0.96, 0.96, 0.96), "amarillo": Color(1.0, 0.90, 0.20)}
+const WARNINGS := {"naranja_rojo": [Color(0.96, 0.58, 0.20), Color(0.92, 0.28, 0.22)], "daltonicos": [Color(0.80, 0.45, 0.05), Color(0.60, 0.25, 0.90)]}
+const CARGO := {"verde": Color(0.36, 0.84, 0.74), "celeste": Color(0.45, 0.88, 1.0), "rosa": Color(1.0, 0.50, 0.72)}
+const EXTRA := {"fina": -0.75, "normal": 0.0, "gruesa": 1.0}  # added to the usual thickness
 const BAR := &"DefiladeEsAmmo"
 const IN_LIST := Vector2.ZERO  # its corner is the plate's
 const IN_LIST_THICKNESS := 2.25
@@ -30,17 +35,18 @@ class Bar extends Node2D:
 	const TOP := 27.5  # the figures end just above
 	const GAP := 2.0
 	const REST := Color(1.0, 1.0, 1.0, 0.2)  # the part that has been spent, as in the strength line
-	const ALL_SPENT := Color(0.92, 0.28, 0.22, 0.3)  # nothing left: a dark hollow, never to be taken for a full line
+	const HOLLOW := 0.3  # nothing left: a dark hollow, never to be taken for a full line
 	const TIP := 2.0
-	const PLENTY := Color(0.90, 0.80, 0.52)
-	const LOW := Color(0.96, 0.58, 0.20)
-	const EMPTY := Color(0.92, 0.28, 0.22)
-	const CARGO := Color(0.36, 0.84, 0.74)
 	var thickness := 1.0
 	var loads: Array[float] = []:
 		set(value):
 			if value != loads:
 				loads = value
+				queue_redraw()
+	var look := {}:
+		set(value):
+			if value != look:
+				look = value
 				queue_redraw()
 	var cargo_parts := 0:  # how many of the last parts are for others
 		set(value):
@@ -52,18 +58,25 @@ class Bar extends Node2D:
 	static func filled(length: float, left: float) -> float:
 		return maxf(length * left, minf(TIP, length / 3.0))
 
-	static func tint_of(left: float, for_others: bool) -> Color:
+	static func tint_of(left: float, for_others: bool, chosen: Dictionary) -> Color:
 		if for_others:
-			return CARGO
-		return EMPTY if left <= LITTLE else LOW if left <= HALF else PLENTY
+			return chosen.cargo
+		return chosen.empty if left <= LITTLE else chosen.low if left <= HALF else chosen.own
+
+	## Where the line starts and how thick it is: it grows upwards, its foot stays where it is.
+	static func space(usual: float, extra: float) -> Vector2:
+		return Vector2(TOP - extra, usual + extra)
 
 	func _draw() -> void:
+		if loads.is_empty() or look.is_empty():
+			return
+		var line := space(thickness, look.extra)
 		var length := (PLATE.x - 2.0 * INSET - GAP * (loads.size() - 1)) / loads.size()
 		for i in loads.size():
-			var room := Rect2(INSET + i * (length + GAP), TOP, length, thickness)
-			draw_rect(room, REST if loads[i] > 0.0 else ALL_SPENT)
+			var room := Rect2(INSET + i * (length + GAP), line.x, length, line.y)
+			draw_rect(room, REST if loads[i] > 0.0 else Color(look.empty, HOLLOW))
 			if loads[i] > 0.0:
-				draw_rect(Rect2(room.position, Vector2(filled(length, loads[i]), thickness)), tint_of(loads[i], i >= loads.size() - cargo_parts))
+				draw_rect(Rect2(room.position, Vector2(filled(length, loads[i]), line.y)), tint_of(loads[i], i >= loads.size() - cargo_parts, look))
 
 
 func _ready() -> void:
@@ -85,11 +98,48 @@ func _process(delta: float) -> void:
 
 func _show(plates: Array, setting: String, place: Vector2, thickness: float) -> void:
 	var when: String = _MODULES.setting(_MODULES.AMMO, setting)
+	var look := chosen_look()
 	for plate: Node in plates:
 		var entry := neediest(_entries(plate)) if when != "nunca" else {}
 		var loads := loads_of(entry)
 		var shown: bool = when == "siempre" or (when == "poca" and not loads.is_empty() and loads.min() <= HALF)
-		_put(plate, loads if shown else NONE, place, thickness, cargo_of(entry).size())
+		_put(plate, loads if shown else NONE, place, thickness, cargo_of(entry).size(), look)
+
+
+static func chosen_look() -> Dictionary:
+	var warnings: Array = WARNINGS[_MODULES.setting(_MODULES.AMMO, "color_avisos")]
+	return {
+		"own": OWN[_MODULES.setting(_MODULES.AMMO, "color_municion")], "low": warnings[0], "empty": warnings[1],
+		"cargo": CARGO[_MODULES.setting(_MODULES.AMMO, "color_cajas")], "extra": EXTRA[_MODULES.setting(_MODULES.AMMO, "grosor")],
+	}
+
+
+## Icons as the player will see them, each with what it stands for, for the page where the look is chosen.
+func sample() -> Array:
+	const LIFE := Color(0.34, 0.65, 0.98)
+	const ZOOM := 2.5
+	var shown := []
+	for example: Array in [["Llena", [1.0], 0], ["Poca", [0.45], 0], ["Casi nada", [0.15], 0], ["Agotada", [0.0], 0], ["Propia y cajas", [0.8, 0.6], 1]]:
+		var icon := Control.new()
+		icon.custom_minimum_size = PLATE * ZOOM
+		var plate := ColorRect.new()
+		plate.color = Color(0.09, 0.09, 0.09)
+		plate.size = PLATE
+		plate.scale = Vector2.ONE * ZOOM
+		icon.add_child(plate)
+		var life := ColorRect.new()
+		life.color = LIFE
+		life.position = Vector2(Bar.INSET, 23.25)
+		life.size = Vector2(PLATE.x - 2.0 * Bar.INSET, 2.0)
+		plate.add_child(life)
+		var bar := Bar.new()
+		bar.thickness = IN_LIST_THICKNESS
+		bar.look = chosen_look()
+		bar.cargo_parts = example[2]
+		bar.loads.assign(example[1])
+		plate.add_child(bar)
+		shown.append([icon, example[0]])
+	return shown
 
 
 ## Switching the module off takes every bar away.
@@ -226,7 +276,7 @@ func _plates_on_map() -> Array:
 	return nodes.values().filter(is_instance_valid) if nodes is Dictionary else []
 
 
-func _put(plate: Node, loads: Array[float], place: Vector2, thickness: float, cargo_parts := 0) -> void:
+func _put(plate: Node, loads: Array[float], place: Vector2, thickness: float, cargo_parts := 0, look := {}) -> void:
 	var bar := plate.get_node_or_null(NodePath(BAR)) as Bar
 	if loads.is_empty():
 		if bar != null:
@@ -238,5 +288,6 @@ func _put(plate: Node, loads: Array[float], place: Vector2, thickness: float, ca
 		bar.position = place
 		bar.thickness = thickness
 		plate.add_child(bar)
+	bar.look = look
 	bar.cargo_parts = cargo_parts
 	bar.loads = loads
