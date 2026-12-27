@@ -1,7 +1,8 @@
 Defilade Español + Info · {{VERSION}}
 =========================================
 
-Desarrollado por EL LOBO SOFTWARE: esta edición, el panel F2 y el manual de unidades.
+Desarrollado por EL LOBO SOFTWARE: esta edición, la ficha F2, la cámara, el historial,
+la munición, el menú del mod, el informe de fallos y el manual de unidades.
 
 Obra derivada de Defilade_es, la traducción al castellano de linkdeb
 (https://www.nexusmods.com/defilade/mods/92, CC BY 4.0), que a su vez adapta
@@ -18,7 +19,13 @@ Cambios de esta versión respecto a la de linkdeb:
 - Manual de unidades en una página aparte.
 - El cargador hid.dll es el de Defilade_zh v0.3.1 (MIT), no el v0.2.3 que se cita más abajo.
 
-El panel F2, sus textos y el manual se comparten con la misma licencia CC BY 4.0.
+Las partes de EL LOBO SOFTWARE son de uso reservado. Puedes descargar el mod, usarlo gratis,
+grabarlo o emitirlo y compartir el enlace a su página. Sin autorización previa y por escrito
+no se pueden copiar, modificar, volver a publicar, vender ni usar en otro mod, ni se puede
+usar el nombre, el logotipo o los diseños de EL LOBO SOFTWARE.
+Las versiones hasta la v0.4.1 conservan la licencia con la que se publicaron.
+Esto no limita las licencias de linkdeb, Minidoracat y la fuente Inter.
+Texto completo: https://github.com/MegaStartBlue/defilade-es-info/blob/main/LICENSE.md
 Las descripciones se basan en los textos del propio juego, de RBGames.
 
 A continuación, los créditos del paquete original, sin cambios.

@@ -83,7 +83,7 @@ Cómo se prueba antes de publicar: [docs/testing.md](docs/testing.md).
 
 ## Créditos y licencias
 
-- **EL LOBO SOFTWARE**: esta edición, el panel F2 y el manual de unidades.
+- **EL LOBO SOFTWARE**: esta edición, la ficha F2, la cámara, el historial, la munición, el menú del mod y el manual de unidades. Uso reservado: no se pueden copiar, modificar ni volver a publicar sin autorización por escrito.
 - **[linkdeb](https://www.nexusmods.com/defilade/mods/92)**: la traducción al castellano de la que parte este mod, con mejoras de su versión 0.2.3-es5-beta14 (CC BY 4.0).
 - **[Minidoracat](https://github.com/Minidoracat/Defilade_zh)**: Defilade_zh, el cargador y el código de traducción (MIT).
 - **Inter**: la fuente (SIL Open Font License 1.1).
