@@ -128,6 +128,8 @@ func _fill() -> void:
 		var text: String = key_row[1] if clash == "" else "%s  ·  también es: %s" % [key_row[1], clash]
 		var shown: String = "Pulsa una tecla" if _waiting == id else _KEYS.label(id)
 		_row(_STYLE.label(text, _font, _CREDIT.INK if clash == "" else _WARN, 14)).add_child(_button(shown, _wait_for.bind(id), _CREDIT.LINK))
+	_fixed_row("Cámara libre: girar", _KEYS.camera_turn_keys())
+	_fixed_row("Cámara libre: girar e inclinar", _KEYS.CAMERA_DRAG)
 	_row(_STYLE.label(_message, _font, _WARN, 12)).add_child(_STYLE.link("Teclas de fábrica", _font, _usual_keys, _STYLE.MUTE))
 
 
@@ -138,6 +140,11 @@ func _row(first: Control) -> HBoxContainer:
 	row.add_child(first)
 	_body.add_child(row)
 	return row
+
+
+## A control that is not chosen here: Q and E are the game's own, the drag is always the same.
+func _fixed_row(text: String, control: String) -> void:
+	_row(_STYLE.label(text, _font, _STYLE.MUTE, 14)).add_child(_STYLE.label(control, _font, _STYLE.MUTE, 13))
 
 
 func _button(text: String, action: Callable, colour: Color) -> Button:

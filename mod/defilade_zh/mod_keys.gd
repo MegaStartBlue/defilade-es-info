@@ -7,6 +7,8 @@ const CAMERA_MODE := "camara_modo"
 const CAMERA_RESET := "camara_original"
 const USUAL := {MENU: KEY_INSERT, UNIT_INFO: KEY_F2, CAMERA_MODE: KEY_END, CAMERA_RESET: KEY_F5}
 
+const CAMERA_DRAG := "Mayús + botón central"
+
 const _SETTINGS := preload("mod_settings.gd")
 const _SECTION := "teclas"
 const _GAME_KEYS := "res://scripts/core/hotkeys.gd"
@@ -44,6 +46,16 @@ static func pressed(event: InputEvent, id: String, tree: SceneTree) -> bool:
 static func game_key_held(command: StringName, usual: Key) -> bool:
 	var keys := _game_keys()
 	return any_held(keys.call("slots", command) if keys != null else [usual])
+
+
+## The key the player has in the game for one of its commands.
+static func game_label(command: StringName, usual: Key) -> String:
+	var keys := _game_keys()
+	return str(TranslationServer.translate(str(keys.call("label", command)))) if keys != null else key_name(usual)
+
+
+static func camera_turn_keys() -> String:
+	return "%s y %s" % [game_label(&"turn_left", KEY_Q), game_label(&"turn_right", KEY_E)]
 
 
 static func any_held(chosen: Array) -> bool:

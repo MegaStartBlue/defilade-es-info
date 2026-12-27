@@ -19,6 +19,7 @@ const GLIDE := 12.0
 const ARRIVED := 0.05
 const LONGEST_FRAME := 0.05
 const NOTICE_SECONDS := 1.6
+const HELP_SECONDS := 4.0
 const NOTICE_FADE := 0.4
 
 var _game: Node = null
@@ -85,7 +86,10 @@ func _set_free(on: bool) -> void:
 		_pitch = _game.get("cam_pitch")
 	else:
 		_glide_to(nearest_quarter(_game.get("_cam_yaw")), _start_pitch)
-	_say("CÁMARA LIBRE" if on else "CÁMARA NORMAL")
+	if on:
+		_say("CÁMARA LIBRE\n%s: girar  ·  %s: girar e inclinar  ·  %s: vista original" % [_KEYS.camera_turn_keys(), _KEYS.CAMERA_DRAG, _KEYS.label(_KEYS.CAMERA_RESET)], HELP_SECONDS)
+	else:
+		_say("CÁMARA NORMAL")
 
 
 func _step(delta: float) -> void:
@@ -225,14 +229,15 @@ func _build_notice() -> void:
 	_notice.add_theme_font_size_override(&"font_size", 15)
 	_notice.add_theme_constant_override(&"outline_size", 6)
 	_notice.add_theme_color_override(&"font_outline_color", Color(0, 0, 0, 0.7))
+	_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_notice.visible = false
 	add_child(_notice)
 
 
-func _say(text: String) -> void:
+func _say(text: String, seconds := NOTICE_SECONDS) -> void:
 	_notice.text = text
 	_notice.visible = true
-	_notice_left = NOTICE_SECONDS
+	_notice_left = seconds
 
 
 func _fade_notice(delta: float) -> void:
