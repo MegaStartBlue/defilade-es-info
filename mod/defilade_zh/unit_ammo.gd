@@ -7,6 +7,8 @@ const LIST := ^"Main/Command/UnitRoster"
 const MARKS := ^"Main/Command/UnitMarks"
 const REFRESH := 0.25
 const NONE: Array[float] = []
+## What a soldier may serve: where the game keeps it, what is left and its full load.
+const TEAM_WEAPONS := [["mortar_team", "rounds", "ROUNDS"], ["atgm_team", "missiles", "MISSILES"], ["drone_op", "drones_left", "DRONES"]]
 const HALF := 0.5
 const LITTLE := 0.2
 const PLATE := Vector2(44, 30)  # the game's unit plate
@@ -20,14 +22,14 @@ var _wait := 0.0
 
 
 ## A line inside the plate, right under the game's strength line and as long as it. It empties like that one.
-## A unit with missiles besides its main weapon has the line in two halves: the weapon, then the missiles.
+## A unit with several kinds of ammunition has the line in as many parts, the main weapon first.
 class Bar extends Node2D:
 	const INSET := 5.0
 	const TOP := 26.75
 	const DIGIT := 5.5  # the head count of a squad stands to the left of both lines
 	const GAP := 2.0
-	const REST := 0.3  # the part that has been spent
-	const ALL_SPENT := 0.5  # nothing left: only the hollow, a little brighter so it is not missed
+	const REST := Color(1.0, 1.0, 1.0, 0.2)  # the part that has been spent, as in the strength line
+	const ALL_SPENT := Color(0.92, 0.28, 0.22, 0.3)  # nothing left: a dark hollow, never to be taken for a full line
 	const TIP := 2.0  # the last rounds are still seen
 	const PLENTY := Color(0.90, 0.80, 0.52)
 	const LOW := Color(0.96, 0.58, 0.20)
@@ -50,7 +52,7 @@ class Bar extends Node2D:
 		for i in loads.size():
 			var room := Rect2(from + i * (length + GAP), TOP, length, thickness)
 			var tint := EMPTY if loads[i] <= LITTLE else LOW if loads[i] <= HALF else PLENTY
-			draw_rect(room, Color(tint, REST if loads[i] > 0.0 else ALL_SPENT))
+			draw_rect(room, REST if loads[i] > 0.0 else ALL_SPENT)
 			if loads[i] > 0.0:
 				draw_rect(Rect2(room.position, Vector2(maxf(length * loads[i], TIP), thickness)), tint)
 
@@ -83,7 +85,8 @@ func _exit_tree() -> void:
 		_put(plate, NONE, Vector2.ZERO, 0.0)
 
 
-## What is left of each kind of ammunition, from 0 to 1: the main weapon first, then the missiles.
+## What is left of each kind of ammunition, from 0 to 1, the main weapon first and missiles last.
+## The machine gun of a tank is left out: it hardly ever runs dry and would halve the line of the gun.
 ## Empty for a unit that is not the player's, carries none or whose figures cannot be read.
 static func loads_of(entry: Dictionary) -> Array[float]:
 	var loads: Array[float] = []
@@ -92,15 +95,41 @@ static func loads_of(entry: Dictionary) -> Array[float]:
 	var squad: Variant = entry.get("sq")
 	var hull: Variant = entry.get("hull")
 	if is_instance_valid(squad) and squad.has_method("ammo_state"):
-		_add(loads, squad.ammo_state(), 1.0)
+		_add_squad(loads, squad, entry.get("men", []))
 	elif is_instance_valid(hull):
 		var store: Variant = hull.get("hull_ammo")
 		if is_instance_valid(store) and store.has_method("main_frac"):
 			_add(loads, store.main_frac(), 1.0)
+			if store.get("tows_max") is int and store.get("tows_max") > 0:  # the BMP-3 has a big gun besides its cannon
+				_add(loads, store.get("shells"), store.get("shells_max"))
 			_add(loads, store.get("tows"), store.get("tows_max"))
 		else:
 			_add_weapons(loads, hull)
 	return loads
+
+
+## The game's figure for a squad is that of its rifles: team weapons, drones and shoulder rockets are counted apart.
+static func _add_squad(loads: Array[float], squad: Node, men: Array) -> void:
+	var alive := men.filter(func(man: Variant) -> bool: return is_instance_valid(man) and not man.get("dead"))
+	for kind: Array in TEAM_WEAPONS:
+		var weapons := {}  # all the crew of a weapon point to the same one
+		for man: Node in alive:
+			if is_instance_valid(man.get(kind[0])):
+				weapons[man.get(kind[0])] = true
+		_add_sum(loads, weapons.keys().map(func(weapon: Object) -> Array: return [weapon.get(kind[1]), weapon.get(kind[2])]))
+	_add(loads, squad.ammo_state(), 1.0)
+	_add_sum(loads, alive.map(func(man: Node) -> Array: return [man.get("rockets"), man.cls.get("rockets") if man.get("cls") is Object else null]))
+
+
+## Several of the same kind, each with what is left and its full load, are one part of the line.
+static func _add_sum(loads: Array[float], counts: Array) -> void:
+	var left := 0
+	var full := 0
+	for count: Array in counts:
+		if count[0] is int and count[1] is int:
+			left += count[0]
+			full += count[1]
+	_add(loads, left, full)
 
 
 ## Helicopters, launchers, artillery and air defence keep the count in the weapon they carry.

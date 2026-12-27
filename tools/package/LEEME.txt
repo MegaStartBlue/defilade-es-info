@@ -32,7 +32,8 @@ ZOOM: la rueda acerca y aleja el punto que señala el ratón. Se puede quitar en
 
 MUNICIÓN: una línea dentro del icono de cada unidad, en la lista de arriba a la izquierda y en el mapa.
 Se vacía como la de vida: naranja si queda la mitad o menos, roja si casi no queda y hueca si no queda nada. En el menú del mod eliges, por separado para la lista y el mapa: siempre, solo si queda poca o nunca.
-Si la unidad lleva además misiles, la línea va en dos mitades: arma principal y misiles.
+Si la unidad lleva varios tipos (cohetes, misiles, mortero, drones), la línea va en partes: primero el arma principal y al final los misiles.
+La ametralladora de los tanques no se cuenta.
 Las unidades sin munición propia no la llevan.
 
 HISTORIAL: al volver al menú principal verás una tarjeta de tu última partida.

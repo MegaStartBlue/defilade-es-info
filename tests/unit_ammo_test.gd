@@ -13,7 +13,32 @@ class Squad extends Node:
 		return left
 
 
+class Kit extends RefCounted:
+	var rockets := 2
+
+
+class Mortar extends Node:
+	const ROUNDS := 18
+	var rounds := 9
+
+
+class Drones extends Node:
+	const DRONES := 4
+	var drones_left := 1
+
+
+class Man extends Node:
+	var drone_op: Node = null
+	var dead := false
+	var rockets := 0
+	var cls := Kit.new()
+	var mortar_team: Node = null
+
+
 class Store extends RefCounted:
+	var shells := 0
+	var shells_max := 0
+
 	var left := 1.0
 	var tows := 0
 	var tows_max := 0
@@ -81,6 +106,31 @@ func _whose_and_how_much() -> void:
 	tank.hull_ammo.left = 0.25
 	var digger := Hull.new()
 	_equal("squad", _loads({"mine": true, "sq": squad, "hull": null}), [0.4])
+	var gunner := Man.new()
+	gunner.rockets = 1
+	var lost := Man.new()
+	lost.dead = true
+	var plain := Man.new()
+	plain.cls.rockets = 0
+	_equal("squad without rockets", _loads({"mine": true, "sq": squad, "men": [plain]}), [0.4])
+	_equal("squad with rockets, the dead do not count", _loads({"mine": true, "sq": squad, "men": [plain, gunner, lost]}), [0.4, 0.5])
+	plain.mortar_team = Mortar.new()
+	gunner.rockets = 0
+	gunner.cls.rockets = 0
+	gunner.mortar_team = plain.mortar_team
+	_equal("mortar team, one mortar for its two men", _loads({"mine": true, "sq": squad, "men": [plain, gunner]}), [0.5, 0.4])
+	gunner.mortar_team = null
+	gunner.drone_op = Drones.new()
+	_equal("drone operator", _loads({"mine": true, "sq": squad, "men": [gunner]}), [0.25, 0.4])
+	plain.drone_op = Drones.new()
+	plain.drone_op.drones_left = 4
+	var operators := _loads({"mine": true, "sq": squad, "men": [gunner, plain]})
+	_equal("two drone operators are one part", operators, [0.5, 0.625, 0.4])
+	plain.drone_op.free()
+	gunner.drone_op.free()
+	plain.mortar_team.free()
+	for man: Man in [gunner, lost, plain]:
+		man.free()
 	_equal("vehicle", _loads({"mine": true, "sq": null, "hull": tank}), [0.25])
 	_equal("carries none", _loads({"mine": true, "sq": null, "hull": digger}), [])
 	_equal("not the player's", _loads({"mine": false, "sq": squad}), [])
@@ -98,6 +148,9 @@ func _whose_and_how_much() -> void:
 	_equal("squad just lost", _loads(gone), [])
 	tank.hull_ammo.tows_max = 4
 	_equal("vehicle out of missiles", _loads({"mine": true, "sq": null, "hull": tank}), [0.25, 0.0])
+	tank.hull_ammo.shells = 6
+	tank.hull_ammo.shells_max = 12
+	_equal("cannon, big gun and missiles", _loads({"mine": true, "sq": null, "hull": tank}), [0.25, 0.5, 0.0])
 	tank.free()
 	digger.free()
 
