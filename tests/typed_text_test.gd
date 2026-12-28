@@ -41,6 +41,8 @@ func _run() -> void:
 	var said := [["Some Player", "yes"], ["a player", "ready"]]
 	chat.lines = said
 	Typed.watch(chat)
+	Typed.watch(chat)
+	_equal("a chat that comes back is watched once", chat.draw.get_connections().size(), 1)
 	root.add_child(chat)
 	for i in 3:
 		await process_frame

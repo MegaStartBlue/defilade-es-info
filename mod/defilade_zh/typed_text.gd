@@ -16,10 +16,12 @@ static func is_typed(text: String) -> bool:
 	return text.contains(MARK)
 
 
-## Starts looking after a node if it is a lobby chat, which the game builds again on every change.
+## Starts looking after a node if it is a lobby chat. The game takes the same one out and puts it back, so it may be known.
 static func watch(node: Node) -> void:
 	if node is Control and node.get_script() != null and "empty_line" in node and node.get("lines") is Array:
-		node.draw.connect(_mark_while_drawn.bind(node))
+		var mark := _mark_while_drawn.bind(node)
+		if not node.draw.is_connected(mark):
+			node.draw.connect(mark)
 
 
 ## The signal comes right before the node draws, and the deferred call right after.

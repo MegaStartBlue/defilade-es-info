@@ -10,7 +10,7 @@ for (const test of fs.readdirSync(path.join(ROOT, 'tests')).filter(file => file.
   fs.rmSync(PROJECT, { recursive: true, force: true });
   fs.mkdirSync(path.join(PROJECT, 'defilade_zh'), { recursive: true });
   fs.writeFileSync(path.join(PROJECT, 'project.godot'), 'config_version=5\n\n[application]\nconfig/name="defilade-es-info tests"\n');
-  for (const script of fs.readdirSync(path.join(ROOT, 'mod/defilade_zh')).filter(file => file.endsWith('.gd'))) {
+  for (const script of fs.readdirSync(path.join(ROOT, 'mod/defilade_zh')).filter(file => /\.gd$|_es\.json$/.test(file))) {
     fs.copyFileSync(path.join(ROOT, 'mod/defilade_zh', script), path.join(PROJECT, 'defilade_zh', script));
   }
   fs.copyFileSync(path.join(ROOT, 'tests', test), path.join(PROJECT, 'test.gd'));
@@ -19,7 +19,7 @@ for (const test of fs.readdirSync(path.join(ROOT, 'tests')).filter(file => file.
   const run = spawnSync(GODOT, ['--headless', '--path', PROJECT, '--script', 'res://test.gd'], { encoding: 'utf8', timeout: 60000, env });
   const output = `${run.stdout}${run.stderr}`;
   console.log(output.split(/\r?\n/).filter(line => /all passed|FAILED|ERROR|at:/.test(line)).join('\n'));
-  if (run.status !== 0 || !output.includes('all passed') || /SCRIPT ERROR/.test(output)) failed = true;
+  if (run.status !== 0 || !output.includes('all passed') || /^(SCRIPT |USER )?ERROR:/m.test(output)) failed = true;
 }
 fs.rmSync(PROJECT, { recursive: true, force: true });
 process.exit(failed ? 1 : 0);
