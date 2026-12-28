@@ -1,5 +1,348 @@
 [
  {
+  "regex": "^CONTACT LEFT! (.+?) METRES, (.+?)!$",
+  "replace": "¡CONTACTO A LA IZQUIERDA! ¡A $t1 METROS, $t2!",
+  "key": "CONTACT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^CONTACT LEFT!$",
+  "replace": "¡CONTACTO A LA IZQUIERDA!",
+  "key": "CONTACT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^CONTACT! CLOSE! LEFT!$",
+  "replace": "¡CONTACTO! ¡CERCA! ¡A LA IZQUIERDA!",
+  "key": "CLOSE",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^CONTACT! (.+?), LEFT!$",
+  "replace": "¡CONTACTO! ¡$t1, A LA IZQUIERDA!",
+  "key": "CONTACT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^ENEMY LEFT! (.+?) METRES!$",
+  "replace": "¡ENEMIGO A LA IZQUIERDA! ¡A $t1 METROS!",
+  "key": "ENEMY",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^MOVEMENT LEFT! (.+?)!$",
+  "replace": "¡MOVIMIENTO A LA IZQUIERDA! ¡$t1!",
+  "key": "MOVEMENT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^THERE'S MORE OF THEM, LEFT!$",
+  "replace": "¡HAY MÁS, A LA IZQUIERDA!",
+  "key": "THERE'S",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^ANOTHER ONE, LEFT!$",
+  "replace": "¡OTRO MÁS, A LA IZQUIERDA!",
+  "key": "ANOTHER",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^MORE! (.+?), LEFT!$",
+  "replace": "¡MÁS! ¡$t1, A LA IZQUIERDA!",
+  "key": "MORE",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^LAST SEEN LEFT!$",
+  "replace": "¡VISTO POR ÚLTIMA VEZ A LA IZQUIERDA!",
+  "key": "SEEN",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^LEFT! ((?:BY|IN|ON|BEHIND) .+?)!$",
+  "replace": "¡A LA IZQUIERDA! ¡$t1!",
+  "key": "LEFT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^CONTACT RIGHT! (.+?) METRES, (.+?)!$",
+  "replace": "¡CONTACTO A LA DERECHA! ¡A $t1 METROS, $t2!",
+  "key": "CONTACT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^CONTACT RIGHT!$",
+  "replace": "¡CONTACTO A LA DERECHA!",
+  "key": "CONTACT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^CONTACT! CLOSE! RIGHT!$",
+  "replace": "¡CONTACTO! ¡CERCA! ¡A LA DERECHA!",
+  "key": "CLOSE",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^CONTACT! (.+?), RIGHT!$",
+  "replace": "¡CONTACTO! ¡$t1, A LA DERECHA!",
+  "key": "CONTACT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^ENEMY RIGHT! (.+?) METRES!$",
+  "replace": "¡ENEMIGO A LA DERECHA! ¡A $t1 METROS!",
+  "key": "ENEMY",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^MOVEMENT RIGHT! (.+?)!$",
+  "replace": "¡MOVIMIENTO A LA DERECHA! ¡$t1!",
+  "key": "MOVEMENT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^THERE'S MORE OF THEM, RIGHT!$",
+  "replace": "¡HAY MÁS, A LA DERECHA!",
+  "key": "THERE'S",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^ANOTHER ONE, RIGHT!$",
+  "replace": "¡OTRO MÁS, A LA DERECHA!",
+  "key": "ANOTHER",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^MORE! (.+?), RIGHT!$",
+  "replace": "¡MÁS! ¡$t1, A LA DERECHA!",
+  "key": "MORE",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^LAST SEEN RIGHT!$",
+  "replace": "¡VISTO POR ÚLTIMA VEZ A LA DERECHA!",
+  "key": "SEEN",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^RIGHT! ((?:BY|IN|ON|BEHIND) .+?)!$",
+  "replace": "¡A LA DERECHA! ¡$t1!",
+  "key": "RIGHT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^FRONT LEFT! ((?:BY|IN|ON|BEHIND) .+?)!$",
+  "replace": "¡DELANTE A LA IZQUIERDA! ¡$t1!",
+  "key": "FRONT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^FRONT RIGHT! ((?:BY|IN|ON|BEHIND) .+?)!$",
+  "replace": "¡DELANTE A LA DERECHA! ¡$t1!",
+  "key": "FRONT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^REAR LEFT! ((?:BY|IN|ON|BEHIND) .+?)!$",
+  "replace": "¡DETRÁS A LA IZQUIERDA! ¡$t1!",
+  "key": "REAR",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^REAR RIGHT! ((?:BY|IN|ON|BEHIND) .+?)!$",
+  "replace": "¡DETRÁS A LA DERECHA! ¡$t1!",
+  "key": "REAR",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^FRONT! ((?:BY|IN|ON|BEHIND) .+?)!$",
+  "replace": "¡DELANTE! ¡$t1!",
+  "key": "FRONT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^REAR! ((?:BY|IN|ON|BEHIND) .+?)!$",
+  "replace": "¡DETRÁS! ¡$t1!",
+  "key": "REAR",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.*)\\bA LAS UNO\\b(.*)$",
+  "replace": "$1A LA UNA$2",
+  "key": "LAS",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^(.*)\\b([Aa]) las uno\\b(.*)$",
+  "replace": "$1$2 la una$3",
+  "key": "las",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Promoted to (.+)$",
+  "replace": "Ascendido a $T1",
+  "key": "Promoted",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Put down a ROCKET at (\\d+) m$",
+  "replace": "Abatió a un LANZACOHETES a $1 m",
+  "key": "ROCKET",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Put down a ROCKET$",
+  "replace": "Abatió a un LANZACOHETES",
+  "key": "ROCKET",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Put down a MEDEVAC at (\\d+) m$",
+  "replace": "Abatió a un CAMILLERO a $1 m",
+  "key": "MEDEVAC",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Put down a MEDEVAC$",
+  "replace": "Abatió a un CAMILLERO",
+  "key": "MEDEVAC",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Put down a GUNNER at (\\d+) m$",
+  "replace": "Abatió a un AMETRALLADOR a $1 m",
+  "key": "GUNNER",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Put down a GUNNER$",
+  "replace": "Abatió a un AMETRALLADOR",
+  "key": "GUNNER",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Put down a SUPPORT at (\\d+) m$",
+  "replace": "Abatió a un TIRADOR DE APOYO a $1 m",
+  "key": "SUPPORT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Put down a SUPPORT$",
+  "replace": "Abatió a un TIRADOR DE APOYO",
+  "key": "SUPPORT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Put down a DRONE OP at (\\d+) m$",
+  "replace": "Abatió a un OPERADOR DE DRON a $1 m",
+  "key": "DRONE",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Put down a DRONE OP$",
+  "replace": "Abatió a un OPERADOR DE DRON",
+  "key": "DRONE",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Put down a MANPADS at (\\d+) m$",
+  "replace": "Abatió a un TIRADOR MANPADS a $1 m",
+  "key": "MANPADS",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Put down a MANPADS$",
+  "replace": "Abatió a un TIRADOR MANPADS",
+  "key": "MANPADS",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Put down a MORTAR NO\\.[12] at (\\d+) m$",
+  "replace": "Abatió a un MORTERISTA a $1 m",
+  "key": "MORTAR",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Put down a MORTAR NO\\.[12]$",
+  "replace": "Abatió a un MORTERISTA",
+  "key": "MORTAR",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Put down a ATGM NO\\.2 at (\\d+) m$",
+  "replace": "Abatió a un CARGADOR ATGM a $1 m",
+  "key": "ATGM",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Put down a ATGM NO\\.2$",
+  "replace": "Abatió a un CARGADOR ATGM",
+  "key": "ATGM",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^SHEAF (\\d+) m( +| · )(\\d+) BOMBS$",
+  "replace": "HAZ $1 m$2$3 BOMBAS",
+  "key": "SHEAF",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^YOUR (OUTPOST|FOB|HQ)  (\\d+) M, (\\d+) AT LEAST$",
+  "replace": "TU $t1  $2 M, MÍNIMO $3",
+  "key": "LEAST",
+  "prefix": "",
+  "contains": ""
+ },
+ {
   "regex": "^POINT ([A-Z]) LOST$",
   "replace": "PUNTO $1 PERDIDO",
   "key": "POINT"
@@ -2676,8 +3019,8 @@
   "contains": ""
  },
  {
-  "regex": "^(.*?)\\,\\ three\\ sides\\,\\ every\\ one\\ against\\ the\\ other\\ two\\.\\ Every\\ player\\ and\\ every\\ bot\\ has\\ his\\ own\\ supply\\.$",
-  "replace": "$t1, tres bandos enfrentados. Cada jugador y cada bot tiene sus propios suministros.",
+  "regex": "^(.*?)\\,\\ three\\ sides\\,\\ every\\ one\\ against\\ the\\ other\\ two\\.\\ Every\\ player\\ and\\ every\\ bot\\ has\\ his\\ own\\ supply\\.(.*)$",
+  "replace": "$t1, tres bandos enfrentados. Cada jugador y cada bot tiene sus propios suministros.$t2",
   "key": "against",
   "prefix": "",
   "contains": ""
@@ -13526,7 +13869,7 @@
   "contains": ""
  },
  {
-  "regex": "^NO,\\ NO,\\ NO\\.\\.\\.\\ (.+?)!$",
+  "regex": "^NO,\\ NO,\\ NO\\.\\.\\.\\ ([^¡].*?)!$",
   "replace": "NO, NO, NO... ¡$t1!",
   "key": "NO",
   "prefix": "",
