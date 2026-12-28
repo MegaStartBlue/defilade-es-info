@@ -14,7 +14,10 @@ const _TYPED_SCRIPT := preload("typed_text.gd")
 
 var _base_dir: String = ""
 var _lang: String = "zh_TW"
-var _sin_traducir := false  # el jugador ha desactivado la traducción en el menú del mod
+var _sin_traducir := false  # el juego ha arrancado con la traducción apagada: los guiones del juego son los originales
+var _traduciendo := false  # la traducción se ve ahora mismo
+var _idioma_del_sistema := ""
+var _idioma_del_juego := "en"  # el que el jugador tenía elegido en las opciones del juego
 var _log_missing: bool = false
 var _check_update: bool = true
 var _translator: Translation = null
@@ -84,7 +87,7 @@ func _init() -> void:
 	_load_config()
 	if _lang == "en":
 		return
-	_sin_traducir = _lang == "es" and not _SETTINGS_SCRIPT.value("modulos", "traduccion", true)
+	_sin_traducir = _lang == "es" and not (_SETTINGS_SCRIPT.value("modulos", "todo", true) and _SETTINGS_SCRIPT.value("modulos", "traduccion", true))
 	if _sin_traducir:
 		return
 	if _lang.begins_with("zh"):
@@ -136,6 +139,8 @@ func _ready() -> void:
 	var pat_path := _base_dir.path_join("patterns_%s.json" % _lang)
 	if tr.load_bundle(msg_path, pat_path):
 		_translator = tr
+		_traduciendo = true
+		_idioma_del_sistema = TranslationServer.get_locale()
 		TranslationServer.add_translation(_translator)
 		TranslationServer.set_locale(_lang)
 		get_tree().root.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_ALWAYS
@@ -159,7 +164,8 @@ func _watch_display(node: Node) -> void:
 func _watch_tips(voice: Node) -> void:
 	var seen: Array = []
 	while is_instance_valid(voice) and voice.is_inside_tree() and _translator != null:
-		seen = _PATCHER_SCRIPT.translate_tip(voice, seen, _translator)
+		if _traduciendo:
+			seen = _PATCHER_SCRIPT.translate_tip(voice, seen, _translator)
 		await get_tree().process_frame
 
 
@@ -212,14 +218,15 @@ func _flush_dev() -> void:
 
 
 func _queue_locale_check() -> void:
-	if _locale_pending or _released or _translator == null:
+	if _locale_pending or _released or not _traduciendo:
 		return
 	_locale_pending = true
 	_restore_locale.call_deferred()
 
 
 func _restore_locale() -> void:
-	if _released or _translator == null:
+	if _released or not _traduciendo:
+		_locale_pending = false
 		return
 	# 正式版另有自繪字典，即使同為 zh_CN 也要卸下。use 不像 choose 會寫回玩家偏好。
 	const NATIVE := "res://scripts/ui/language.gd"
@@ -228,6 +235,7 @@ func _restore_locale() -> void:
 		if native is Script:
 			var current: Variant = native.get("current")
 			if current is String and current != "en" and Callable(native, "use").is_valid():
+				_idioma_del_juego = current
 				Callable(native, "use").call("en")
 				_activar_castellano()
 	if TranslationServer.get_locale() != _lang:
@@ -339,9 +347,61 @@ func _run_dump() -> void:
 		df.store_string(JSON.stringify(diag, "  "))
 		df.close()
 
+# Apagada, el juego se ve como si el mod no estuviera; encendida, como al arrancar.
+# Devuelve false si hay que reiniciar: con los guiones originales ya cargados no se puede traducir.
+func cambiar_traduccion(encender: bool) -> bool:
+	if _translator == null:
+		return not encender
+	if encender == _traduciendo:
+		return true
+	_traduciendo = encender
+	_TYPED_SCRIPT.marking = encender
+	if encender:
+		TranslationServer.add_translation(_translator)
+		TranslationServer.set_locale(_lang)
+		_restore_locale()
+		_activar_castellano()
+	else:
+		TranslationServer.remove_translation(_translator)
+		TranslationServer.set_locale(_idioma_del_sistema)
+		_quitar_castellano()
+	_pagina_es = 0
+	_repintar(get_tree().root)
+	return true
+
+func _quitar_castellano() -> void:
+	load("res://scripts/ui/dossier.gd").lang_on = false
+	var api = load("res://scripts/ui/language.gd")
+	api.call("_off")
+	api.call("use",_idioma_del_juego)
+
+# Los controles que se pintan a mano no se enteran del cambio de idioma.
+func _repintar(raiz: Node) -> void:
+	raiz.propagate_notification(NOTIFICATION_TRANSLATION_CHANGED)
+	for n: Node in raiz.find_children("*","CanvasItem",true,false):
+		if not _traduciendo:
+			_devolver_textos(n)
+		n.queue_redraw()
+
+# Los rótulos que el mod ha escrito encima de los del juego.
+func _escribir(n: Node, campo: StringName, original: String, nuevo: String) -> void:
+	n.set_meta("es_de_"+campo,[original,nuevo])
+	n.set(campo,nuevo)
+
+func _devolver_textos(n: Node) -> void:
+	for campo: StringName in [&"label",&"why",&"text"]:
+		var escrito: Array = n.get_meta("es_de_"+campo,[])
+		if escrito.is_empty():
+			continue
+		n.remove_meta("es_de_"+campo)
+		if n.get(campo) == escrito[1]:  # si no, el juego ya ha puesto otro
+			n.set(campo,escrito[0])
+		if campo == &"text":
+			n.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_INHERIT
+
 # El juego completo también pinta textos fuera de los controles de Godot.
 func _activar_castellano() -> void:
-	if _lang != "es" or _translator == null:
+	if _lang != "es" or not _traduciendo:
 		return
 	var api = load("res://scripts/ui/language.gd")
 	var panel = load("res://scripts/ui/dossier.gd")
@@ -410,6 +470,8 @@ func _enlazar(n: Control) -> void:
 		cara.queue_redraw()
 
 func _rotulo(n: Control) -> void:
+	if not _traduciendo:
+		return
 	var etiqueta: String = n.get("label")
 	var aviso: String = n.get("why")
 	if _log_missing and not n.has_meta("es_visto"):
@@ -418,16 +480,16 @@ func _rotulo(n: Control) -> void:
 	if etiqueta in INFANTERIA:
 		n.set_meta("es_infanteria",true)
 	if TARJETAS.has(etiqueta):
-		n.set("label",TARJETAS[etiqueta])
+		_escribir(n,&"label",etiqueta,TARJETAS[etiqueta])
 	if aviso.begins_with("NEEDS "):
 		var req := aviso.substr(6).trim_prefix("A ")
-		n.set("why","REQUIERE " + str(TARJETAS.get(req,TranslationServer.translate(req))))
+		_escribir(n,&"why",aviso,"REQUIERE " + str(TARJETAS.get(req,TranslationServer.translate(req))))
 	elif aviso in CUPO_LLENO or (aviso.begins_with("BASE HAS ALL ") and aviso.ends_with(" LORRIES")):
-		n.set("why","CUPO LLENO")
+		_escribir(n,&"why",aviso,"CUPO LLENO")
 
 # Banda de contraste de linkdeb (Defilade_es beta12), con los nombres de esta edición.
 func _pintar_nombre(banda: Control, n: Control) -> void:
-	if not is_instance_valid(n) or not n.has_meta("es_infanteria") or banda.size.x < 20:
+	if not _traduciendo or not is_instance_valid(n) or not n.has_meta("es_infanteria") or banda.size.x < 20:
 		return
 	var nombre := str(n.get("label"))
 	var alto := 17.0
@@ -451,14 +513,14 @@ func _cargar_modulos() -> void:
 	if guion == null or not guion.can_instantiate():
 		push_warning("[Módulos] No se han podido cargar")
 		return
-	add_child(guion.new(_base_dir))
+	add_child(guion.new(_base_dir,cambiar_traduccion))
 
 # Títulos de la wiki, de linkdeb (Defilade_es beta14).
 # La wiki comparte nombres con las fichas de compra. Ampliarlos solo aquí.
 var _pagina_es := 0
 const TITULOS_ES := {"DOWN":"ABAJO","MG TEAM":"AMETRALLADORES","SUPPORT SQUAD":"PELOTÓN DE APOYO","AT TEAM":"EQUIPO ANTICARRO","ATGM TEAM":"MISILES ANTICARRO","MANPADS TEAM":"ANTIAÉREOS PORTÁTILES","RECON TEAM":"EXPLORADORES","SNIPER PAIR":"FRANCOTIRADORES","SPECIAL FORCES":"FUERZAS ESPECIALES","TANK TRENCH":"FOSO PARA CARROS","TRAINING":"RECLUTAMIENTO","BUILDING":"CONSTRUCCIÓN","LEGACY":"CLÁSICO","WIRE":"ALAMBRADA","COVER":"COBERTURA","ATTACK MOVE":"AVANZAR Y ATACAR","OUTPOST":"PUESTO AVANZADO","GUNSHIP":"HELICÓPTERO DE ATAQUE","ARMOUR":"BLINDAJE","SUPPLY":"SUMINISTROS","MEDEVAC":"EVACUACIÓN MÉDICA","RESEARCH":"INVESTIGACIÓN","THE QUIET":"LA CALMA"}
 func _wiki_es() -> void:
-	if not is_inside_tree():
+	if not is_inside_tree() or not _traduciendo:
 		return
 	var capa := get_tree().root.get_node_or_null("WikiPage")
 	if capa == null or capa.get_child_count() == 0:
@@ -477,6 +539,6 @@ func _rotulos_wiki_es(n: Node) -> void:
 		var original := str(n.get("text"))
 		if TITULOS_ES.has(original):
 			n.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-			n.set("text",TITULOS_ES[original])
+			_escribir(n,&"text",original,TITULOS_ES[original])
 	for hijo in n.get_children():
 		_rotulos_wiki_es(hijo)

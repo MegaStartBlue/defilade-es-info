@@ -5,7 +5,12 @@ const TRANSLATION := "traduccion"
 const CAMERA := "camara"
 const AMMO := "municion"
 const IDENTITY := "identificacion"
-const AMMO_CHOICES := {"siempre": "SIEMPRE", "poca": "SI QUEDA POCA", "nunca": "NUNCA"}
+const TEXTS := "Textos y datos"
+const MAP := "En el mapa"
+const VIEW := "Vista"
+## In the order of the menu.
+const GROUPS: Array[String] = [TEXTS, MAP, VIEW]
+const AMMO_CHOICES := {"siempre": "Siempre", "poca": "Si queda poca", "nunca": "Nunca"}
 ## Orange and red are left out: they are the warnings.
 const AMMO_COLOURS := {
 	"arena": Color(0.90, 0.80, 0.52),
@@ -59,52 +64,56 @@ const SIDE_COLOUR_NAMES := {
 	"magenta": "Magenta",
 	"rosa": "Rosa",
 }
-## "settings" go under the module in the menu; "look", in a page of its own with a sample.
+## "settings" and "look" are the module's page in the menu; "look" has a title of its own.
 const LIST := [
-	{"id": TRANSLATION, "name": "Traducción al español", "say": "El cambio se aplica al reiniciar el juego.", "script": ""},
-	{"id": "ficha", "name": "Ficha de la unidad", "say": "Panel con los datos de la unidad que señalas.", "script": "ficha.gd"},
-	{"id": "historial", "name": "Historial de partidas", "say": "Tarjeta de la última partida y página con tus estadísticas.", "script": "match_history_view.gd"},
-	{"id": CAMERA, "name": "Cámara", "say": "Cámara libre y zoom. Apagada, solo queda la del juego.", "script": "free_camera.gd", "settings": [
+	{"id": TRANSLATION, "group": TEXTS, "name": "Traducción al español", "say": "Los textos del juego en español. Los subtítulos del tutorial cambian al reiniciar.", "script": ""},
+	{"id": "ficha", "group": TEXTS, "name": "Ficha de la unidad", "say": "Panel con los datos de la unidad que señalas.", "script": "ficha.gd"},
+	{"id": "historial", "group": TEXTS, "name": "Historial de partidas", "say": "Tarjeta de la última partida y página con tus estadísticas.", "script": "match_history_view.gd"},
+	{"id": CAMERA, "group": VIEW, "name": "Cámara", "say": "Cámara libre y zoom. Apagada, solo queda la del juego.", "script": "free_camera.gd", "settings": [
 		{"key": "zoom_al_raton", "name": "Zoom hacia el ratón", "usual": true},
-		{"key": "velocidad_giro", "name": "Cámara libre: velocidad de giro", "usual": 120, "choices": {60: "LENTA", 120: "NORMAL", 180: "RÁPIDA", 240: "MUY RÁPIDA"}},
-		{"key": "giro_invertido", "name": "Cámara libre: invertir el giro", "usual": false},
+		{"key": "velocidad_giro", "name": "Velocidad de giro de la cámara libre", "usual": 120, "choices": {60: "Lenta", 120: "Normal", 180: "Rápida", 240: "Muy rápida"}},
+		{"key": "giro_invertido", "name": "Invertir el giro de la cámara libre", "usual": false},
 	]},
-	{"id": AMMO, "name": "Munición de tus unidades", "say": "Línea en su icono: lo que le queda y, con otro color, las cajas para otros.", "script": "unit_ammo.gd", "settings": [
+	{"id": AMMO, "group": MAP, "name": "Munición de tus unidades", "say": "Línea en su icono: lo que le queda y, con otro color, las cajas para otros.", "script": "unit_ammo.gd", "settings": [
 		{"key": "en_la_lista", "name": "En la lista, arriba a la izquierda", "usual": "siempre", "choices": AMMO_CHOICES},
 		{"key": "en_el_mapa", "name": "Sobre el mapa, en cada unidad", "usual": "siempre", "choices": AMMO_CHOICES},
 	], "look_name": "Colores y grosor", "look": [
 		{"key": "color_municion", "name": "Su munición", "usual": "arena", "choices": AMMO_COLOUR_NAMES, "colours": AMMO_COLOURS, "unlike": "color_cajas"},
-		{"key": "color_avisos", "name": "Avisos de poca munición", "usual": "naranja_rojo", "choices": {"naranja_rojo": "NARANJA Y ROJO", "daltonicos": "DALTÓNICOS"}},
+		{"key": "color_avisos", "name": "Avisos de poca munición", "usual": "naranja_rojo", "choices": {"naranja_rojo": "Naranja y rojo", "daltonicos": "Daltónicos"}},
 		{"key": "color_cajas", "name": "Cajas para otros", "usual": "verde", "choices": AMMO_COLOUR_NAMES, "colours": AMMO_COLOURS, "unlike": "color_municion"},
-		{"key": "grosor", "name": "Grosor de la línea", "usual": "normal", "choices": {"fina": "FINA", "normal": "NORMAL", "gruesa": "GRUESA"}},
+		{"key": "grosor", "name": "Grosor de la línea", "usual": "normal", "choices": {"fina": "Fina", "normal": "Normal", "gruesa": "Gruesa"}},
 	]},
-	{"id": IDENTITY, "name": "Identificación de unidades", "say": "Marca en el mapa cuáles son tuyas, de tus aliados y del enemigo.", "script": "unit_identity.gd", "settings": [
+	{"id": IDENTITY, "group": MAP, "name": "Identificación de unidades", "say": "Marca en el mapa cuáles son tuyas, de tus aliados y del enemigo.", "script": "unit_identity.gd", "settings": [
 		{"key": "marcar_propias", "name": "Marcar las tuyas", "usual": true},
 		{"key": "marcar_aliadas", "name": "Marcar las de tus aliados", "usual": true},
 		{"key": "marcar_enemigas", "name": "Marcar las del enemigo", "usual": true},
 	], "look_name": "Diseño y colores", "look": [
-		{"key": "forma_propias", "name": "Tus unidades", "usual": "marco", "choices": {"marco": "MARCO", "esquinas": "ESQUINAS"}},
-		{"key": "forma_seleccion", "name": "Al seleccionarlas", "usual": "esquinas", "choices": {"esquinas": "ESQUINAS BLANCAS", "halo": "HALO DE LUZ", "fondo": "FONDO", "fondo_vivo": "FONDO VIVO"}},
-		{"key": "forma_aliadas", "name": "Aliados", "usual": "barra_borde", "choices": {"barra_borde": "BARRA Y BORDE", "barra": "BARRA", "barra_abajo": "BARRA ABAJO"}},
-		{"key": "forma_enemigas", "name": "Enemigos", "usual": "esquina", "choices": {"esquina": "ESQUINA", "puntas": "PUNTAS", "fondo": "FONDO", "recortado": "RECORTADO", "esquinas": "SOLO ESQUINAS", "barras": "BARRAS"}},
+		{"key": "forma_propias", "name": "Tus unidades", "usual": "marco", "choices": {"marco": "Marco", "esquinas": "Esquinas"}},
+		{"key": "forma_seleccion", "name": "Al seleccionarlas", "usual": "esquinas", "choices": {"esquinas": "Esquinas blancas", "halo": "Halo de luz", "fondo": "Fondo", "fondo_vivo": "Fondo vivo"}},
+		{"key": "forma_aliadas", "name": "Aliados", "usual": "barra_borde", "choices": {"barra_borde": "Barra y borde", "barra": "Barra", "barra_abajo": "Barra abajo"}},
+		{"key": "forma_enemigas", "name": "Enemigos", "usual": "esquina", "choices": {"esquina": "Esquina", "puntas": "Puntas", "fondo": "Fondo", "recortado": "Recortado", "esquinas": "Solo esquinas", "barras": "Barras"}},
 		{"key": "color_propias", "name": "Tu color", "usual": MATCH_COLOUR, "automatic": MATCH_COLOUR, "choices": SIDE_COLOUR_NAMES, "colours": AMMO_COLOURS, "unlike": "color_aliadas"},
 		{"key": "color_aliadas", "name": "Color de aliados", "usual": MATCH_COLOUR, "automatic": MATCH_COLOUR, "choices": SIDE_COLOUR_NAMES, "colours": AMMO_COLOURS, "unlike": "color_propias"},
 		{"key": "color_enemigas", "name": "Color de enemigos", "usual": "rojo", "choices": {"rojo": "Rojo", "naranja": "Naranja", "fucsia": "Fucsia", "granate": "Granate"}, "colours": ENEMY_COLOURS},
-		{"key": "grosor", "name": "Grosor", "usual": "normal", "choices": {"fino": "FINO", "normal": "NORMAL", "grueso": "GRUESO"}},
+		{"key": "grosor", "name": "Grosor", "usual": "normal", "choices": {"fino": "Fino", "normal": "Normal", "grueso": "Grueso"}},
 	]},
 ]
 const _SETTINGS := preload("mod_settings.gd")
 const _SECTION := "modulos"
+const _ALL := "todo"
 const _PROBLEMS := preload("problem_log.gd")
 const _REPORT := preload("problem_report.gd")
 
 var _base_dir: String
+var _translate: Callable  # takes whether to translate; false when that needs a restart
+var _translation_waits := false
 var _running := {}
 var _problems := _PROBLEMS.new()
 
 
-func _init(base_dir: String) -> void:
+func _init(base_dir: String, translate: Callable) -> void:
 	_base_dir = base_dir
+	_translate = translate
 	name = "DefiladeEsModules"
 
 
@@ -139,7 +148,24 @@ func report() -> String:
 
 
 static func is_on(id: String) -> bool:
+	return all_on() and chosen_on(id)
+
+
+## The switch of the whole mod. Each module keeps its own choice while it is off.
+static func all_on() -> bool:
+	return _SETTINGS.value(_SECTION, _ALL, true)
+
+
+static func put_all_on(on: bool) -> void:
+	_SETTINGS.put(_SECTION, _ALL, on)
+
+
+static func chosen_on(id: String) -> bool:
 	return _SETTINGS.value(_SECTION, id, true)
+
+
+static func put_on(id: String, on: bool) -> void:
+	_SETTINGS.put(_SECTION, id, on)
 
 
 ## What the player chose for one of a module's own settings; the usual value when there is none or it makes no sense.
@@ -162,9 +188,8 @@ static func options_of(described: Dictionary) -> Array:
 	return described.get("settings", []) + described.get("look", [])
 
 
-## Only the look: what the player chose in the other settings stays.
-static func usual_look(id: String) -> void:
-	for option: Dictionary in module(id).get("look", []):
+static func usual_settings(id: String) -> void:
+	for option: Dictionary in options_of(module(id)):
 		put_setting(id, option.key, option.usual)
 
 
@@ -179,8 +204,25 @@ static func put_setting(id: String, key: String, chosen: Variant) -> void:
 
 
 func switch(module: Dictionary, on: bool) -> void:
-	_SETTINGS.put(_SECTION, module.id, on)
-	if on:
+	put_on(module.id, on)
+	_apply(module)
+
+
+func switch_all(on: bool) -> void:
+	put_all_on(on)
+	for module: Dictionary in LIST:
+		_apply(module)
+
+
+## The game started without the translation, and the player wants it now.
+func translation_waits() -> bool:
+	return _translation_waits
+
+
+func _apply(module: Dictionary) -> void:
+	if module.id == TRANSLATION:
+		_translation_waits = not _translate.call(is_on(TRANSLATION))
+	elif is_on(module.id):
 		_start(module)
 	elif is_instance_valid(_running.get(module.id)):
 		_running[module.id].queue_free()

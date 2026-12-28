@@ -239,10 +239,9 @@ func _how_it_looks() -> void:
 		_equal("as thick at %s as at any other zoom" % zoom, Ammo.EXTRA.values().map(func(extra: float) -> float: return roundf(Ammo.Bar.space(extra, 0.0, zoom).y * zoom)), [2.0, 3.0, 4.0])
 	Settings.put(Modules.AMMO, "color_municion", "no such colour")
 	_equal("a colour that does not exist is the usual one", Ammo.chosen_look().own, Modules.AMMO_COLOURS.arena)
-	Modules.usual_look(Modules.AMMO)
+	Modules.usual_settings(Modules.AMMO)
 	_equal("back to how it came", Ammo.chosen_look(), usual)
-	_equal("where it shows is left as chosen", Modules.setting(Modules.AMMO, "en_el_mapa"), "poca")
-	Modules.put_setting(Modules.AMMO, "en_el_mapa", "siempre")
+	_equal("and where it shows too", Modules.setting(Modules.AMMO, "en_el_mapa"), "siempre")
 
 
 func _loads(entry: Dictionary) -> Array:

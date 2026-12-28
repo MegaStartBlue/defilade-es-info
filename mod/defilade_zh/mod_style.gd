@@ -42,9 +42,9 @@ static func rule() -> ColorRect:
 	return line
 
 
-static func font() -> Font:
+static func font(weight := 400, spacing := 1) -> Font:
 	var look := FontVariation.new()
 	look.base_font = load(_GAME_FONT) if ResourceLoader.exists(_GAME_FONT) else ThemeDB.fallback_font
-	look.variation_opentype = {"wght": 560}
-	look.spacing_glyph = 1
+	look.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): weight}
+	look.spacing_glyph = spacing
 	return look

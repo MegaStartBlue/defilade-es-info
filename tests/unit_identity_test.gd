@@ -75,7 +75,7 @@ func _never_like_the_enemy() -> void:
 				var shown: Color = _mark(_entry(mine, false, colour)).colour
 				var apart := Vector3(shown.r, shown.g, shown.b).distance_to(Vector3(Modules.ENEMY_COLOURS[enemy].r, Modules.ENEMY_COLOURS[enemy].g, Modules.ENEMY_COLOURS[enemy].b))
 				_equal("%s against a %s enemy" % [colour, enemy], apart >= 0.45, true)
-	Modules.usual_look(Modules.IDENTITY)
+	Modules.usual_settings(Modules.IDENTITY)
 	var crimson: Color = _mark(_entry(true, false, CRIMSON)).colour
 	_equal("still the hue of the player", absf(crimson.h - CRIMSON.h) < 0.02, true)
 
@@ -146,11 +146,9 @@ func _what_the_player_chooses() -> void:
 	Settings.put(Modules.IDENTITY, "forma_enemigas", "no such shape")
 	_equal("a shape that does not exist is the usual one", Identity.chosen_look().enemy_shape, "esquina")
 	Modules.put_setting(Modules.IDENTITY, "marcar_aliadas", false)
-	Modules.usual_look(Modules.IDENTITY)
+	Modules.usual_settings(Modules.IDENTITY)
 	var back := Identity.chosen_look()
-	_equal("which ones are marked is left as chosen", back.shown, [Identity.Side.OWN, Identity.Side.ENEMY])
-	Modules.put_setting(Modules.IDENTITY, "marcar_aliadas", true)
-	_equal("back to how it came", Identity.chosen_look(), usual)
+	_equal("back to how it came", back, usual)
 
 
 func _on_the_map() -> void:
@@ -214,7 +212,7 @@ func _on_the_map() -> void:
 				await _pass(identity)  # every shape is really drawn: an error in one of them fails the suite
 				var fill := marks.get_child(0).get_node("DefiladeEsIdentityTint")
 				_equal("corners in use reach the fill", [fill.numbered, fill.warned], [used, used])
-	Modules.usual_look(Modules.IDENTITY)
+	Modules.usual_settings(Modules.IDENTITY)
 	entries[0].held = false
 	var sample: Array = identity.sample()
 	_equal("a sample of each", sample.map(func(shown: Array) -> bool: return shown[0].get_child(0).has_node("DefiladeEsIdentity")), [true, true, true, true, true, true])

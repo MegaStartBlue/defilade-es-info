@@ -7,6 +7,9 @@ const MARK := "\u2060"  # word joiner: no width, and unlike U+200B the game does
 const NO_NAME := "a player"  # what the game writes while it does not know the name: its own text
 
 
+static var marking := true  # nothing to protect while the translation is off
+
+
 ## Every word is marked, because the game draws a long line in pieces.
 static func as_written(text: String) -> String:
 	return MARK + text.replace(" ", " " + MARK)
@@ -26,6 +29,8 @@ static func watch(node: Node) -> void:
 
 ## The signal comes right before the node draws, and the deferred call right after.
 static func _mark_while_drawn(chat: Control) -> void:
+	if not marking:
+		return
 	var said: Array = chat.get("lines")
 	var marked := []
 	for line in said:
