@@ -25,6 +25,11 @@
   "key": "MORTAR"
  },
  {
+  "regex": "^MORTAR(\\s+)OUT OF AMMO$",
+  "replace": "MORTERO$1SIN MUNICIÓN",
+  "key": "MORTAR"
+ },
+ {
   "regex": "^VEHICLE(\\s+)NOT READY$",
   "replace": "VEHÍCULO$1SIN PREPARAR",
   "key": "VEHICLE"
@@ -269,6 +274,11 @@
   "regex": "^ATGM(\\s+)OUT OF RANGE$",
   "replace": "ATGM$1FUERA DE ALCANCE",
   "key": "RANGE"
+ },
+ {
+  "regex": "^ATGM(\\s+)OUT OF AMMO$",
+  "replace": "ATGM$1SIN MUNICIÓN",
+  "key": "ATGM"
  },
  {
   "regex": "^(.+?)! Upstairs!$",
