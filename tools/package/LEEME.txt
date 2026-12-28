@@ -21,7 +21,11 @@ Sin nada señalado, el panel muestra una chuleta de qué gana a qué.
 En el menú de construcción, el panel sale a la izquierda solo con lo que no dice la ayuda del juego.
 
 MENÚ DEL MOD: pulsa Insert, o usa el enlace al pie del menú principal.
-Ahí activas o desactivas la traducción, la ficha F2, el historial, la cámara, la munición y la identificación de unidades, y cambias las teclas.
+A la izquierda está cada parte del mod con su interruptor: la traducción, la ficha F2, el historial, la munición, la identificación de unidades y la cámara.
+Elige una para ver sus ajustes y sus teclas.
+"Todo el mod" lo apaga todo a la vez y el juego queda como sin el mod. Al encenderlo, cada parte vuelve como la tenías.
+Todo cambia al momento. Solo hay que reiniciar si abriste el juego sin la traducción y quieres volver a ella: el menú te avisa.
+Los subtítulos del tutorial también cambian al reiniciar.
 Solo tiene los ajustes del mod: los del juego siguen en sus Opciones.
 
 CÁMARA LIBRE: pulsa Fin en la partida para activarla o volver a la normal.
@@ -34,13 +38,13 @@ MUNICIÓN: una línea dentro del icono de cada unidad, en la lista de arriba a l
 Se vacía como la de vida: naranja si queda la mitad o menos, roja si casi no queda y hueca si no queda nada. En el menú del mod eliges, por separado para la lista y el mapa: siempre, solo si queda poca o nunca.
 Si la unidad lleva varios tipos (cohetes, misiles, mortero, drones), la línea va en partes: primero el arma principal y al final los misiles.
 En turquesa, las cajas que lleva para otras unidades: las del camión de munición, el utilitario y los transportes blindados.
-En el menú del mod, PERSONALIZAR cambia los colores (hay avisos para daltónicos) y el grosor, y POR DEFECTO vuelve a los de siempre.
+En el menú del mod cambias los colores (hay avisos para daltónicos) y el grosor, y "Restablecer este módulo" vuelve a los de siempre.
 La ametralladora de los tanques no se cuenta.
 Las unidades sin munición propia no la llevan.
 
 IDENTIFICACIÓN DE UNIDADES: en el mapa, las tuyas llevan un marco, las de tus aliados una barra a la izquierda y las del enemigo un marco rojo con la esquina llena.
 Cada jugador conserva su color.
-En el menú del mod puedes cambiar el diseño, los colores y el grosor, y volver a los de siempre con POR DEFECTO.
+En el menú del mod puedes cambiar el diseño, los colores y el grosor, y volver a los de siempre con "Restablecer este módulo".
 
 HISTORIAL: al volver al menú principal verás una tarjeta de tu última partida.
 El enlace "Historial de partidas" abre tus victorias, derrotas, ratios y rachas. Se guarda solo en tu PC.
@@ -70,7 +74,7 @@ SI ALGO FALLA
 -------------
 - El menú sale en inglés: instala el mod otra vez. Puede pasar tras una actualización del juego.
 - F2 no reconoce una ficha: avísanos con una captura.
-- Otro fallo del mod: pulsa Insert y elige INFORMAR DE UN FALLO. Puedes copiar el informe o abrir un aviso en GitHub.
+- Otro fallo del mod: pulsa Insert y elige "Informar de un fallo". Puedes copiar el informe o abrir un aviso en GitHub.
   El informe lleva las versiones, los módulos activos y los fallos detectados. No se envía nada por sí solo.
 
 AVISAR DE UN FALLO DEL JUEGO

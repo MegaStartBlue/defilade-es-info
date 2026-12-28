@@ -13,7 +13,7 @@ Desarrollado por EL LOBO SOFTWARE.
 - **Munición de tus unidades**: una línea dentro del icono de cada unidad, en la lista y en el mapa, naranja si queda poca y roja si casi no queda. En turquesa, las cajas que lleva para otras unidades. Los colores y el grosor se pueden cambiar.
 - **Identificación de unidades**: en el mapa se ve de un vistazo qué es tuyo (marco), de un aliado (barra a la izquierda) o del enemigo (marco rojo con la esquina llena), y cada jugador conserva su color. Si ese color se parece al del enemigo, sale más claro. El diseño, los colores y el grosor se pueden cambiar.
 - **Historial de partidas**: victorias, derrotas, ratios y rachas, con una tarjeta de la última partida en el menú principal.
-- **Menú del mod**: con Insert activas o desactivas cada parte, también la traducción, y cambias las teclas y los ajustes del mod. Los del juego siguen en sus Opciones.
+- **Menú del mod**: con Insert enciendes o apagas cada parte, o todo a la vez para dejar el juego como sin el mod, y cambias las teclas y los ajustes del mod. Los del juego siguen en sus Opciones.
 - **Informar de un fallo**: un botón del menú del mod prepara un informe corto para copiarlo o abrir un aviso en GitHub. Lo lees antes y no se envía nada solo.
 - **Nombres que caben en las fichas**, sin textos cortados.
 - **Manual de unidades**: una página que se abre en el navegador, con todo explicado.

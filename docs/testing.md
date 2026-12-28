@@ -69,7 +69,9 @@ Se comprueban en una batalla real, porque las pruebas automáticas usan una cám
 - Barras de munición: solo en unidades propias, y ninguna al desactivar el módulo.
 - Identificación: marco en las propias, barra en las aliadas y marco rojo con esquina en las enemigas, con zoom y sin él.
   El número de grupo y el punto de aviso se ven enteros, también al seleccionar, y no queda nada al desactivar el módulo.
-- Informar de un fallo: el informe se lee entero, Volver y Escape funcionan, y no contiene rutas ni el nombre de usuario.
+- Informar de un fallo: el informe se lee entero, Escape cierra el menú, y no contiene rutas ni el nombre de usuario.
 - Escribir una nota (L): ninguna tecla del mod responde.
 - Menú del mod abierto: ninguna tecla llega a la batalla y Escape solo cierra el menú.
-- Arrancar con la traducción desactivada: el juego sale en inglés y el resto del mod funciona.
+- "Todo el mod" en plena batalla: el juego queda en inglés y sin nada del mod, también las tarjetas de construcción, y vuelve entero al encenderlo.
+- Arrancar con la traducción apagada: el juego sale en inglés y el resto del mod funciona. Al encenderla, el menú pide reiniciar.
+- Arrancar con todo apagado: el juego sale como sin el mod, salvo el enlace al menú al pie del menú principal.
