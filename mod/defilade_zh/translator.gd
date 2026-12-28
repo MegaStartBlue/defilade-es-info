@@ -6,6 +6,7 @@ extends Translation
 ## - "scripts/<檔>.gdc"：.gdc 掛鉤送來的自繪文字，依序查逐檔 -> script -> ui。
 ## - 結尾 "#w"：自繪換行函式的輸入，結果在合法斷行點插入 U+200B（沒有譯文就用原文）。
 
+const _TYPED := preload("typed_text.gd")
 const MAX_CACHE := 8192
 const MAX_MISSES := 4096
 const WRAP_SUFFIX := "#w"
@@ -170,6 +171,8 @@ func _get_plural_message(
 func _resolve(src: String, ctx: String) -> StringName:
 	if src == "":
 		return &""
+	if _TYPED.is_typed(src):
+		return StringName(wrap_breaks(src)) if ctx.ends_with(WRAP_SUFFIX) else &""
 	# Language.as_word 的 kind 是原版術語分類；不讓通用 UI 詞或樣板先占用自繪詞。
 	if ctx != "" and not ctx.begins_with("scripts/") and ctx != "script" and not ctx.ends_with(WRAP_SUFFIX):
 		return StringName(exact_ctx.get(ctx + "\u0004" + src, ""))

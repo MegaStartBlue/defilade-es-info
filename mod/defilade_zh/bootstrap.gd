@@ -10,6 +10,7 @@ const _PATCHER_SCRIPT := preload("patcher.gd")
 const _FONT_SCRIPT := preload("font_patch.gd")
 const _CREDIT_SCRIPT := preload("credit.gd")
 const _SETTINGS_SCRIPT := preload("mod_settings.gd")
+const _TYPED_SCRIPT := preload("typed_text.gd")
 
 var _base_dir: String = ""
 var _lang: String = "zh_TW"
@@ -139,6 +140,7 @@ func _ready() -> void:
 		TranslationServer.set_locale(_lang)
 		get_tree().root.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_ALWAYS
 		get_tree().node_added.connect(_watch_display)
+		get_tree().node_added.connect(_TYPED_SCRIPT.watch)
 		_queue_locale_check()
 	_activar_castellano()
 	_activar_castellano.call_deferred()

@@ -45,6 +45,7 @@ for (const dir of ['before', 'after']) fs.mkdirSync(path.join(PROJECT, dir), { r
 fs.writeFileSync(path.join(PROJECT, 'project.godot'), 'config_version=5\n\n[application]\nconfig/name="compare translator"\n');
 fs.writeFileSync(path.join(PROJECT, 'run.gd'), RUNNER);
 fs.writeFileSync(path.join(PROJECT, 'before/translator.gd'), execFileSync('git', ['show', `${ref}:mod/defilade_zh/translator.gd`], { cwd: ROOT }));
+for (const dir of ['before', 'after']) fs.copyFileSync(path.join(MOD, 'typed_text.gd'), path.join(PROJECT, dir, 'typed_text.gd'));
 fs.copyFileSync(path.join(MOD, 'translator.gd'), path.join(PROJECT, 'after/translator.gd'));
 for (const file of ['messages_es.json', 'patterns_es.json']) fs.copyFileSync(path.join(MOD, file), path.join(PROJECT, file));
 
