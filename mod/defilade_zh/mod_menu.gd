@@ -177,7 +177,7 @@ func _fill_look(module: Dictionary) -> void:
 		else:
 			_setting_row(module.id, option)
 	_body.add_child(_STYLE.rule())
-	_row(_STYLE.label("Vuelve a los colores y al grosor de siempre.", _font, _STYLE.MUTE, 12)).add_child(_button("POR DEFECTO", _usual_look.bind(module.id), _CREDIT.LINK))
+	_row(_STYLE.label("Vuelve al diseño y a los colores de siempre.", _font, _STYLE.MUTE, 12)).add_child(_button("POR DEFECTO", _usual_look.bind(module.id), _CREDIT.LINK))
 
 
 func _show_look(id: String) -> void:
@@ -252,9 +252,11 @@ func _inset_row(text: String) -> HBoxContainer:
 ## All the colours at once, a click on one takes it. The one its neighbour uses is dimmed: two lines alike would say nothing.
 func _colour_row(id: String, option: Dictionary) -> void:
 	var chosen: Variant = _MODULES.setting(id, option.key)
-	var taken: Variant = _MODULES.setting(id, option.unlike)
+	var taken: Variant = _MODULES.setting(id, option.unlike) if option.has("unlike") else null
 	var row := _inset_row("%s: %s" % [option.name, option.choices[chosen].to_lower()])
 	row.add_theme_constant_override(&"separation", 6)
+	if option.has("automatic"):
+		row.add_child(_button("AUTOMÁTICO", _set_option.bind(id, option.key, option.automatic), _GOOD if chosen == option.automatic else _CREDIT.LINK))
 	for colour: String in option.colours:
 		var swatch := _button("", _set_option.bind(id, option.key, colour), option.colours[colour])
 		swatch.name = "%s_%s" % [option.key, colour]

@@ -11,7 +11,7 @@ Los dos primeros son automáticos; el tercero lo hace una persona en el juego.
 |---|---|
 | `tools/check.js` | Textos con marcadores (`%d`, `%s`) que no coinciden con el original y reglas de traducción mal escritas. |
 | `tools/check-scripts.js` | Errores de sintaxis y de tipos en los scripts `.gd`, analizados con Godot 4.7.1, la misma versión del juego. |
-| `tools/check-features.js` | Fallos del historial, la cámara, la munición, las teclas y los ajustes (`tests/*_test.gd`). |
+| `tools/check-features.js` | Fallos del historial, la cámara, la munición, la identificación de unidades, las teclas y los ajustes (`tests/*_test.gd`). |
 
 `check-scripts.js` necesita Godot 4.7.1 en `.tools/godot/` (fuera de git).
 Se descarga de https://github.com/godotengine/godot/releases/tag/4.7.1-stable (`Godot_v4.7.1-stable_win64.exe.zip`) y se verifica con su `SHA512-SUMS.txt`.
@@ -67,6 +67,8 @@ Se comprueban en una batalla real, porque las pruebas automáticas usan una cám
 - F5 después de desactivar y activar el módulo en plena partida.
 - Rueda con el ratón en una esquina, también en pausa: el punto señalado no se mueve. Al seguir una unidad, sigue centrada.
 - Barras de munición: solo en unidades propias, y ninguna al desactivar el módulo.
+- Identificación: marco en las propias, barra en las aliadas y marco rojo con esquina en las enemigas, con zoom y sin él.
+  El número de grupo y el punto de aviso se ven enteros, también al seleccionar, y no queda nada al desactivar el módulo.
 - Informar de un fallo: el informe se lee entero, Volver y Escape funcionan, y no contiene rutas ni el nombre de usuario.
 - Escribir una nota (L): ninguna tecla del mod responde.
 - Menú del mod abierto: ninguna tecla llega a la batalla y Escape solo cierra el menú.

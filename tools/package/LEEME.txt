@@ -21,7 +21,7 @@ Sin nada señalado, el panel muestra una chuleta de qué gana a qué.
 En el menú de construcción, el panel sale a la izquierda solo con lo que no dice la ayuda del juego.
 
 MENÚ DEL MOD: pulsa Insert, o usa el enlace al pie del menú principal.
-Ahí activas o desactivas la traducción, la ficha F2, el historial, la cámara y la munición, y cambias las teclas.
+Ahí activas o desactivas la traducción, la ficha F2, el historial, la cámara, la munición y la identificación de unidades, y cambias las teclas.
 Solo tiene los ajustes del mod: los del juego siguen en sus Opciones.
 
 CÁMARA LIBRE: pulsa Fin en la partida para activarla o volver a la normal.
@@ -37,6 +37,10 @@ En turquesa, las cajas que lleva para otras unidades: las del camión de munici�
 En el menú del mod, PERSONALIZAR cambia los colores (hay avisos para daltónicos) y el grosor, y POR DEFECTO vuelve a los de siempre.
 La ametralladora de los tanques no se cuenta.
 Las unidades sin munición propia no la llevan.
+
+IDENTIFICACIÓN DE UNIDADES: en el mapa, las tuyas llevan un marco, las de tus aliados una barra a la izquierda y las del enemigo un marco rojo con la esquina llena.
+Cada jugador conserva su color.
+En el menú del mod puedes cambiar el diseño, los colores y el grosor, y volver a los de siempre con POR DEFECTO.
 
 HISTORIAL: al volver al menú principal verás una tarjeta de tu última partida.
 El enlace "Historial de partidas" abre tus victorias, derrotas, ratios y rachas. Se guarda solo en tu PC.

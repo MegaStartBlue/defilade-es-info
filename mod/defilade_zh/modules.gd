@@ -4,6 +4,7 @@ extends Node
 const TRANSLATION := "traduccion"
 const CAMERA := "camara"
 const AMMO := "municion"
+const IDENTITY := "identificacion"
 const AMMO_CHOICES := {"siempre": "SIEMPRE", "poca": "SI QUEDA POCA", "nunca": "NUNCA"}
 ## Orange and red are left out: they are the warnings.
 const AMMO_COLOURS := {
@@ -21,6 +22,30 @@ const AMMO_COLOURS := {
 	"rosa": Color(1.0, 0.60, 0.78),
 }
 const AMMO_COLOUR_NAMES := {
+	"arena": "Arena",
+	"blanco": "Blanco",
+	"gris": "Gris",
+	"amarillo": "Amarillo",
+	"lima": "Lima",
+	"verde_vivo": "Verde",
+	"verde": "Turquesa",
+	"celeste": "Celeste",
+	"azul": "Azul",
+	"violeta": "Violeta",
+	"magenta": "Magenta",
+	"rosa": "Rosa",
+}
+## None of them is among the colours for the player's side, so an enemy never looks like an ally.
+const ENEMY_COLOURS := {
+	"rojo": Color(1.0, 0.16, 0.13),
+	"naranja": Color(1.0, 0.50, 0.05),
+	"fucsia": Color(1.0, 0.08, 0.50),
+	"granate": Color(0.66, 0.04, 0.10),
+}
+## The colour that the game gives each player in the match, instead of one of the list.
+const MATCH_COLOUR := "partida"
+const SIDE_COLOUR_NAMES := {
+	MATCH_COLOUR: "El de la partida",
 	"arena": "Arena",
 	"blanco": "Blanco",
 	"gris": "Gris",
@@ -52,6 +77,20 @@ const LIST := [
 		{"key": "color_avisos", "name": "Avisos de poca munición", "usual": "naranja_rojo", "choices": {"naranja_rojo": "NARANJA Y ROJO", "daltonicos": "DALTÓNICOS"}},
 		{"key": "color_cajas", "name": "Cajas para otros", "usual": "verde", "choices": AMMO_COLOUR_NAMES, "colours": AMMO_COLOURS, "unlike": "color_municion"},
 		{"key": "grosor", "name": "Grosor de la línea", "usual": "normal", "choices": {"fina": "FINA", "normal": "NORMAL", "gruesa": "GRUESA"}},
+	]},
+	{"id": IDENTITY, "name": "Identificación de unidades", "say": "Marca en el mapa cuáles son tuyas, de tus aliados y del enemigo.", "script": "unit_identity.gd", "settings": [
+		{"key": "marcar_propias", "name": "Marcar las tuyas", "usual": true},
+		{"key": "marcar_aliadas", "name": "Marcar las de tus aliados", "usual": true},
+		{"key": "marcar_enemigas", "name": "Marcar las del enemigo", "usual": true},
+	], "look_name": "Diseño y colores", "look": [
+		{"key": "forma_propias", "name": "Tus unidades", "usual": "marco", "choices": {"marco": "MARCO", "esquinas": "ESQUINAS"}},
+		{"key": "forma_seleccion", "name": "Al seleccionarlas", "usual": "esquinas", "choices": {"esquinas": "ESQUINAS BLANCAS", "halo": "HALO DE LUZ", "fondo": "FONDO", "fondo_vivo": "FONDO VIVO"}},
+		{"key": "forma_aliadas", "name": "Aliados", "usual": "barra_borde", "choices": {"barra_borde": "BARRA Y BORDE", "barra": "BARRA", "barra_abajo": "BARRA ABAJO"}},
+		{"key": "forma_enemigas", "name": "Enemigos", "usual": "esquina", "choices": {"esquina": "ESQUINA", "puntas": "PUNTAS", "fondo": "FONDO", "recortado": "RECORTADO", "esquinas": "SOLO ESQUINAS", "barras": "BARRAS"}},
+		{"key": "color_propias", "name": "Tu color", "usual": MATCH_COLOUR, "automatic": MATCH_COLOUR, "choices": SIDE_COLOUR_NAMES, "colours": AMMO_COLOURS, "unlike": "color_aliadas"},
+		{"key": "color_aliadas", "name": "Color de aliados", "usual": MATCH_COLOUR, "automatic": MATCH_COLOUR, "choices": SIDE_COLOUR_NAMES, "colours": AMMO_COLOURS, "unlike": "color_propias"},
+		{"key": "color_enemigas", "name": "Color de enemigos", "usual": "rojo", "choices": {"rojo": "Rojo", "naranja": "Naranja", "fucsia": "Fucsia", "granate": "Granate"}, "colours": ENEMY_COLOURS},
+		{"key": "grosor", "name": "Grosor", "usual": "normal", "choices": {"fino": "FINO", "normal": "NORMAL", "grueso": "GRUESO"}},
 	]},
 ]
 const _SETTINGS := preload("mod_settings.gd")

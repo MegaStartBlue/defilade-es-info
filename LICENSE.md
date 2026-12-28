@@ -4,7 +4,7 @@ Este proyecto reúne trabajo de varios autores, y cada parte conserva su licenci
 
 | Parte | Autor | Licencia |
 |---|---|---|
-| Ficha F2, cámara, historial, munición, menú del mod, informe de fallos, manual, herramientas y pruebas | EL LOBO SOFTWARE | Uso reservado (ver abajo) |
+| Ficha F2, cámara, historial, munición, identificación de unidades, menú del mod, informe de fallos, manual, herramientas y pruebas | EL LOBO SOFTWARE | Uso reservado (ver abajo) |
 | Traducción al castellano de partida y sus cambios | linkdeb, con cambios de EL LOBO SOFTWARE | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) |
 | Cargador `hid.dll` y código de carga y traducción (`bootstrap.gd`, `patcher.gd`, `translator.gd`, `font_patch.gd`, `credit.gd`, `update.gd`) | Minidoracat, con cambios de linkdeb y de EL LOBO SOFTWARE | MIT |
 | Fuente Inter | The Inter Project Authors | SIL Open Font License 1.1 |

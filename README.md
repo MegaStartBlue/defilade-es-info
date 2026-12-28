@@ -11,6 +11,7 @@ Desarrollado por EL LOBO SOFTWARE.
 - **Cámara libre**: pulsa Fin para activarla. Q y E giran sin saltos, Mayús con el botón central del ratón gira e inclina, y F5 vuelve a la vista original. Con Fin vuelves a la cámara normal.
 - **Zoom hacia el ratón**: la rueda acerca y aleja el punto que señalas, también con la cámara normal.
 - **Munición de tus unidades**: una línea dentro del icono de cada unidad, en la lista y en el mapa, naranja si queda poca y roja si casi no queda. En turquesa, las cajas que lleva para otras unidades. Los colores y el grosor se pueden cambiar.
+- **Identificación de unidades**: en el mapa se ve de un vistazo qué es tuyo (marco), de un aliado (barra a la izquierda) o del enemigo (marco rojo con la esquina llena), y cada jugador conserva su color. Si ese color se parece al del enemigo, sale más claro. El diseño, los colores y el grosor se pueden cambiar.
 - **Historial de partidas**: victorias, derrotas, ratios y rachas, con una tarjeta de la última partida en el menú principal.
 - **Menú del mod**: con Insert activas o desactivas cada parte, también la traducción, y cambias las teclas y los ajustes del mod. Los del juego siguen en sus Opciones.
 - **Informar de un fallo**: un botón del menú del mod prepara un informe corto para copiarlo o abrir un aviso en GitHub. Lo lees antes y no se envía nada solo.
@@ -83,7 +84,7 @@ Cómo se prueba antes de publicar: [docs/testing.md](docs/testing.md).
 
 ## Créditos y licencias
 
-- **EL LOBO SOFTWARE**: esta edición, la ficha F2, la cámara, el historial, la munición, el menú del mod y el manual de unidades. Uso reservado: no se pueden copiar, modificar ni volver a publicar sin autorización por escrito.
+- **EL LOBO SOFTWARE**: esta edición, la ficha F2, la cámara, el historial, la munición, la identificación de unidades, el menú del mod y el manual de unidades. Uso reservado: no se pueden copiar, modificar ni volver a publicar sin autorización por escrito.
 - **[linkdeb](https://www.nexusmods.com/defilade/mods/92)**: la traducción al castellano de la que parte este mod, con mejoras de su versión 0.2.3-es5-beta14 (CC BY 4.0).
 - **[Minidoracat](https://github.com/Minidoracat/Defilade_zh)**: Defilade_zh, el cargador y el código de traducción (MIT).
 - **Inter**: la fuente (SIL Open Font License 1.1).
