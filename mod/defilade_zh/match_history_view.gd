@@ -30,6 +30,8 @@ const _WHY := {
 var _history: RefCounted = _HISTORY.new()
 var _mark: Label
 var _page: Control
+var _notes: Control  # panel de notas del parche del juego: ocupa el mismo sitio que la tarjeta
+var _notes_open := false
 var _host: Node
 var _footer: LinkButton
 var _card: PanelContainer
@@ -41,6 +43,7 @@ var _online := true  # pestaña abierta en la página
 func _ready() -> void:
 	name = "DefiladeEsMatchHistory"
 	process_mode = PROCESS_MODE_ALWAYS
+	set_process(false)  # solo mientras hay tarjeta
 	get_tree().node_added.connect(_watch)
 	var menu := get_tree().root.find_child("TesterMenu", true, false)
 	if menu != null and menu.is_node_ready():  # el módulo se ha activado desde el propio menú
@@ -64,6 +67,7 @@ func _on_menu(menu: Node) -> void:
 	_page = menu.get("_main_page") as Control
 	if _mark == null or _page == null:
 		return
+	_notes = menu.find_child("PatchNotes", true, false) as Control
 	_host = _mark.get_parent()
 	_page.visibility_changed.connect(_sync)
 	_add_footer_link()
@@ -95,9 +99,20 @@ func _sync() -> void:
 	if not is_instance_valid(_page):
 		return
 	if is_instance_valid(_card):
-		_card.visible = _page.visible and not is_instance_valid(_sheet)
+		_card.visible = _page.visible and not _notes_open and not is_instance_valid(_sheet)
 	if is_instance_valid(_sheet) and not _page.visible:
 		_sheet.queue_free()
+
+
+## El juego no avisa cuando abre las notas del parche, solo cuando las cierra.
+func _process(_delta: float) -> void:
+	if not is_instance_valid(_card):
+		set_process(false)
+		return
+	var open: bool = is_instance_valid(_notes) and _notes.has_method(&"is_open") and _notes.call(&"is_open")
+	if open != _notes_open:
+		_notes_open = open
+		_sync()
 
 
 # --- Tarjeta de la última partida ---
@@ -142,6 +157,7 @@ func _show_card(m: Dictionary) -> void:
 	_card.minimum_size_changed.connect(_fit_card)
 	_fit_card()
 	_sync()
+	set_process(true)
 	# El texto con ajuste de línea no tiene ancho en el primer fotograma: fundir cuando esté maquetado, como en update.gd.
 	_card.modulate.a = 0.0
 	_card.create_tween().tween_property(_card, ^"modulate:a", 1.0, 0.3).set_delay(0.1)

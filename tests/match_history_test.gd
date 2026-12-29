@@ -2,6 +2,7 @@ extends SceneTree
 ## Pruebas del historial de partidas. Se ejecutan con: node tools/check-features.js
 
 const History := preload("res://defilade_zh/match_history.gd")
+const View := preload("res://defilade_zh/match_history_view.gd")
 const START := "0:10:00.000  MATCH    start  RTS  |  TOWNS AND TRENCHES, WINTER  |  size MEDIUM  |  %s  |  seed 1  |  %s  |  graphics HIGH  |  rules CONQUEST 150  |  ai ECHELON"
 const FRONT := "0:40:00.000  MENU     the front end (its own battle behind it)"
 const FILE := "play_2026-12-26_23-55-00.log"
@@ -41,10 +42,34 @@ func _init() -> void:
 	_equal("bots of an earlier room are forgotten", History.parse(FILE, "\n".join([people.replace("[]", '["w2"]'), blue, FRONT, people, blue, FRONT]), false).back().online, true)
 	_equal("own side", m.side + " v " + m.enemy, "RED v BLUE")
 	_casualties()
+	_card_gives_way_to_patch_notes()
 	_statistics()
 	_stored(blue, red)
 	print("match history: %s" % ("all passed" if _failed == 0 else "%d FAILED" % _failed))
 	quit(1 if _failed else 0)
+
+
+func _card_gives_way_to_patch_notes() -> void:
+	var view := View.new()
+	var notes := PatchNotes.new()
+	view._page = Control.new()
+	view._card = PanelContainer.new()
+	view._notes = notes
+	notes.opened = true
+	view._process(0.0)
+	_equal("card hidden while the patch notes are open", view._card.visible, false)
+	notes.opened = false
+	view._process(0.0)
+	_equal("card back once they close", view._card.visible, true)
+	for n: Node in [view._page, view._card, notes, view]:
+		n.free()
+
+
+class PatchNotes extends Control:
+	var opened := false
+
+	func is_open() -> bool:
+		return opened
 
 
 func _casualties() -> void:
