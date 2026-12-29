@@ -2473,7 +2473,7 @@
   "contains": ""
  },
  {
-  "regex": "^([A-Z])  (THE (?:TRENCHES|FARM|VILLAGE))$",
+  "regex": "^([A-Z])  (THE (?:TRENCHES|FARM|VILLAGE|HOLLOW MOUNTAIN))$",
   "replace": "$1  $T2",
   "key": "THE",
   "prefix": "",

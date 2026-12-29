@@ -57,7 +57,7 @@ const STATS = {
   '2 transportes': [['Arma', 'Ninguna'], ['Pasajeros', '10 dentro'], ['Encima', '4 en M113, 6 en MT-LB']],
   'Tanque': [['A tropas', '115 m'], ['A blindados', '264 m'], ['En Frentes', '184 m y 422 m'], ['Munición', '24 proyectiles'], ['Recarga', '13,5 s']],
   'Antiaéreo': [['Gepard', '2 cañones 35 mm, 9-230 m'], ['Munición', '640, recarga 36 s'], ['Kub', '3 misiles, 44-260 m'], ['Sin aviones', 'Gepard tira a tropas a 120 m']],
-  'M119 y Grad': [['M119', 'Obús de 105 mm, 12 disparos'], ['Alcance M119', '72-260 m; 520 m en escaramuza'], ['Alcance Grad', '45-170 m; 272 m en escaramuza'], ['Recarga Grad', '30 s y 6 cajas; escaramuza, 1 min']],
+  'M119 y Grad': [['M119', 'Obús de 105 mm, 12 disparos'], ['Alcance M119', '72-221 m; 442 m en escaramuza'], ['Alcance Grad', '45-204 m; 326 m en escaramuza'], ['Recarga Grad', '30 s y 6 cajas; escaramuza, 1 min']],
   'Katyusha': [['Arma', 'Cohetes muy dispersos'], ['Alcance', '136 m; 272 m en escaramuza'], ['Recarga', '12 s y 2 cajas'], ['Aguanta', 'Cae de 1 cohete']],
   'TOS-1A': [['Arma', '24 cohetes termobáricos'], ['Alcance', '50-110 m; 188 m en escaramuza'], ['En Frentes', '220 m'], ['Recarga', '45 s y 10 cajas']],
   'Scud': [['Lanzamiento', '41 s tras el clic'], ['Alcance', '182 m; 364 m en escaramuza'], ['Mínimo', '110 m'], ['Mata', 'A 59 m; nada pasados 98 m'], ['Recarga', 'Solo en base, 120 s']],
