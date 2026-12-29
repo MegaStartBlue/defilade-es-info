@@ -1305,14 +1305,14 @@
  },
  {
   "regex": "^The\\ match\\ runs\\ on\\ (.+)'s\\ computer,\\ about\\ (\\d+)\\ ms\\ from\\ you\\.$",
-  "replace": "La partida se aloja en el equipo de $1, a unos $2 ms de ti.",
+  "replace": "La partida se aloja en el ordenador de $1, a unos $2 ms de ti.",
   "key": "runs",
   "prefix": "",
   "contains": ""
  },
  {
   "regex": "^The\\ match\\ runs\\ on\\ (.+)'s\\ computer\\.$",
-  "replace": "La partida se aloja en el equipo de $1.",
+  "replace": "La partida se aloja en el ordenador de $1.",
   "key": "runs",
   "prefix": "",
   "contains": ""
@@ -21507,7 +21507,7 @@
  },
  {
   "regex": "^(.*?)'s\\ computer$",
-  "replace": "el equipo de $t1",
+  "replace": "el ordenador de $t1",
   "key": "computer",
   "prefix": "",
   "contains": ""

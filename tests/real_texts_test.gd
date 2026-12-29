@@ -41,6 +41,13 @@ const ARMY_CAPS := {
 	"150 EACH · 300 TOTAL": "150 cada uno · 300 total",
 	"175 EACH · 350 TOTAL": "175 cada uno · 350 total",
 }
+## Words the multiplayer page shows side by side, so they have to agree.
+const MATCH_FOUND := {
+	"1v1": "1v1",
+	"SHOW": "VER",
+	"The match runs on Smith's computer, about 13 ms from you.": "La partida se aloja en el ordenador de Smith, a unos 13 ms de ti.",
+	"The match runs on Smith's computer.": "La partida se aloja en el ordenador de Smith.",
+}
 const LOBBY := "2v2v2, three sides, every one against the other two. Every player and every bot has his own supply. An open seat stays empty: add bots to a side, and click a bot to change its personality."
 
 var _failed := 0
@@ -57,6 +64,8 @@ func _init() -> void:
 		_equal(text, translator._get_message(StringName(text), CARD), CARD_TEXTS[text])
 	for text in ARMY_CAPS:
 		_equal(text, translator._get_message(StringName(text), &""), ARMY_CAPS[text])
+	for text in MATCH_FOUND:
+		_equal(text, translator._get_message(StringName(text), &""), MATCH_FOUND[text])
 	_equal("lobby", translator._get_message(StringName(LOBBY), &""), "2v2v2, tres bandos enfrentados. Cada jugador y cada bot tiene sus propios suministros. Las plazas libres quedan vacías. Añade bots y haz clic en ellos para cambiar su personalidad.")
 	print("real texts: %s" % ("all passed" if _failed == 0 else "%d FAILED" % _failed))
 	quit(mini(_failed, 1))
