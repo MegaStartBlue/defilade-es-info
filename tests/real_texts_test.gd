@@ -38,8 +38,8 @@ const CARD_TEXTS := {
 }
 ## The army cap reads the same at every step; a longer one runs over its label.
 const ARMY_CAPS := {
-	"150 EACH · 300 TOTAL": "150 C/U · 300 TOTAL",
-	"175 EACH · 350 TOTAL": "175 C/U · 350 TOTAL",
+	"150 EACH · 300 TOTAL": "150 cada uno · 300 total",
+	"175 EACH · 350 TOTAL": "175 cada uno · 350 total",
 }
 const LOBBY := "2v2v2, three sides, every one against the other two. Every player and every bot has his own supply. An open seat stays empty: add bots to a side, and click a bot to change its personality."
 

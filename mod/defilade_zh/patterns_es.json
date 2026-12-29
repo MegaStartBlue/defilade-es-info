@@ -9684,7 +9684,7 @@
  },
  {
   "regex": "^([-+]?\\d+)\\ EACH\\ ·\\ ([-+]?\\d+)\\ TOTAL$",
-  "replace": "$1 C/U · $2 TOTAL",
+  "replace": "$1 cada uno · $2 total",
   "key": "TOTAL",
   "prefix": "",
   "contains": ""
