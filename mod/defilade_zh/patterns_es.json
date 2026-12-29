@@ -21581,5 +21581,82 @@
   "key": "SAVED",
   "prefix": "",
   "contains": ""
+ },
+ {
+  "regex": "^Their HQ cannot be blown up\\. Drive everyone out and hold it for (.+?)\\.$",
+  "replace": "Su CG no se puede volar. Expulsa a todos y mantenlo durante $1.",
+  "key": "blown",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^THEIR HQ CANNOT BE BLOWN UP\\. DRIVE EVERYONE OUT AND HOLD IT FOR (.+?)\\.$",
+  "replace": "SU CG NO SE PUEDE VOLAR. EXPULSA A TODOS Y MANTENLO DURANTE $1.",
+  "key": "EVERYONE",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^Their railhead cannot be blown up\\. Drive everyone out and hold it for (.+?)\\.$",
+  "replace": "Su terminal no se puede volar. Expulsa a todos y mantenla durante $1.",
+  "key": "blown",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^THEIR RAILHEAD CANNOT BE BLOWN UP\\. DRIVE EVERYONE OUT AND HOLD IT FOR (.+?)\\.$",
+  "replace": "SU TERMINAL NO SE PUEDE VOLAR. EXPULSA A TODOS Y MANTENLA DURANTE $1.",
+  "key": "EVERYONE",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^THEIR HQ CANNOT FALL IN THE FIRST ([-+]?\\d+) MINUTES$",
+  "replace": "SU CG NO PUEDE CAER EN LOS PRIMEROS $1 MINUTOS",
+  "key": "FALL",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^THEIR RAILHEAD CANNOT FALL IN THE FIRST ([-+]?\\d+) MINUTES$",
+  "replace": "SU TERMINAL NO PUEDE CAER EN LOS PRIMEROS $1 MINUTOS",
+  "key": "FALL",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^HOLD THEIR HQ WITH ([-+]?\\d+) SOLDIERS ON FOOT$",
+  "replace": "MANTÉN SU CG CON $1 SOLDADOS A PIE",
+  "key": "FOOT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^HOLD THEIR RAILHEAD WITH ([-+]?\\d+) SOLDIERS ON FOOT$",
+  "replace": "MANTÉN SU TERMINAL CON $1 SOLDADOS A PIE",
+  "key": "FOOT",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^THEIR HQ FALLS WITH ([-+]?\\d+) SOLDIERS IN IT$",
+  "replace": "SU CG CAE CON $1 SOLDADOS DENTRO",
+  "key": "SOLDIERS",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^THEIR RAILHEAD FALLS WITH ([-+]?\\d+) SOLDIERS IN IT$",
+  "replace": "SU TERMINAL CAE CON $1 SOLDADOS DENTRO",
+  "key": "SOLDIERS",
+  "prefix": "",
+  "contains": ""
+ },
+ {
+  "regex": "^UNIT UI IS OFF\\.  (.+?) BRINGS IT BACK$",
+  "replace": "INTERFAZ DE UNIDADES OCULTA.  $1 LA MUESTRA",
+  "key": "UI",
+  "prefix": "",
+  "contains": ""
  }
 ]
