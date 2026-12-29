@@ -20520,7 +20520,13 @@
   "28 DEC": "28 DIC",
   "You can now take down your own buildings and outposts. Press PULL DOWN on one twice, then select some soldiers and right click it. You get half of a building's cost back once it is gone. The soldiers of an outpost return to your army.": "Ahora puedes desmontar tus edificios y puestos avanzados. Pulsa DESMONTAR dos veces en uno, selecciona soldados y haz clic derecho en él. Al desaparecer un edificio recuperas la mitad de su coste. Los soldados de un puesto avanzado vuelven a tu ejército.",
   "an enemy general with next to nobody left gives the match up. it holds no flag and one base at most then, and has a handful of soldiers against your army for three minutes": "un general enemigo al que casi no le queda nadie se rinde. en ese momento no tiene banderas, le queda una base como mucho y lleva tres minutos con un puñado de soldados contra tu ejército",
-  "to repair a building, right click it with an engineer held. on a damaged vehicle, hold the right mouse button. the whole squad goes": "para reparar un edificio, haz clic derecho en él con un zapador seleccionado. en un vehículo dañado, mantén pulsado el botón derecho. va todo el pelotón"
+  "to repair a building, right click it with an engineer held. on a damaged vehicle, hold the right mouse button. the whole squad goes": "para reparar un edificio, haz clic derecho en él con un zapador seleccionado. en un vehículo dañado, mantén pulsado el botón derecho. va todo el pelotón",
+  "scripts/ui/patch_notes_view.gdc\u0004Changes": "Cambios",
+  "scripts/ui/patch_notes_view.gdc\u0004CHANGES": "CAMBIOS",
+  "FPV drones come back slower at a base. A base now gives its drone pilots one new drone every 15 seconds, and all the pilots there share it. Before, every pilot got a new one each second, so a few pilots parked at a base could send drones without end.": "Los drones FPV se reponen más despacio en las bases. Ahora una base da a sus pilotos un dron nuevo cada 15 segundos, a repartir entre todos los que estén allí. Antes, cada piloto recibía uno por segundo, así que unos pocos pilotos parados en una base podían enviar drones sin fin.",
+  "A base keeps up to 4 drones ready, so a pilot who comes home empty still fills up. The enemy plays by the same rule. Ammo, grenades and rockets come back as fast as before.": "Una base guarda hasta 4 drones listos, así que un piloto que vuelve sin ninguno puede reponerlos todos. El enemigo juega con la misma regla. La munición, las granadas y los cohetes se reponen tan rápido como antes.",
+  "29 DEC": "29 DIC",
+  "Changes": "Cambios"
  },
  "sinks": {
   "calls": {
