@@ -36,6 +36,11 @@ const CARD_TEXTS := {
 	"YOUR OUTPOST  29 M, 35 AT LEAST": "TU PUESTO AV.  29 M, MÍNIMO 35",
 	"NEEDS A SOLDIER": "FALTA SOLDADO",
 }
+## The army cap reads the same at every step; a longer one runs over its label.
+const ARMY_CAPS := {
+	"150 EACH · 300 TOTAL": "150 C/U · 300 TOTAL",
+	"175 EACH · 350 TOTAL": "175 C/U · 350 TOTAL",
+}
 const LOBBY := "2v2v2, three sides, every one against the other two. Every player and every bot has his own supply. An open seat stays empty: add bots to a side, and click a bot to change its personality."
 
 var _failed := 0
@@ -50,6 +55,8 @@ func _init() -> void:
 		_equal(text, translator._get_message(StringName(text), SHOUT), SHOUTS[text])
 	for text in CARD_TEXTS:
 		_equal(text, translator._get_message(StringName(text), CARD), CARD_TEXTS[text])
+	for text in ARMY_CAPS:
+		_equal(text, translator._get_message(StringName(text), &""), ARMY_CAPS[text])
 	_equal("lobby", translator._get_message(StringName(LOBBY), &""), "2v2v2, tres bandos enfrentados. Cada jugador y cada bot tiene sus propios suministros. Las plazas libres quedan vacías. Añade bots y haz clic en ellos para cambiar su personalidad.")
 	print("real texts: %s" % ("all passed" if _failed == 0 else "%d FAILED" % _failed))
 	quit(mini(_failed, 1))
