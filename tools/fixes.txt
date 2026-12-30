@@ -1633,4 +1633,4 @@ Warning=>Aviso
 Wave pay=>Pago por oleada
 +%d%% A WAVE=>+%d%% POR OLEADA
 +%s A WAVE=>+%s POR OLEADA
-puts every man reached back as he was dealt=>cada uno como al principio
+puts every man reached back as he was dealt=>   cada uno como al principio

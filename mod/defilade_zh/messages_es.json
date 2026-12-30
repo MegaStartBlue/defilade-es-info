@@ -2021,7 +2021,7 @@
   "script\u0004%d MEN": "%d HOMBRES",
   "script\u0004RANK": "RANGO",
   "script\u0004RESET": "REINICIAR",
-  "script\u0004puts every man reached back as he was dealt": "cada uno como al principio",
+  "script\u0004puts every man reached back as he was dealt": "   cada uno como al principio",
   "script\u0004PICK UP THE TAPE": "COGER LA CINTA MÉTRICA",
   "script\u0004PUT IT AWAY": "GUARDARLA",
   "script\u0004%.1f M": "%.1f M",
@@ -6580,7 +6580,7 @@
   "script\u0004PLACE IT ON THE MAP, RIGHT-CLICK PUTS IT AWAY": "colócalo en el mapa; el clic derecho lo retira",
   "script\u0004NOTHING TO BUILD ON THIS GROUND": "nada que construir en este terreno",
   "script\u0004   %D VEHICLES": "   %d VEHÍCULOS",
-  "script\u0004PUTS EVERY MAN REACHED BACK AS HE WAS DEALT": "CADA UNO COMO AL PRINCIPIO",
+  "script\u0004PUTS EVERY MAN REACHED BACK AS HE WAS DEALT": "   CADA UNO COMO AL PRINCIPIO",
   "script\u0004%.1F M": "%.1f M",
   "script\u0004GIVE ALL BACK (%D)": "DEVOLVER TODO (%d)",
   "script\u0004NO SQUAD OF THIS SIDE STANDING": "no queda en pie ningún pelotón de este bando",
@@ -20606,7 +20606,7 @@
   "LOOSE-GO": "SALE POR SU CUENTA",
   "POST-HOME": "VUELVE A SU PUESTO",
   "BAY-SHOT": "TIRO EN LA TRINCHERA",
-  "puts every man reached back as he was dealt": "cada uno como al principio"
+  "puts every man reached back as he was dealt": "   cada uno como al principio"
  },
  "sinks": {
   "calls": {
