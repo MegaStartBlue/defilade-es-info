@@ -48,6 +48,17 @@ const MATCH_FOUND := {
 	"The match runs on Smith's computer, about 13 ms from you.": "La partida se aloja en el ordenador de Smith, a unos 13 ms de ti.",
 	"The match runs on Smith's computer.": "La partida se aloja en el ordenador de Smith.",
 }
+## The difficulty levels in the lobby; the literal wording of the two extremes runs over its label.
+const DIFFICULTY_LEVELS := {
+	"EXTREMELY EASY 25%": "FACILÍSIMO 25%",
+	"VERY EASY 50%": "MUY FÁCIL 50%",
+	"EASY 75%": "FÁCIL 75%",
+	"NORMAL 100%": "NORMAL 100%",
+	"HARD 150%": "DIFÍCIL 150%",
+	"VERY HARD 200%": "MUY DIFÍCIL 200%",
+	"BRUTAL 300%": "BRUTAL 300%",
+	"EXTREMELY HARD 400%": "DIFICILÍSIMO 400%",
+}
 const LOBBY := "2v2v2, three sides, every one against the other two. Every player and every bot has his own supply. An open seat stays empty: add bots to a side, and click a bot to change its personality."
 
 var _failed := 0
@@ -66,6 +77,8 @@ func _init() -> void:
 		_equal(text, translator._get_message(StringName(text), &""), ARMY_CAPS[text])
 	for text in MATCH_FOUND:
 		_equal(text, translator._get_message(StringName(text), &""), MATCH_FOUND[text])
+	for text in DIFFICULTY_LEVELS:
+		_equal(text, translator._get_message(StringName(text), &""), DIFFICULTY_LEVELS[text])
 	_equal("lobby", translator._get_message(StringName(LOBBY), &""), "2v2v2, tres bandos enfrentados. Cada jugador y cada bot tiene sus propios suministros. Las plazas libres quedan vacías. Añade bots y haz clic en ellos para cambiar su personalidad.")
 	print("real texts: %s" % ("all passed" if _failed == 0 else "%d FAILED" % _failed))
 	quit(mini(_failed, 1))
