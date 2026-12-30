@@ -30,6 +30,12 @@ const BEST_FOOT_SPEED := 1.4
 const BEST_VEHICLE_SPEED := 6.2
 const BEST_DIG := 8.0
 const RIFLE_DIG := 1.0
+## The unit list draws an icon per unit without its name: these are the squads by icon and the vehicle the game calls otherwise.
+const SQUAD_OF_ICON := {
+	"rifles": "RIFLE SQUAD", "mg": "MG TEAM", "at": "AT TEAM", "recon": "RECON TEAM", "sappers": "ENGINEERS",
+	"manpads": "MANPADS TEAM", "mortar": "MORTAR SECTION", "snipers": "SNIPER PAIR", "atgm": "ATGM TEAM", "support": "SUPPORT SQUAD",
+}
+const OTHER_VEHICLE_NAMES := {"TRUCK": "SUPPLY LORRY"}
 const SAID_BY_THE_CARD := ["Equipo", "Pasajeros"]
 ## The panel's own log: the game writes its log only now and then, this file at once. Rewritten at every game start.
 const LOG_PATH := "user://defilade_zh/ficha_registro.txt"
@@ -234,6 +240,10 @@ func _only_unit_in(node: Node) -> String:
 			if _units.has(exact_name):
 				return exact_name
 		return str(definition.get("name", "")).to_upper()
+	var plate: Variant = node.get("e")
+	var listed := unit_on_plate(plate, _units) if plate is Dictionary else ""
+	if listed != "":
+		return listed
 	var found := ""
 	for text in _texts_of(node):
 		var unit_key := text.to_upper().replace("_", " ").strip_edges()
@@ -243,6 +253,29 @@ func _only_unit_in(node: Node) -> String:
 			return ""
 		found = unit_key
 	return found
+
+
+## The unit behind an icon of the player's own unit list; empty for any other, so nothing is told about the enemy.
+static func unit_on_plate(plate: Dictionary, units: Dictionary) -> String:
+	if plate.get("mine") != true:
+		return ""
+	var hull: Variant = plate.get("hull")
+	if is_instance_valid(hull) and hull is Node:
+		return _vehicle_named(str(hull.name), units)
+	return SQUAD_OF_ICON.get(str(plate.get("fig", "")), "")
+
+
+## The game names a vehicle by side, label and a running number stuck to it ("BLUE_BMP-39" is a BMP-3): the longest label that leaves only digits.
+static func _vehicle_named(node_name: String, units: Dictionary) -> String:
+	var label := node_name.substr(node_name.find("_") + 1).to_upper()
+	for length in range(label.length() - 1, 0, -1):
+		if not label.substr(length).is_valid_int():
+			break
+		var candidate := label.left(length)
+		candidate = OTHER_VEHICLE_NAMES.get(candidate, candidate)
+		if units.has(candidate):
+			return candidate
+	return ""
 
 
 func _definition_of(node: Node) -> Dictionary:
