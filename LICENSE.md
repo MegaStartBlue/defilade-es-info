@@ -4,7 +4,7 @@ Este proyecto reúne trabajo de varios autores, y cada parte conserva su licenci
 
 | Parte | Autor | Licencia |
 |---|---|---|
-| Ficha F2, cámara, historial, munición, identificación de unidades, menú del mod, informe de fallos, manual, herramientas y pruebas | EL LOBO SOFTWARE | Uso reservado (ver abajo) |
+| Ficha F2, cámara, historial, munición, identificación de unidades, menú del mod, informe de fallos, nombre y logotipo de Atalaya, manual, herramientas y pruebas | EL LOBO SOFTWARE | Uso reservado (ver abajo) |
 | Traducción al castellano de partida y sus cambios | linkdeb, con cambios de EL LOBO SOFTWARE | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) |
 | Cargador `hid.dll` y código de carga y traducción (`bootstrap.gd`, `patcher.gd`, `translator.gd`, `font_patch.gd`, `credit.gd`, `update.gd`) | Minidoracat, con cambios de linkdeb y de EL LOBO SOFTWARE | MIT |
 | Fuente Inter | The Inter Project Authors | SIL Open Font License 1.1 |
@@ -18,7 +18,7 @@ Sin autorización previa y por escrito de EL LOBO SOFTWARE no puedes:
 - copiar, modificar, traducir o adaptar estas partes;
 - volver a publicarlas o distribuirlas, enteras o por trozos, en otra página o en otro mod;
 - venderlas, sublicenciarlas o cederlas;
-- usar el nombre, el logotipo o los diseños de EL LOBO SOFTWARE.
+- usar el nombre, el logotipo o los diseños de Atalaya o de EL LOBO SOFTWARE.
 
 GitHub permite ver el código y hacer copias dentro de su propia web según sus condiciones de servicio; eso no concede ningún otro permiso.
 

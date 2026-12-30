@@ -35,6 +35,23 @@ static func link(text: String, font: Font, action: Callable, colour: Color = _CR
 	return button
 
 
+## The mod's logo, read from the mod's folder because the game never imported it. Takes no room if the file is missing.
+static func logo(side: float) -> TextureRect:
+	var picture := TextureRect.new()
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	picture.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var file: String = (_CREDIT as Script).resource_path.get_base_dir().path_join("logo.png")
+	var image := Image.new()
+	if FileAccess.file_exists(file) and image.load_png_from_buffer(FileAccess.get_file_as_bytes(file)) == OK:
+		image.generate_mipmaps()
+		picture.texture = ImageTexture.create_from_image(image)
+		picture.custom_minimum_size = Vector2(side, side)
+	return picture
+
+
 static func rule() -> ColorRect:
 	var line := ColorRect.new()
 	line.color = Color(1, 1, 1, 0.10)

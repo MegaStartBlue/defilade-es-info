@@ -66,6 +66,9 @@ func _add_footer_link(menu: Node) -> void:
 		return
 	_footer = _STYLE.link("", mark.get_theme_font(&"font"), open)
 	_footer.add_theme_font_size_override(&"font_size", mark.get_theme_font_size(&"font_size"))
+	var logo := _STYLE.logo(20.0)
+	credit.add_child(logo)
+	credit.move_child(logo, 0)
 	credit.add_child(_footer)
 	_name_footer()
 
@@ -144,7 +147,8 @@ func _build() -> void:
 	var rows := _box(VBoxContainer.new(), 0)
 	_panel.add_child(rows)
 	var head := _box(HBoxContainer.new(), 20)
-	var title := _STYLE.label("Menú del mod", _strong, _CREDIT.INK, 21)
+	head.add_child(_STYLE.logo(30.0))
+	var title := _STYLE.label("Atalaya · Menú del mod", _strong, _CREDIT.INK, 21)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
 	_count = _STYLE.label("", _font, _STYLE.MUTE, 12)

@@ -1,9 +1,9 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 "%SystemRoot%\System32\chcp.com" 65001 >nul
-title Defilade Español + Info
+title Atalaya - Defilade en español
 echo.
-echo   DEFILADE ESPAÑOL + INFO
+echo   ATALAYA - DEFILADE EN ESPAÑOL
 echo   Desarrollado por EL LOBO SOFTWARE
 echo.
 if not exist "%~dp0defilade_zh\bootstrap.gd" goto sin_extraer

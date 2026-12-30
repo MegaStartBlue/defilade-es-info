@@ -26,7 +26,7 @@ func _init() -> void:
 	_equal("no folders with spaces", Report.without_private("Falta D:/Program Files (x86)/Steam/a.gd", ""), "Falta a.gd")
 	_equal("no user name", Report.without_private("Hola pepe", "Pepe"), "Hola …")
 	var clean := Report.text("0.1", "v1", ["Cámara"], [])
-	_equal("nothing found", clean, "Defilade Español + Info v1\nDefilade 0.1\nMódulos activos: Cámara\nFallos del mod en esta sesión: ninguno detectado")
+	_equal("nothing found", clean, "Atalaya v1\nDefilade 0.1\nMódulos activos: Cámara\nFallos del mod en esta sesión: ninguno detectado")
 	var many: Array[String] = []
 	for i in Problems.MOST:
 		many.append("ñ".repeat(1000))

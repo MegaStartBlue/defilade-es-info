@@ -49,7 +49,7 @@ func _init(mark: Label, page: Control, lang: String, ver: String) -> void:
 	by.text = "%s %s · Minidoracat  ·" % [_TEXT[lang][0], ver] if ver != "" else "%s Minidoracat  ·" % _TEXT[lang][0]
 	if lang == "es":
 		# Defilade_es: sin enlaces (los de arriba son del proyecto chino); crédito al autor original
-		by.text = "Defilade Español + Info %s · Desarrollado por EL LOBO SOFTWARE · Traducción base: linkdeb" % ver
+		by.text = "Atalaya %s · Desarrollado por EL LOBO SOFTWARE · Traducción base: linkdeb" % ver
 	by.add_theme_color_override(&"font_color", mark.get_theme_color(&"font_color"))
 	add_child(by)
 	for i in (0 if lang == "es" else _URLS.size()):
@@ -77,6 +77,7 @@ static func link(text: String, colour: Color = LINK) -> LinkButton:
 	var b := LinkButton.new()
 	b.auto_translate_mode = AUTO_TRANSLATE_MODE_DISABLED  # 要在設 text 前，理由見 _init 的 by
 	b.text = text
+	b.size_flags_vertical = SIZE_SHRINK_CENTER  # the logo makes the row taller, and a stretched link draws its text at the top
 	b.focus_mode = FOCUS_NONE  # 預設 FOCUS_ACCESSIBILITY：拿到焦點時 Enter 會觸發連結，也會搶走選單的方向鍵
 	for c in [&"font_color", &"font_pressed_color", &"font_hover_pressed_color"]:
 		b.add_theme_color_override(c, colour)

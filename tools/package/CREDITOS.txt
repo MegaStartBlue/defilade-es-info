@@ -1,5 +1,5 @@
-Defilade Español + Info · {{VERSION}}
-=========================================
+Atalaya - Defilade en español · {{VERSION}}
+===========================================
 
 Desarrollado por EL LOBO SOFTWARE: esta edición, la ficha F2, la cámara, el historial,
 la munición, el menú del mod, el informe de fallos y el manual de unidades.
@@ -22,7 +22,7 @@ Cambios de esta versión respecto a la de linkdeb:
 Las partes de EL LOBO SOFTWARE son de uso reservado. Puedes descargar el mod, usarlo gratis,
 grabarlo o emitirlo y compartir el enlace a su página. Sin autorización previa y por escrito
 no se pueden copiar, modificar, volver a publicar, vender ni usar en otro mod, ni se puede
-usar el nombre, el logotipo o los diseños de EL LOBO SOFTWARE.
+usar el nombre, el logotipo o los diseños de Atalaya o de EL LOBO SOFTWARE.
 Las versiones hasta la v0.4.1 conservan la licencia con la que se publicaron.
 Esto no limita las licencias de linkdeb, Minidoracat y la fuente Inter.
 Texto completo: https://github.com/MegaStartBlue/defilade-es-info/blob/main/LICENSE.md

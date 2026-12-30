@@ -10,7 +10,7 @@ function prepareProject(test) {
   const PROJECT = path.join(PROJECTS, path.basename(test, '.gd'));
   fs.mkdirSync(path.join(PROJECT, 'defilade_zh'), { recursive: true });
   fs.writeFileSync(path.join(PROJECT, 'project.godot'), 'config_version=5\n\n[application]\nconfig/name="defilade-es-info tests"\n');
-  for (const script of fs.readdirSync(path.join(ROOT, 'mod/defilade_zh')).filter(file => /\.gd$|_es\.json$/.test(file))) {
+  for (const script of fs.readdirSync(path.join(ROOT, 'mod/defilade_zh')).filter(file => /\.gd$|_es\.json$|^logo\.png$/.test(file))) {
     fs.copyFileSync(path.join(ROOT, 'mod/defilade_zh', script), path.join(PROJECT, 'defilade_zh', script));
   }
   fs.copyFileSync(path.join(ROOT, 'tests', test), path.join(PROJECT, 'test.gd'));

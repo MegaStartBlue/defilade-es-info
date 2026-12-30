@@ -1,9 +1,9 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 "%SystemRoot%\System32\chcp.com" 65001 >nul
-title Quitar Defilade Español + Info
+title Quitar Atalaya
 echo.
-echo   QUITAR DEFILADE ESPAÑOL + INFO
+echo   QUITAR ATALAYA - DEFILADE EN ESPAÑOL
 echo.
 "%SystemRoot%\System32\tasklist.exe" /FI "IMAGENAME eq Defilade.exe" /NH 2>nul | "%SystemRoot%\System32\find.exe" /I "Defilade.exe" >nul && goto abierto
 call :buscar_juego

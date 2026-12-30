@@ -5,7 +5,7 @@ const crypto = require('crypto'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const VERSION = fs.readFileSync(path.join(ROOT, 'mod/defilade_zh/VERSION'), 'utf8').trim();
 const NEXUS = process.argv.includes('--nexus');
-const NAME = `Defilade-Espanol-Info-${VERSION.replace(/^v/, '')}${NEXUS ? '-Nexus' : ''}`;
+const NAME = `Atalaya-${VERSION.replace(/^v/, '')}${NEXUS ? '-Nexus' : ''}`;
 const DIST = path.join(ROOT, 'dist'), OUT = path.join(DIST, NAME), ZIP = OUT + '.zip';
 // Never package what the checks reject.
 for (const check of ['check.js', 'check-scripts.js', 'check-features.js']) {

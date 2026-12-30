@@ -8,7 +8,7 @@ const LONGEST_ADDRESS := 7000  # GitHub refuses pages with a much longer one
 
 static func text(game: String, mod: String, modules: Array[String], problems: Array[String]) -> String:
 	var lines: Array[String] = [
-		"Defilade Español + Info %s" % mod,
+		"Atalaya %s" % mod,
 		"Defilade %s" % game,
 		"Módulos activos: %s" % ("ninguno" if modules.is_empty() else ", ".join(modules)),
 	]

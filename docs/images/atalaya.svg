@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Atalaya">
+  <defs>
+    <clipPath id="shield"><path d="M256 20 L468 84 V262 C468 382 378 456 256 496 C134 456 44 382 44 262 V84 Z"/></clipPath>
+    <clipPath id="flag"><path d="M262 66 C290 52 316 80 346 66 C354 62 360 60 366 60 V126 C336 126 322 148 292 136 C280 131 270 130 262 133 Z"/></clipPath>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26313d"/><stop offset="1" stop-color="#10151b"/></linearGradient>
+  </defs>
+  <g clip-path="url(#shield)">
+    <rect width="512" height="512" fill="url(#sky)"/>
+    <path d="M0 404 L120 372 L256 392 L400 366 L512 392 V512 H0 Z" fill="#5c6b3a"/>
+  </g>
+  <g transform="translate(-14 22) "><rect x="252" y="58" width="9" height="88" fill="#f3f5f7"/>
+  <g clip-path="url(#flag)">
+    <rect x="255" y="48" width="115" height="100" fill="#c60b1e"/>
+    <path d="M262 84 C290 70 316 98 346 84 C354 80 360 78 366 78 V108 C336 108 322 131 292 118 C280 113 270 112 262 115 Z" fill="#ffc400"/>
+  </g></g>
+  <path fill="#f3f5f7" d="M166 160 H198 V182 H222 V160 H290 V182 H314 V160 H346 V222 L326 246 H186 L166 222 Z"/>
+  <path fill="#f3f5f7" d="M196 258 H316 L338 424 H174 Z"/>
+  <rect x="246" y="284" width="20" height="50" rx="10" fill="#151b22"/>
+  <path d="M232 424 V392 A24 24 0 0 1 280 392 V424 Z" fill="#151b22"/>
+  <path d="M256 20 L468 84 V262 C468 382 378 456 256 496 C134 456 44 382 44 262 V84 Z" fill="none" stroke="#f3f5f7" stroke-width="14" stroke-linejoin="round"/>
+</svg>

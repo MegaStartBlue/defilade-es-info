@@ -4,6 +4,7 @@ extends SceneTree
 const Menu := preload("res://defilade_zh/mod_menu.gd")
 const Modules := preload("res://defilade_zh/modules.gd")
 const Keys := preload("res://defilade_zh/mod_keys.gd")
+const Style := preload("res://defilade_zh/mod_style.gd")
 
 var _failed := 0
 var _menu: Menu
@@ -62,9 +63,29 @@ func _run() -> void:
 	await _choices()
 	await _keys()
 	await _nothing_is_cut()
+	_logo_is_drawn()
+	await _footer_is_lined_up()
 	await _closing()
 	print("mod menu: %s" % ("all passed" if _failed == 0 else "%d FAILED" % _failed))
 	quit(mini(_failed, 1))
+
+
+func _logo_is_drawn() -> void:
+	var logo := _menu.find_children("*", "TextureRect", true, false).front() as TextureRect
+	_equal("the logo is read from the mod's folder", logo != null and logo.texture != null, true)
+
+
+func _footer_is_lined_up() -> void:
+	var row := HBoxContainer.new()
+	var logo := Style.logo(20.0)
+	var link := Style.link("Atalaya", ThemeDB.fallback_font, func() -> void: pass)
+	row.add_child(logo)
+	row.add_child(link)
+	root.add_child(row)
+	await process_frame
+	_equal("the link is not stretched, or its text would sit above the logo's middle", link.size.y, link.get_minimum_size().y)
+	_equal("the link is centred beside the logo", absf(link.position.y + link.size.y / 2.0 - logo.position.y - logo.size.y / 2.0) <= 1.0, true)
+	row.queue_free()
 
 
 func _every_module_is_listed() -> void:

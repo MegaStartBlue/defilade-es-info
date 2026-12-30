@@ -1,8 +1,11 @@
-# Defilade Español + Info
+<img src="docs/images/atalaya.svg" alt="Logo de Atalaya" width="120">
+
+# Atalaya - Defilade en español
 
 Mod de [Defilade](https://store.steampowered.com/app/5246700/) que pone el juego en español y te explica cada unidad antes de comprarla.
 
 Desarrollado por EL LOBO SOFTWARE.
+Hasta la versión 0.4.10 se llamaba Defilade Español + Info.
 
 ## Qué añade
 
