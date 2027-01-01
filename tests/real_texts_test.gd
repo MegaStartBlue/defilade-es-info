@@ -59,6 +59,30 @@ const DIFFICULTY_LEVELS := {
 	"BRUTAL 300%": "BRUTAL 300%",
 	"EXTREMELY HARD 400%": "DIFICILÍSIMO 400%",
 }
+const SANDBOX_SIDES := {
+	"COMMAND REBELS": "MANDAR REBELDES",
+	"COMMAND MILITIA": "MANDAR MILICIA",
+}
+const REPORT := &"scripts/ui/after_action.gdc"
+const REPORT_TEXTS := {
+	"Recruit Karim fell": "Recluta Karim cayó",
+	"Fighter Karim fell": "Combatiente Karim cayó",
+	"Hardened Karim fell": "Curtido Karim cayó",
+	"Veteran Karim fell": "Veterano Karim cayó",
+	"Chief Karim fell": "Jefe Karim cayó",
+	"RECRUIT KARIM   RIFLEMAN": "RECLUTA KARIM   FUSILERO",
+	"PFC Kerr took EFR Petrov prisoner near B.": "Sdo. 1.ª Kerr capturó al Cabo Petrov cerca de B.",
+	"A section lost": "Sección perdida",
+	"Tank lost": "Carro perdido",
+	"PFC Kerr, a medic, was killed at 01:09. He had put down 3, destroyed a tank, brought 1 man back and taken 2 prisoners.": "El Sdo. 1.ª Kerr, sanitario, murió a las 01:09. Había abatido a 3, destruido un carro, rescatado a 1 y capturado a 2.",
+	"PFC Kerr, a medic, was killed at 01:09. He had put down 3, destroyed a tank and brought 1 man back.": "El Sdo. 1.ª Kerr, sanitario, murió a las 01:09. Había abatido a 3, destruido un carro y rescatado a 1.",
+	"PFC Price, one of theirs, brought 3 men back on their feet, the first at B.": "Sdo. 1.ª Price, del bando rival, reanimó a 3 soldados, el primero en B.",
+	"Made Corporal at 01:09, for a share in a utility vehicle destroyed": "01:09 · Ascenso a cabo por ayudar a destruir un todoterreno",
+	"A medic brought a man back on his feet.": "Un sanitario reanimó a un soldado.",
+	"We took B back.": "Recuperamos B.",
+	"They took one of ours prisoner.": "El enemigo capturó a uno de los nuestros.",
+	"One of their machine-gun teams was wiped out at B.": "Una de sus unidades de ametralladoras cayó en B.",
+}
 const LOBBY := "2v2v2, three sides, every one against the other two. Every player and every bot has his own supply. An open seat stays empty: add bots to a side, and click a bot to change its personality."
 
 var _failed := 0
@@ -79,6 +103,10 @@ func _init() -> void:
 		_equal(text, translator._get_message(StringName(text), &""), MATCH_FOUND[text])
 	for text in DIFFICULTY_LEVELS:
 		_equal(text, translator._get_message(StringName(text), &""), DIFFICULTY_LEVELS[text])
+	for text in SANDBOX_SIDES:
+		_equal(text, translator._get_message(StringName(text), &""), SANDBOX_SIDES[text])
+	for text in REPORT_TEXTS:
+		_equal(text, translator._get_message(StringName(text), REPORT), REPORT_TEXTS[text])
 	_equal("lobby", translator._get_message(StringName(LOBBY), &""), "2v2v2, tres bandos enfrentados. Cada jugador y cada bot tiene sus propios suministros. Las plazas libres quedan vacías. Añade bots y haz clic en ellos para cambiar su personalidad.")
 	print("real texts: %s" % ("all passed" if _failed == 0 else "%d FAILED" % _failed))
 	quit(mini(_failed, 1))

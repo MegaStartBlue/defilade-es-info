@@ -20606,7 +20606,9 @@
   "LOOSE-GO": "SALE POR SU CUENTA",
   "POST-HOME": "VUELVE A SU PUESTO",
   "BAY-SHOT": "TIRO EN LA TRINCHERA",
-  "puts every man reached back as he was dealt": "   cada uno como al principio"
+  "puts every man reached back as he was dealt": "   cada uno como al principio",
+  "COMMAND REBELS": "MANDAR REBELDES",
+  "COMMAND MILITIA": "MANDAR MILICIA"
  },
  "sinks": {
   "calls": {
