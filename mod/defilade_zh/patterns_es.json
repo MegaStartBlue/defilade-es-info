@@ -21658,5 +21658,12 @@
   "key": "UI",
   "prefix": "",
   "contains": ""
+ },
+ {
+  "regex": "^(\\d+) OF YOURS TOO NEAR$",
+  "replace": "$t1 TUYOS DEMASIADO CERCA",
+  "key": "YOURS",
+  "prefix": "",
+  "contains": ""
  }
 ]
