@@ -1,5 +1,8 @@
 {
   "game": "0.1.287",
   "build": "27839213",
-  "loader": "v0.5.7"
+  "loader": "v0.5.7",
+  "godot": "4.7.1",
+  "baseTranslation": "0.2.3-es5-beta14",
+  "font": "v4.1"
 }
