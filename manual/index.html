@@ -83,7 +83,7 @@ footer{background:var(--g4);color:#fff7e6}footer p{font-size:15px}footer p+p{mar
 <div><dt><kbd>G</kbd></dt><dd>Disparar un cohete al punto exacto donde hagas clic.</dd></div>
 <div><dt>Clic derecho</dt><dd>Con un camión de munición, sobre un soldado: sigue a ese pelotón. Con zapadores, mantenlo pulsado sobre un vehículo dañado y elige REPARAR.</dd></div></dl></div></section>
 
-<footer class="band"><div class="in"><p>Desarrollado por EL LOBO SOFTWARE.</p><p>Hecho con las descripciones y la wiki del propio juego, versión 0.1.283. Los consejos de colocación y compra son míos. El juego se actualiza a menudo y puede cambiar.</p>
+<footer class="band"><div class="in"><p>Desarrollado por EL LOBO SOFTWARE.</p><p>Hecho con las descripciones y la wiki del propio juego, versión 0.1.287. Los consejos de colocación y compra son míos. El juego se actualiza a menudo y puede cambiar.</p>
 <p>La composición de cada equipo es la del modo FRONTLINES con el bando azul. En otros modos puede cambiar.</p></div></footer>
 <script>{
 const $=i=>document.getElementById(i);
@@ -140,7 +140,7 @@ $('veh').innerHTML=[
 ['2 transportes','1.300 · 4 hombres','Dos transportes blindados vacíos, con 16 plazas entre los dos.','Sirven para mover deprisa a la infantería que ya tienes. Déjala bajar antes de llegar al enemigo.','No traen soldados: los 4 hombres son los conductores.'],
 ['Artillería','3.000 · 8 hombres','Dos cañones que machacan al enemigo desde muy atrás.','Colócala con clic derecho, lejos del frente, y marca la zona a la que debe disparar. Necesita que alguien vea el objetivo.','Indefensa si el enemigo llega hasta ella.'],
 ['Pelotón mecanizado','','Infantería que va con su blindado.','Catorce hombres con su transporte. Los del lanzacohetes van en el techo y el pelotón repara sus propias orugas.','Bájalos antes de entrar en combate cerrado.'],
-['Operador de dron','','Pilota drones que estallan contra el objetivo.','Clic derecho y marca la zona que quieres atacar. Lleva cuatro drones y vuela uno cada vez. También puedes pilotarlo tú con su botón.','Mientras vuela el dron no combate: escóndelo.'],
+['Operador de dron','','Pilota drones que estallan contra el objetivo.','Clic derecho y marca la zona que quieres atacar. Lleva dos drones, alcanzan 350 metros y hay que esperar 30 segundos entre uno y otro. Un camión, una caja de munición o una base le dan uno nuevo cada 40 segundos. También puedes pilotarlo tú con su botón.','Mientras vuela el dron no combate: escóndelo. Cuatro operadores como máximo. Un camión de suministros enemigo interfiere los drones a menos de 150 metros.'],
 ['Tanque','','El más fuerte contra casi todo en tierra.','Que avance con infantería detrás: les hace de escudo. Si lo dañan, échalo atrás con humo.','Solo y en una ciudad cae por los lados.'],
 ['M2A3 y BMP-3','','Cañón, misil y sitio para un pelotón.','Transportan soldados y además pelean. El misil sirve contra tanques, pero tarda en recargar.','Aguantan menos que un tanque.'],
 ['M1130 y BTR-80','','Transporte blindado: diez hombres dentro y seis encima.','Llévalos cerca, bájalos y que la ametralladora cubra.','No dañan blindados, ni siquiera otro transporte.'],
@@ -185,10 +185,12 @@ $('def').innerHTML=[
 ['Torre','Torre de vigilancia de piedra con sacos arriba. La defienden los hombres que mandes subir.'],
 ['Depósito de suministros','Un almacén pequeño cerca del combate.'],
 ['Sacos terreros','Protegen el frente de una trinchera ya cavada. Las balas se paran en los sacos y tus hombres disparan por las aberturas.'],
-['Túnel','Solo rebeldes. Tus hombres lo cavan por debajo del mapa para moverse sin que los vean.'],
-['Acceso al túnel','Solo rebeldes. Trampilla con escalera para entrar y salir. Es lo primero que tienes que poner para hacer un túnel.'],
+['Túnel','Solo rebeldes. Arrastra desde donde empieza hasta donde termina y tus hombres lo cavan, también bajo un río. Hasta cuatro cavan en cada extremo. Tres proyectiles pesados en el mismo punto derrumban el techo.'],
+['Acceso al túnel','Solo rebeldes. Trampilla con escalera para entrar y salir. En la vista de túneles se llama SALIDA TÚNEL y tus hombres la cavan desde abajo. El enemigo solo la ve a menos de 12 metros o si ve a alguien usarla.'],
 ['Cuartel subterráneo','Solo rebeldes. Un cuartel dentro de los túneles: tus hombres aparecen bajo tierra.'],
-['Puesto médico del túnel','Solo rebeldes. Cura heridos como la tienda médica, pero bajo tierra.'],
+['Puesto médico del túnel','Solo rebeldes. Para soldados abatidos: los camilleros los llevan y un médico los cura. Haz clic en él para reclutar más camilleros, hasta tres. No da munición.'],
+['Refugio','Solo rebeldes. Una sala junto al túnel para descansar y coger munición. Cura heridas leves; los abatidos necesitan el puesto médico.'],
+['Bomba de túnel','Solo rebeldes. Haz clic en lo que quieras eliminar: tus hombres cavan hasta allí y lo llenan de explosivos. Después pulsa DEMOLER. Mata a menos de 26 metros y la onda llega a 52, también a los tuyos.'],
 ['Carga C4','Solo rebeldes. Al explotar, derrumba un tramo de túnel. Sirve para cortar el paso si el enemigo entra.'],
 ['Foso de estacas','Solo rebeldes. Un foso tapado dentro del túnel.'],
 ['Cable trampa','Solo rebeldes. Una granada atada a un cable que cruza el túnel.'],

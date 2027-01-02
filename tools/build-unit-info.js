@@ -15,7 +15,8 @@ const LABELS = {
   'IFV + fusileros': ['IFV + RIFLES'], 'APC + fusileros': ['APC + RIFLES'], '2 MRAP + fusileros': ['2 MAXXPRO + RIFLES', '2 KOZAK-5 + RIFLES', '2 MRAP + RIFLES'],
   '2 transportes': ['CARRIERS'], 'Artillería': ['ARTILLERY'],
   'Torre': ['THE TOWER', 'TOWER'], 'Depósito de suministros': ['SUPPLY DUMP'], 'Sacos terreros': ['SANDBAGS'], 'Túnel': ['TUNNEL'],
-  'Acceso al túnel': ['TUNNEL HATCH'], 'Cuartel subterráneo': ['TUNNEL BARRACKS'], 'Puesto médico del túnel': ['TUNNEL AID POST'],
+  'Acceso al túnel': ['TUNNEL HATCH', 'TUNNEL EXIT'], 'Cuartel subterráneo': ['TUNNEL BARRACKS'], 'Puesto médico del túnel': ['TUNNEL AID POST'],
+  'Refugio': ['HIDEOUT'], 'Bomba de túnel': ['TUNNEL BOMB'],
   'Carga C4': ['C4 CHARGE'], 'Foso de estacas': ['PUNJI PIT'], 'Cable trampa': ['TRIPWIRE'], 'Tronco con púas': ['SPIKE LOG'],
   'Derrumbe': ['DEADFALL'], 'Bomba trampa (IED)': ['IED'], 'Pelotón mecanizado': ['MECH SQUAD'], 'Operador de dron': ['DRONE OP', 'DRONE TEAM'],
   'Tanque': ['TANK', 'M1A2', '2A7V', 'T-90', 'T-90M', 'T-72'], 'M2A3 y BMP-3': ['M2A3', 'BMP-3', 'BMP'], 'M1130 y BTR-80': ['M1130', 'BTR-80'],
@@ -35,13 +36,14 @@ const LABELS = {
 };
 
 // Only figures the game itself states in its own texts.
-// Weapon data from the in-game wiki of game version 0.1.249, with the ranges game version 0.1.256 changed.
+// Weapon data from the in-game wiki of game version 0.1.249, with the changes of game versions 0.1.256 and 0.1.287.
 const STATS = {
   'Ametralladora': [['Arma', 'Ametralladora PKM'], ['Cinta', '100 balas'], ['Cadencia', '800 disparos/min'], ['Recarga', '6,2 s']],
   'Anticarro': [['Arma', 'RPG, 4 cohetes por tirador'], ['Alcance', '11-58 m; 90 m si está parado'], ['Tejado', 'Doble de alcance']],
   'ATGM': [['Arma', 'Spike, 2 misiles'], ['Alcance', '32-200 m'], ['Impacto', 'Golpea el techo del vehículo'], ['Acierto', '80 % en escaramuza'], ['Recarga', 'Trae 2 más de base o camión']],
   'Reconocimiento': [['Equipo', 'Tirador y operador de drones'], ['Tirador', '58 de daño a 74 m']],
-  'Operador de dron': [['Arma', '4 drones FPV, uno cada vez'], ['Batería', '82 s'], ['Objetivo', 'Vehículos primero'], ['Aciertan', 'Llegan cerca de la mitad']],
+  'Operador de dron': [['Arma', '2 drones FPV, uno cada 30 s'], ['Alcance', '350 m'], ['Objetivo', 'Vehículos primero'], ['Repone', '1 cada 40 s en base o camión'], ['Máximo', '4 operadores']],
+  'Bomba de túnel': [['Mata', 'A 26 m'], ['Onda', 'Hasta 52 m']],
   'Puesto avanzado': [['Armas', '2 ametralladoras']],
   'MANPADS': [['Arma', 'Verba, 2 misiles'], ['Alcance', '26-160 m; 208 m en tejado'], ['Objetivo', 'Solo aeronaves']],
   'Equipo MANPADS': [['Arma', 'Verba, 2 misiles'], ['Alcance', '26-160 m; 208 m en tejado'], ['Objetivo', 'Solo aeronaves']],

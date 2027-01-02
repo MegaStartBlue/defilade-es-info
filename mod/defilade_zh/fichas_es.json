@@ -441,13 +441,19 @@
  },
  "TUNNEL": {
   "name": "Túnel",
-  "use": "Solo rebeldes. Tus hombres lo cavan por debajo del mapa para moverse sin que los vean.",
+  "use": "Solo rebeldes. Arrastra desde donde empieza hasta donde termina y tus hombres lo cavan, también bajo un río. Hasta cuatro cavan en cada extremo. Tres proyectiles pesados en el mismo punto derrumban el techo.",
   "how": "",
   "avoid": ""
  },
  "TUNNEL HATCH": {
   "name": "Acceso al túnel",
-  "use": "Solo rebeldes. Trampilla con escalera para entrar y salir. Es lo primero que tienes que poner para hacer un túnel.",
+  "use": "Solo rebeldes. Trampilla con escalera para entrar y salir. En la vista de túneles se llama SALIDA TÚNEL y tus hombres la cavan desde abajo. El enemigo solo la ve a menos de 12 metros o si ve a alguien usarla.",
+  "how": "",
+  "avoid": ""
+ },
+ "TUNNEL EXIT": {
+  "name": "Acceso al túnel",
+  "use": "Solo rebeldes. Trampilla con escalera para entrar y salir. En la vista de túneles se llama SALIDA TÚNEL y tus hombres la cavan desde abajo. El enemigo solo la ve a menos de 12 metros o si ve a alguien usarla.",
   "how": "",
   "avoid": ""
  },
@@ -459,9 +465,31 @@
  },
  "TUNNEL AID POST": {
   "name": "Puesto médico del túnel",
-  "use": "Solo rebeldes. Cura heridos como la tienda médica, pero bajo tierra.",
+  "use": "Solo rebeldes. Para soldados abatidos: los camilleros los llevan y un médico los cura. Haz clic en él para reclutar más camilleros, hasta tres. No da munición.",
   "how": "",
   "avoid": ""
+ },
+ "HIDEOUT": {
+  "name": "Refugio",
+  "use": "Solo rebeldes. Una sala junto al túnel para descansar y coger munición. Cura heridas leves; los abatidos necesitan el puesto médico.",
+  "how": "",
+  "avoid": ""
+ },
+ "TUNNEL BOMB": {
+  "name": "Bomba de túnel",
+  "use": "Solo rebeldes. Haz clic en lo que quieras eliminar: tus hombres cavan hasta allí y lo llenan de explosivos. Después pulsa DEMOLER. Mata a menos de 26 metros y la onda llega a 52, también a los tuyos.",
+  "how": "",
+  "avoid": "",
+  "stats": [
+   [
+    "Mata",
+    "A 26 m"
+   ],
+   [
+    "Onda",
+    "Hasta 52 m"
+   ]
+  ]
  },
  "C4 CHARGE": {
   "name": "Carga C4",
@@ -508,48 +536,56 @@
  "DRONE OP": {
   "name": "Operador de dron",
   "use": "Pilota drones que estallan contra el objetivo.",
-  "how": "Clic derecho y marca la zona que quieres atacar. Lleva cuatro drones y vuela uno cada vez. También puedes pilotarlo tú con su botón.",
-  "avoid": "Mientras vuela el dron no combate: escóndelo.",
+  "how": "Clic derecho y marca la zona que quieres atacar. Lleva dos drones, alcanzan 350 metros y hay que esperar 30 segundos entre uno y otro. Un camión, una caja de munición o una base le dan uno nuevo cada 40 segundos. También puedes pilotarlo tú con su botón.",
+  "avoid": "Mientras vuela el dron no combate: escóndelo. Cuatro operadores como máximo. Un camión de suministros enemigo interfiere los drones a menos de 150 metros.",
   "stats": [
    [
     "Arma",
-    "4 drones FPV, uno cada vez"
+    "2 drones FPV, uno cada 30 s"
    ],
    [
-    "Batería",
-    "82 s"
+    "Alcance",
+    "350 m"
    ],
    [
     "Objetivo",
     "Vehículos primero"
    ],
    [
-    "Aciertan",
-    "Llegan cerca de la mitad"
+    "Repone",
+    "1 cada 40 s en base o camión"
+   ],
+   [
+    "Máximo",
+    "4 operadores"
    ]
   ]
  },
  "DRONE TEAM": {
   "name": "Operador de dron",
   "use": "Pilota drones que estallan contra el objetivo.",
-  "how": "Clic derecho y marca la zona que quieres atacar. Lleva cuatro drones y vuela uno cada vez. También puedes pilotarlo tú con su botón.",
-  "avoid": "Mientras vuela el dron no combate: escóndelo.",
+  "how": "Clic derecho y marca la zona que quieres atacar. Lleva dos drones, alcanzan 350 metros y hay que esperar 30 segundos entre uno y otro. Un camión, una caja de munición o una base le dan uno nuevo cada 40 segundos. También puedes pilotarlo tú con su botón.",
+  "avoid": "Mientras vuela el dron no combate: escóndelo. Cuatro operadores como máximo. Un camión de suministros enemigo interfiere los drones a menos de 150 metros.",
   "stats": [
    [
     "Arma",
-    "4 drones FPV, uno cada vez"
+    "2 drones FPV, uno cada 30 s"
    ],
    [
-    "Batería",
-    "82 s"
+    "Alcance",
+    "350 m"
    ],
    [
     "Objetivo",
     "Vehículos primero"
    ],
    [
-    "Aciertan",
-    "Llegan cerca de la mitad"
+    "Repone",
+    "1 cada 40 s en base o camión"
+   ],
+   [
+    "Máximo",
+    "4 operadores"
    ]
   ]
  },
@@ -2001,19 +2037,25 @@
  },
  "TÚNEL": {
   "name": "Túnel",
-  "use": "Solo rebeldes. Tus hombres lo cavan por debajo del mapa para moverse sin que los vean.",
+  "use": "Solo rebeldes. Arrastra desde donde empieza hasta donde termina y tus hombres lo cavan, también bajo un río. Hasta cuatro cavan en cada extremo. Tres proyectiles pesados en el mismo punto derrumban el techo.",
   "how": "",
   "avoid": ""
  },
  "ACCESO TÚNEL": {
   "name": "Acceso al túnel",
-  "use": "Solo rebeldes. Trampilla con escalera para entrar y salir. Es lo primero que tienes que poner para hacer un túnel.",
+  "use": "Solo rebeldes. Trampilla con escalera para entrar y salir. En la vista de túneles se llama SALIDA TÚNEL y tus hombres la cavan desde abajo. El enemigo solo la ve a menos de 12 metros o si ve a alguien usarla.",
   "how": "",
   "avoid": ""
  },
  "TRAMPILLA TÚNEL": {
   "name": "Acceso al túnel",
-  "use": "Solo rebeldes. Trampilla con escalera para entrar y salir. Es lo primero que tienes que poner para hacer un túnel.",
+  "use": "Solo rebeldes. Trampilla con escalera para entrar y salir. En la vista de túneles se llama SALIDA TÚNEL y tus hombres la cavan desde abajo. El enemigo solo la ve a menos de 12 metros o si ve a alguien usarla.",
+  "how": "",
+  "avoid": ""
+ },
+ "SALIDA TÚNEL": {
+  "name": "Acceso al túnel",
+  "use": "Solo rebeldes. Trampilla con escalera para entrar y salir. En la vista de túneles se llama SALIDA TÚNEL y tus hombres la cavan desde abajo. El enemigo solo la ve a menos de 12 metros o si ve a alguien usarla.",
   "how": "",
   "avoid": ""
  },
@@ -2031,15 +2073,37 @@
  },
  "PUESTO MÉDICO": {
   "name": "Puesto médico del túnel",
-  "use": "Solo rebeldes. Cura heridos como la tienda médica, pero bajo tierra.",
+  "use": "Solo rebeldes. Para soldados abatidos: los camilleros los llevan y un médico los cura. Haz clic en él para reclutar más camilleros, hasta tres. No da munición.",
   "how": "",
   "avoid": ""
  },
  "PUESTO MÉDICO SUBTERRÁNEO": {
   "name": "Puesto médico del túnel",
-  "use": "Solo rebeldes. Cura heridos como la tienda médica, pero bajo tierra.",
+  "use": "Solo rebeldes. Para soldados abatidos: los camilleros los llevan y un médico los cura. Haz clic en él para reclutar más camilleros, hasta tres. No da munición.",
   "how": "",
   "avoid": ""
+ },
+ "REFUGIO": {
+  "name": "Refugio",
+  "use": "Solo rebeldes. Una sala junto al túnel para descansar y coger munición. Cura heridas leves; los abatidos necesitan el puesto médico.",
+  "how": "",
+  "avoid": ""
+ },
+ "BOMBA TÚNEL": {
+  "name": "Bomba de túnel",
+  "use": "Solo rebeldes. Haz clic en lo que quieras eliminar: tus hombres cavan hasta allí y lo llenan de explosivos. Después pulsa DEMOLER. Mata a menos de 26 metros y la onda llega a 52, también a los tuyos.",
+  "how": "",
+  "avoid": "",
+  "stats": [
+   [
+    "Mata",
+    "A 26 m"
+   ],
+   [
+    "Onda",
+    "Hasta 52 m"
+   ]
+  ]
  },
  "CARGA C4": {
   "name": "Carga C4",
@@ -2086,48 +2150,56 @@
  "OP. DRON": {
   "name": "Operador de dron",
   "use": "Pilota drones que estallan contra el objetivo.",
-  "how": "Clic derecho y marca la zona que quieres atacar. Lleva cuatro drones y vuela uno cada vez. También puedes pilotarlo tú con su botón.",
-  "avoid": "Mientras vuela el dron no combate: escóndelo.",
+  "how": "Clic derecho y marca la zona que quieres atacar. Lleva dos drones, alcanzan 350 metros y hay que esperar 30 segundos entre uno y otro. Un camión, una caja de munición o una base le dan uno nuevo cada 40 segundos. También puedes pilotarlo tú con su botón.",
+  "avoid": "Mientras vuela el dron no combate: escóndelo. Cuatro operadores como máximo. Un camión de suministros enemigo interfiere los drones a menos de 150 metros.",
   "stats": [
    [
     "Arma",
-    "4 drones FPV, uno cada vez"
+    "2 drones FPV, uno cada 30 s"
    ],
    [
-    "Batería",
-    "82 s"
+    "Alcance",
+    "350 m"
    ],
    [
     "Objetivo",
     "Vehículos primero"
    ],
    [
-    "Aciertan",
-    "Llegan cerca de la mitad"
+    "Repone",
+    "1 cada 40 s en base o camión"
+   ],
+   [
+    "Máximo",
+    "4 operadores"
    ]
   ]
  },
  "DRONES": {
   "name": "Operador de dron",
   "use": "Pilota drones que estallan contra el objetivo.",
-  "how": "Clic derecho y marca la zona que quieres atacar. Lleva cuatro drones y vuela uno cada vez. También puedes pilotarlo tú con su botón.",
-  "avoid": "Mientras vuela el dron no combate: escóndelo.",
+  "how": "Clic derecho y marca la zona que quieres atacar. Lleva dos drones, alcanzan 350 metros y hay que esperar 30 segundos entre uno y otro. Un camión, una caja de munición o una base le dan uno nuevo cada 40 segundos. También puedes pilotarlo tú con su botón.",
+  "avoid": "Mientras vuela el dron no combate: escóndelo. Cuatro operadores como máximo. Un camión de suministros enemigo interfiere los drones a menos de 150 metros.",
   "stats": [
    [
     "Arma",
-    "4 drones FPV, uno cada vez"
+    "2 drones FPV, uno cada 30 s"
    ],
    [
-    "Batería",
-    "82 s"
+    "Alcance",
+    "350 m"
    ],
    [
     "Objetivo",
     "Vehículos primero"
    ],
    [
-    "Aciertan",
-    "Llegan cerca de la mitad"
+    "Repone",
+    "1 cada 40 s en base o camión"
+   ],
+   [
+    "Máximo",
+    "4 operadores"
    ]
   ]
  },
